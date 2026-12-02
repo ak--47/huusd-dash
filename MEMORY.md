@@ -6,6 +6,10 @@ What changed, when, and why, newest first, so any person or AI session can pick 
 
 ## Changelog
 
+## 2026-12-02: December 1 hearing promoted to live
+
+- With the owner's OK given up front, PR #51 promoted #50 (the December 1 hearing and new figures) and #49 to live. A GitHub Actions outage delayed the staging run for a few minutes; the promotion waited for it to pass. The live deploy passed; `staging:diff` showed nothing.
+
 ## 2026-12-02: the December 1 closure hearing and new district figures (staging, then live at the owner's OK)
 
 Input from the owner (`~/tmp/huusd-12-01-packet`): a transcript of the Moretown closure hearing (YouTube H2sQyWZ6hy4; captions with voice matching) and the district's 15-slide deck. Cached in `sources/2026-12-01-closure-hearing/` (board and staff parts only; public comment left out). Owner's calls: recompute the target from the Dec 1 figures and show FY29; the debt exclusion is the default target; remove the health insurance checkbox; "Option C" on the Meetings page only, no Options card. The owner said this can go to live.
