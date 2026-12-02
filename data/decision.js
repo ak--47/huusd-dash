@@ -405,6 +405,43 @@ export const MEETING_1118 = {
     "Over a hundred people signed up; about 55 spoke for a minute each, after four Waitsfield students opened. Most were from Moretown and Waitsfield, with others from Fayston, Warren, Duxbury families whose children attend Moretown by choice, the Waitsfield select board, the teachers' union, and a Roxbury resident on what a town does with a closed school. Moretown speakers cited its outdoor (ECO) program and forest classrooms, growth and lower home prices, northern Moretown families who would go to Brookside (a letter with about 75 signatures), shorter bus rides, lower priority 1 repairs, and that its flood risk is small. Waitsfield speakers cited the village's businesses, housing plans, and the town sewer, its kitchen, generator, and emergency-shelter role, and walking access to the library and after-school programs; a Green Mountain Power employee described a power project serving the valley. Several asked for more time, bus plans, and after-school care.",
 };
 
+// The first closure hearing, December 1, 2026, at Moretown Elementary. Quotes from the board's and the administration's
+// parts of the recording (sources/2026-12-01-closure-hearing/hearing-transcript.txt, which leaves out public comment).
+// The transcript labels the board member who ran public comment "Board member (facilitator)"; the chair thanks
+// "Lang" for running it: Langford Davidson.
+export const MEETING_1201 = {
+  src: ref("meeting1201", "transcript of the recording"),
+  groups: [
+    {
+      id: "admin",
+      title: "The administration's update",
+      items: [
+        { who: "The superintendent", at: "0:14:21", text: "they could decide to pursue zero closings. They could pursue one closing or they could pursue two closings." },
+        { who: "The superintendent, on the state's yield, released that day", at: "0:14:21", text: "It was to our ... surprise, it was better than we were expecting, which is good news." },
+        { who: "The finance director, on the debt exclusion", at: "0:21:42", text: "It's only used to reduce the penalty. So that's important. It's key and it's actually changed some numbers for us." },
+        { who: "The finance director, on one closure with grades 5-6 kept in the valley", at: "0:21:42", text: "And actually in year fiscal year 28, we would not have an excess spending threshold penalty." },
+        { who: "The finance director, on the same plan in FY29", at: "0:21:42", text: "And in order not to have a huge penalty, we would have a $2.8 million cut we would need to make to not have an excess spending threshold." },
+        { who: "The finance director, on two closures and the merger", at: "0:21:42", text: "In fiscal year 29, it puts us on a sustainable budget path and we do not exceed even with a level service budget." },
+        { who: "The finance director, on the new savings figures", at: "0:21:42", text: "Now again, these are actual salaries that I plugged in and it's very similar to what we projected." },
+        { who: "The finance director", at: "0:21:42", text: "numbers are only a snapshot in time" },
+      ],
+    },
+    {
+      id: "board",
+      title: "The board at the hearing",
+      items: [
+        { who: "The chair, Ashley Woods (Warren)", at: "0:08:06", text: "I want to emphasize that the board has not voted to close any schools, either school." },
+        { who: "The chair", at: "0:08:06", text: "Board members may occasionally ask clarifying questions, but our primary responsibility tonight is to listen rather than to engage in extended back and forth discussion." },
+        { who: "Langford Davidson (Fayston), who ran public comment, on the one-closure slide", at: "0:31:19", text: "I just want to make that clear that we know that it's an increase in spending. It is not a decrease in spending for that number." },
+        { who: "The finance director, in reply", at: "0:31:48", text: "It's just I did I had a minus instead of a plus." },
+        { who: "The chair, closing", at: "3:08:55", text: "I hope you don't really believe we aren't listening because we really, really are listening." },
+      ],
+    },
+  ],
+  publicComment:
+    "About 56 people spoke, in person and on Zoom, for 90 seconds to two minutes each; most were from Moretown, with others from Fayston, Warren, Waitsfield, and Duxbury (some of them families whose children attend Moretown by choice), and a Moretown legislator. Nearly every speaker asked the board to keep Moretown open, and many asked it to model \"Option C,\" put forward by a new residents' group, the Harwood Sustainable Schools Alliance: close one valley school instead of two, keep Moretown, Waitsfield, and Warren as Pre-K to 6 schools with grades 5-6 in the valley, and look later at bringing Waterbury's elementary school into Crossett Brook. The group said nearly 500 people had asked to see it modeled and that its own figures, using mixed-grade classes, come in under the threshold (not seen by this site); it said it would campaign against the budget if the board does not put Option C forward and for it if the board does, and several other speakers said they would vote no. Speakers cited Moretown's growing enrollment, its outdoor (ECO) program, lower home prices, long bus rides from the edges of Moretown, after-school child care at the school, children who would change schools four times in five years, research on consolidation, the time needed to set up new classrooms over the summer, and the new figures showing no FY28 penalty with one closure, as a reason to slow down while the Legislature revisits the threshold. Several questioned why members changed their votes on November 18, citing remarks about Waitsfield's economy. A Warren resident read from the principals' letter supporting Pre-K to 4, 5-6, and 7-12 and urged the board to stay its course.",
+};
+
 // Asked for at the meeting, for the next steps.
 export const ASKED_1104 = [
   { who: "JB Weir", what: "The cost of what Moretown's kitchen would need to serve the larger school: a new kitchen, or a van to bring meals from Harwood, and everything that entails.", answered: "Answered November 18: $134,033 to make the kitchen functional (a dishwasher installation of $96,463 with electrical, plumbing, and ventilation, plus ovens, tables, and shelving). The same slide adds $41,250 of other Moretown building work (siding, heating controls). Asked for the same view of Waitsfield, the finance director named a boiler due for replacement (about $60,000) and a partial roof (about $400,000 over a couple of years)." },

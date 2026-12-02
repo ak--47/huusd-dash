@@ -1,0 +1,277 @@
+=== Slide 1
+HUUSD School Closure Hearings
+December 1, 3, & 14, 2026
+=== Slide 2
+(Image only: "Three Connected Priorities": Strong Educational Opportunities / Quality; Lower Student Density, Fewer Students per Campus; Lower Property Taxes; "Not Attainable Together". "Framework adapted for Vermont education; concept popularized by Brent Toderian.")
+=== Slide 3
+The Changing Landscape of Vermont Education
+Understanding the impacts of Acts 169 & 170 on HUUSD
+ACT 169
+Increasing Financial Pressure
+•
+Gradual reduction of the excess spending threshold to move closer to the proposed Vermont foundation formula.
+•
+Greater risk of excess spending tax penalties.
+Expanded exclusion for eligible voter-approved bonds.
+•
+Increased pressure to control education spending.
+ACT 170
+Education Transformation
+•
+School district merger studies.
+•
+Regional collaboration and shared services.
+•
+Anticipated transition to a foundation funding formula in FY30.
+•
+Potential changes to local spending flexibility.
+A declining excess spending threshold
+118%
+FY27
+115.5%
+FY28
+114.5%
+FY29
+113.5%
+FY30
+113%
+FY31
+112.5%
+FY32
+FY30–FY32 thresholds apply if the foundation funding formula is not implemented. Percentages are relative to the statutory excess spending base.
+=== Slide 4
+FINANCIAL OVERVIEW & THRESHOLDS
+Revised FY28 Proposed Budget Impacts with Health Care Cost 2.5%
+Level service budget, projected inflation rates, and Level funded (not to exceed excess spending threshold [EST])
+Level Service
+$54,924,120
++5.858% Year over Year north
+Exceeds EST by $962.81 per pupil
+Adjusted cost per pupil $18,487.62
+EXCESS SPENDING PENALTY
+$2,469,605
+IMPACT ON TAXPAYERS
+Projected Inflation
+$53,285,738
++2.70% Year over Year north
+Required Cut: $1,638,382
+Exceeds EST by $172
+EXCESS SPENDING PENALTY
+$445,340
+IMPACT ON TAXPAYERS
+Level Funded (Cap EST)
+$51,884,847
+0% Year over Year
+Required Cut: $3,039,273 south
+Does Not Exceed EST
+($220.67) corrected to remove debt exclusion
+$(25.67)
+UNDER THRESHOLD PER PUPIL
+FY28 EST Threshold: $16,562  •  Level Service Proposed Per Pupil Exceeds Threshold by $962.81  •  Target Cut Needed: $3,039,273
+=== Slide 5
+HUUSD K-12 Enrollment: 2009-10 to Projected 2031-32 
+An additional 140 - student projected decline from 2025-26 to 2031-32
+-8.8%
+Representing 349 fewer students than the 2009–10 peak of 1,940.
+-489
+Few students overall
+ From 2009-10 to the 2031-32 projection. 
+-25.2%
+HUUSD Enrollment Has Declined 18% Since 2009-10 and Is Project to Decline Further 
+=== Slide 6
+HUUSD Budget & Reconfiguration Updates
+Status of Financial & Operational Projections
+What Has Changed
+School Closure Analysis
+Deeper dive into the 4 to 3 school closure model
+Actual Salary & Benefits
+Updated from average salary and benefit projections to actual impacted employee costs for all models
+Student Weights (Version 3)
+Updated from initial projections of 2565 weighted students. New versions released on Nov 18 and Nov 23.  Most current AOE version is 2604.45 weighted students. 
+What Will Change
+• Updated Yield released today: $10,613
+• Final student weights (January for final, certified version). Version 4 will be released soon.
+• Updated excess spending threshold based on the December 1 tax letter
+REMINDER: All numbers are a snapshot in time — numbers and projections will always change until finalized.
+=== Slide 7
+HUUSD | VERMONT EDUCATION FINANCE
+Debt Exclusions & Excess Spending Threshold
+QUALIFYING BONDS: FY26–FY27
+Approved before July 1, 2024
+QUALIFYING BONDS: FY28 | ACT 169
+Approved before July 1, 2026
+How the exclusion works
+Education spending
+Includes annual debt service
+arrow_forward
+Subtract eligible debt
+Annual principal + interest
+arrow_forward
+Compare with threshold
+Per weighted pupil; penalty only on excess
+Penalty relief ≠ budget savings
+The district must still pay its debt. The exclusion does not reduce the budget or regular education spending; it only affects the excess spending calculation.
+Sources: 16 V.S.A. § 4001(6)(B); 32 V.S.A. § 5401(12); Vermont Act 169 (2026); Vermont Agency of Education.
+=== Slide 8
+4 to 3 Valley School Consolidation & Merger Impact
+Elementary Consolidation
+4 Schools ➔ 3 Schools
+• Keeping 5 & 6 graders in the Valley
+Estimated Annual Savings
+~$988,158
+-8 Staff
+Middle Schools Merger
+• 7th & 8th graders merge with HUMH
+Estimated Annual Savings
+~$1,225,282
+-13 Staff
+TOTAL POTENTIAL IMPACT
+Combined Annual Operating Savings
+~$2,213,440
+Estimated Annual Savings
+A REDUCTION OF 
+-21 Staff
+=== Slide 9
+FY28 Valley  Elementary Consolidation (4 to 3 Schools) Keeping Valley PK–6th Grade 
+PROJECTED BUDGET
+$52,790,680
++1.746% downward
+Budget Change
+PROJECTED PER PUPIL VARIANCE
+$0
+Over the excess spending threshold including the debt exclusion
+Excess Spending Penalty
+$0
+Does not incur penalty increasing taxpayer burden.
+Includes debt exclusion of  $193 per pupil which reduces the  amount below the excess spending threshold
+FY28 EST THRESHOLD
+$16,562
+PROJECTED PER PUPIL
+$16,440.21
+THRESHOLD STATUS
+Does not Exceed
+ Threshold Limit
+=== Slide 10
+FY29 Valley Elementary Consolidation (4 to 3 Schools) Keeping Valley PK–6th Grade
+LEVEL-FUNDED BUDGET
+$55,630,819
+5.38% increase YOY
+EXCESS SPENDING PENALTY
+$2,681,125
+Projected Tax Penalty
+PENALTY AVOIDANCE
+Required Budget Cuts
+~$2,840,139
+warning Target reduction to align with state spending thresholds.
+PROJECTED EXCESS THRESHOLD
+$16,843
+COST PER PUPIL IMPACT
++$1,044.06
+THRESHOLD STATUS
+Exceeds Threshold Limit
+=== Slide 11
+4 to 2 Valley School Consolidation & Merger Impact 
+Elementary Consolidation
+4 Schools ➜ 2 Schools
+Estimated Annual Savings
+~$1,754,875
+-13 Staff
+Middle Schools Merger
+7th & 8th graders merge with HUMH 
+All 5th & 6th remain at CB
+Estimated Annual Savings
+~$1,939,361
+-18 Staff
+TOTAL POTENTIAL IMPACT
+Combined Annual Operating Savings
+~$3,694,236
+ESTIMATED ANNUAL OPERATING SAVINGS
+A REDUCTION OF -31.0 Staff
+=== Slide 12
+FY28 Proposed Budget Impact 
+4 to 2 Valley Schools & Middle School Merger 
+PROJECTED BUDGET
+$51,229,883
+-1.262%  arrow_downward Budget Change
+PROJECTED PER PUPIL VARIANCE
+($527.62)
+Below the excess spending threshold
+FY28 EST THRESHOLD
+$16,562
+PROJECTED PER PUPIL
+$16,034.38
+THRESHOLD STATUS
+Below Threshold Limit
+=== Slide 13
+FY29 Proposed Budget Impact
+4 to 2 Valley Schools & Middle School Merger
+PROJECTED BUDGET
+$52,254,481
+arrow_upward+2.0% Budget Change
+PROJECTED PER PUPIL VARIANCE
+($255.71)
+Below the excess spending threshold
+FY28 EST THRESHOLD
+$16,843
+PROJECTED PER PUPIL
+$16,587
+THRESHOLD STATUS
+Below Threshold Limit
+=== Slide 14
+FY28 Range of Impacts Based on 0, 1, or 2 School Closures
+No School Closures 
+PROS
+Maintains familiarity of all schools for students, staff, and families
+Provides closer proximity to schools in a district of 240 sq miles
+CONS
+Incurs $1.8M excess spending threshold and exacerbates challenges as enrollment decreases
+Perpetuates lean staffing patterns
+Proposed Budget
+$54,924,120 (+5.858% YoY ▲)
+Cost per Pupil: $17,956.72
+Exceeds EST by $697.36/pupil
+Excess Spending Penalty: $1,816,235
+Direct Taxpayer Impact
+Reduction of 0 Staff
+1 School Closure
+PROS
+Maintains 3 schools in Valley, preserving increased town-based access & opportunities
+Flexibility to maintain 5th & 6th-grade programming in Valley schools
+CONS
+Continues some lean staffing patterns and duplicated services
+Fewer students at Crossett Brook resulting in  part-time specialists & underutilization of building
+Proposed Budget
+$52,790,680 (+1.746% YoY ▲)
+Cost per Pupil: $16,705.32
+Does Not Exceed EST
+Excess Penalty: $0
+Estimated Annual Savings: ~$2,213,440
+Reduction of -21.0 Staff
+2 School Closures
+PROS
+Consolidated staffing, resources, and student support services
+Full-time nursing staff & support in all elementary buildings
+CONS
+Requires extensive student/staff transitions affecting more communities
+Increases transportation distances for some students
+Proposed Budget
+$51,229,883 (-1.262% YoY)
+Cost per Pupil: $16,034.38
+Does Not Exceed EST
+Excess Penalty: $0
+Estimated Annual Savings: ~$3,694,237
+Reduction of -31.0 Staff
+=== Slide 15
+COMMUNITY FEEDBACK
+Questions & Discussion
+We welcome your feedback, thoughts, and community questions regarding the district plans.
+language
+HUUSD Board
+huusd.org/board
+Access board meeting schedules, agendas, and policy updates.
+forum
+Public Input
+Comments & Inquiries
+Submit community feedback & share perspectives with district leadership.
+?
+HARWOOD UNIFIED UNION SCHOOL DISTRICT

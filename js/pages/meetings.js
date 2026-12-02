@@ -1,14 +1,25 @@
 // Meetings: what was said at each public meeting and forum, newest first. Quotes live in data/meeting.js
-// (October 28, November 2) and data/decision.js (November 4, 12, 16, 18); summaries reuse the timeline's entries.
+// (October 28, November 2) and data/decision.js (November 4, 12, 16, 18, December 1); summaries reuse the timeline's entries.
 
 import { h, dateLong } from "../ui/dom.js";
 import { cite, fold, pageHead, section } from "../ui/kit.js";
 import { MEETING, MEETING_1102 } from "../../data/meeting.js";
-import { MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118 } from "../../data/decision.js";
+import { MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, MEETING_1201 } from "../../data/decision.js";
 import { TIMELINE } from "../../data/timeline.js";
 import { ref } from "../../data/sources.js";
 
 const MEETINGS = [
+  {
+    id: "m-1201",
+    date: "2026-12-01",
+    title: "First closure hearing, Moretown",
+    kind: "Public hearing at Moretown Elementary, about three hours, with about 56 public comments. The board listened; no discussion or votes.",
+    who: "The board (Langford Davidson ran public comment), the superintendent, and the finance director.",
+    data: MEETING_1201,
+    timeline: "Closure hearing in Moretown",
+    note: "New district figures, using new state student weights (2,604.45 weighted pupils) and the actual salaries of the staff who would be cut: two closures and the merger save $3,694,236 and 31 positions (was $3,929,469 and 32.5), leaving the FY28 budget $527.62 per pupil under the threshold, and still under in FY29. One closure with grades 5-6 kept in the valley and the merger save $2,213,440 and 21 positions ($988,158 for the closure, $1,225,282 for the merger); the district says that budget, $52,790,680 (+1.746%), would pay no FY28 penalty counting the debt exclusion, but in FY29 it projects a $2,681,125 penalty unless about $2,840,139 more is cut. With no closures the FY28 penalty would be $1,816,235. The finance director described Fayston closing in the one-closure version, and said the slides would be corrected and posted on the district's website.",
+    more: { href: "#/budget?at=options", label: "The new budget figures" },
+  },
   {
     id: "m-1118",
     date: "2026-11-18",

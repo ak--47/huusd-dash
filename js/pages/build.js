@@ -3,15 +3,15 @@
 // shared) and in local storage (so "Your child's path" can show it as "Your plan").
 //
 // URL keys: the plan's own (o, t, m, c, s, p, r: see encodePlan), cs (class sizes, when not the
-// defaults), x=1 (the lower savings target, as on the Options page), and hc=1 (count the November 2
-// health insurance update).
+// defaults), x=0 (the stricter savings target, older bond payments counted, as on the Options page; old links'
+// x=1 is the default now), and w=permits. Old links' hc=1 (the November 2 health insurance box) is ignored.
 
 import { h, store } from "../ui/dom.js";
 import { note, pageHead } from "../ui/kit.js";
 import { track } from "../ui/track.js";
 import { CS_DEFAULT, PORT_MAX, buildControls, csExpand, csFromString, csIsDefault, csToString, centerPlan, center56Plan, hybridPlan, onePlan, pairId } from "../ui/build-controls.js";
 import { resultsPanel, verdictSentence } from "../ui/build-results.js";
-import { PLAN_A, PLAN_TODAY, closedSchools, decodePlan, effectiveSplit, encodePlan, evaluate, makePlan, pathB, receivingOptions } from "../model/index.js";
+import { PLAN_A, PLAN_TODAY, basisFromParam, basisParam, closedSchools, decodePlan, effectiveSplit, encodePlan, evaluate, makePlan, pathB, receivingOptions } from "../model/index.js";
 import { PATH_A_CUTS } from "../../data/budget.js";
 
 // every query key encodePlan can write; absent keys are cleared from the URL. "n" is the district's
@@ -46,7 +46,7 @@ function tidy(plan) {
 }
 
 const samePlan = (a, b) => encodePlan(a) === encodePlan(b);
-const basisOf = (v) => (v === "exclusion" ? "exclusion" : "district");
+const basisOf = (v) => (v === "strict" ? "strict" : "exclusion");
 
 // Analytics: the parts of a plan that "Plan Changed" names when they change. canon() ignores object key order.
 const PARTS = ["open", "valleyTop", "msMerge", "bpsTop", "cuts", "septicWES", "portables", "receiving", "split", "prekCenter", "center56", "roadmap"];
@@ -79,8 +79,7 @@ function planProps(p, r) {
     students_changing_schools: r.moved.k12,
     over_wastewater: cap.overPeople,
     over_classrooms: [...cap.overConsultant, ...cap.overMiddle], // the consultant's classroom space
-    target_basis: b.basis === "exclusion" ? "lower" : "district",
-    health_update: Boolean(b.health),
+    target_basis: b.basis,
     reading: cap.reading,
   };
 }
@@ -97,15 +96,14 @@ export default {
     const saved = store.get("plan", null);
     const fromStore = !fromUrl && typeof saved === "string" ? decodePlan(saved) : null;
     const urlCs = csFromString(params.get("cs"));
-    const urlBasis = params.has("x") ? (params.get("x") === "1" ? "exclusion" : "district") : null;
+    const urlBasis = params.has("x") ? basisFromParam(params.get("x")) : null;
     const state = {
       // start neutral: all four valley schools open, grades 5-6 in the valley, no merger, no cuts
       plan: tidy(fromUrl ?? fromStore ?? makePlan({})),
       // A shared link shows exactly what its sender saw: its own class sizes and target, or the
       // defaults. The viewer's saved settings apply only when no plan arrives in the link.
       cs: urlCs ?? (fromUrl ? { ...CS_DEFAULT } : (csFromString(store.get("buildCs", null)) ?? { ...CS_DEFAULT })),
-      basis: urlBasis ?? (fromUrl ? "district" : basisOf(store.get("buildBasis", null))),
-      health: params.has("hc") ? params.get("hc") === "1" : fromUrl ? false : store.get("buildHealth", null) === "1",
+      basis: urlBasis ?? (fromUrl ? "exclusion" : basisOf(store.get("buildBasis", null))),
       reading: params.get("w") === "permits" ? "permits" : fromUrl ? "slides" : store.get("buildReading", null) === "permits" ? "permits" : "slides",
       undo: null, // { plan, kind } after a preset replaces the plan: the plan Undo restores, and the preset used
     };
@@ -116,15 +114,14 @@ export default {
       const q = Object.fromEntries(new URLSearchParams(encodePlan(state.plan)));
       const patch = Object.fromEntries(PLAN_KEYS.map((k) => [k, q[k] ?? null]));
       patch.cs = csIsDefault(state.cs) ? null : csToString(state.cs);
-      patch.x = state.basis === "exclusion" ? 1 : null;
-      patch.hc = state.health ? 1 : null;
+      patch.x = basisParam(state.basis);
+      patch.hc = null; // the health insurance choice was removed on December 2; drop it from old links
       patch.w = state.reading === "permits" ? "permits" : null;
       setParams(patch);
       if (save) {
         store.set("plan", encodePlan(state.plan));
         store.set("buildCs", csIsDefault(state.cs) ? null : csToString(state.cs));
-        store.set("buildBasis", state.basis === "exclusion" ? "exclusion" : null);
-        store.set("buildHealth", state.health ? "1" : null);
+        store.set("buildBasis", state.basis === "strict" ? "strict" : null);
         store.set("buildReading", state.reading === "permits" ? "permits" : null);
       }
     };
@@ -171,7 +168,7 @@ export default {
 
     const refresh = ({ speak = true } = {}) => {
       const classSize = csExpand(state.cs);
-      const r = evaluate(state.plan, { classSize, basis: state.basis, reading: state.reading, health: state.health });
+      const r = evaluate(state.plan, { classSize, basis: state.basis, reading: state.reading });
       shown = r;
       controls.sync(state.plan, r);
       results.update(state.plan, r, { cs: state.cs, classSize });
@@ -236,14 +233,8 @@ export default {
         later();
       },
       onBasis: (basis) => {
-        send("Savings Target Changed", { target: basisOf(basis) === "exclusion" ? "lower" : "district", health_update: state.health });
+        send("Savings Target Changed", { target: basisOf(basis) });
         state.basis = basisOf(basis);
-        persist();
-        refresh();
-      },
-      onHealth: (on) => {
-        state.health = Boolean(on);
-        send("Savings Target Changed", { target: state.basis === "exclusion" ? "lower" : "district", health_update: state.health });
         persist();
         refresh();
       },

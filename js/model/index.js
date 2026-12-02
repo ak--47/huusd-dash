@@ -17,8 +17,8 @@ export * from "./placement.js";
 
 const cache = new Map();
 
-export function evaluate(plan, { classSize, basis = "district", reading = "slides", health = false } = {}) {
-  const key = JSON.stringify([plan, classSize ?? null, basis, reading, Boolean(health)]);
+export function evaluate(plan, { classSize, basis = "exclusion", reading = "slides" } = {}) {
+  const key = JSON.stringify([plan, classSize ?? null, basis, reading]);
   if (cache.has(key)) return cache.get(key);
   // a Pre-K center's or a grades 5-6 center's building stays in use
   const kept = [plan.prekCenter?.school, plan.center56].filter(Boolean);
@@ -29,7 +29,7 @@ export function evaluate(plan, { classSize, basis = "district", reading = "slide
     closed,
     // Crossett Brook's building holds no classes when Brookside or a grades 5-6 center teaches its 5th and 6th graders
     buildingsOpen: 7 - closed.length - (plan.bpsTop === 6 || plan.center56 ? 1 : 0),
-    budget: budget(plan, { basis, health: Boolean(health) }),
+    budget: budget(plan, { basis }),
     capacity: capacity(plan, { ...(classSize ? { classSize } : {}), reading }),
     moved: movedNextFall(plan),
     maxYoung: maxSchoolsYoung(plan),
