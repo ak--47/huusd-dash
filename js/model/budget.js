@@ -1,91 +1,89 @@
-// What a plan saves against the district's FY28 target, and what that means per pupil.
+// What a plan saves against what next year's budget must cut, and what that means per pupil.
 //
-// Per pupil: the district's own figures fit a straight line. The level-funded budget ($51,884,847)
-// is $25.67 under the $16,562 threshold, and the Path B budget, $590,196 lower, is $255.76 under.
-// $590,196 / ($255.76 - $25.67) = about 2,565 pupils, the same count the level-service card implies
-// ($2,773,267 penalty / $1,081 per pupil). So each $2,565 saved lowers spending per pupil by $1.
+// The district's December 1 figures (data/budget.js). Spending per pupil is the budget divided by about 2,604.45
+// weighted pupils, so each $2,604.45 saved lowers it by $1. With nothing closed (level service), slide 14 puts spending
+// $697.36 per pupil over the $16,562 threshold, a $1,816,235 penalty, counting the debt exclusion ($193 per pupil,
+// slide 9): $1,816,235 / $697.36 = 2,604.45. Saving that much brings spending to the threshold, so it is the cut needed.
+// Without the debt exclusion it is $193 x 2,604.45 = $502,659 more. Check: two closures save $3,694,236, which by this
+// rule is $528.08 per pupil under without the exclusion; slide 12 prints $527.62.
 
-import { BUDGET, HEALTH_UPDATE, MODULAR, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS } from "../../data/budget.js";
+import { BUDGET, MODULAR, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS } from "../../data/budget.js";
 import { closedSchools } from "./plans.js";
 import { FACILITIES, SCHOOLS } from "../../data/schools.js";
 
-// 590,196 / 230.09: the pupil count that makes the district's level-funded and Path B cards agree.
-export const PUPILS = 590196 / 230.09;
-export const TARGET = BUDGET.requiredCut; // $3,339,273
-const PER_PUPIL_AT_TARGET = BUDGET.threshold - 25.67; // level funded, as corrected on slide 10
+export const PUPILS = BUDGET.pupils;
+export const EXCLUSION_PER_PUPIL = BUDGET.exclusionPerPupil;
+const LEVEL_SERVICE = BUDGET.scenarios.find((s) => s.id === "level-service");
+// basis "exclusion" (the default): payments on bonds voters approved before July 1, 2026 are left out of the FY28
+// test, as state law provides (16 V.S.A. 4001(6)(B)) and as the district's December 1 one-closure slide counts them.
+export const TARGET = LEVEL_SERVICE.penalty; // $1,816,235
+// basis "strict": the same test with those payments counted.
+export const TARGET_STRICT = Math.round(TARGET + EXCLUSION_PER_PUPIL * PUPILS); // $2,318,894
+export const targetFor = ({ basis = "exclusion" } = {}) => (basis === "strict" ? TARGET_STRICT : TARGET);
+// Old links: x=1 meant the exclusion (now the default); x=0 asks for the strict reading.
+export const basisFromParam = (v) => (v === "0" ? "strict" : "exclusion");
+export const basisParam = (basis) => (basis === "strict" ? 0 : null);
 
-// The district moved its level-funded figure from $220.67 under the threshold to $25.67 under by taking
-// out a "debt exclusion": $195 per pupil. State law (16 V.S.A. 4001(6)(B)) leaves payments on bonds voters
-// approved before July 1, 2026 out of the FY28 test. basis "exclusion" applies that reading.
-export const EXCLUSION_PER_PUPIL = 220.67 - 25.67;
-export const TARGET_WITH_EXCLUSION = Math.round(TARGET - EXCLUSION_PER_PUPIL * PUPILS);
-// On November 2 the finance director said lower health insurance rates take about $300,000 off next year's
-// level-service budget. The district has not published a restated target, so counting it is a choice (health: true)
-// that lowers either target by that amount.
-export const HEALTH_SAVING = HEALTH_UPDATE.amount;
-export const targetFor = ({ basis = "district", health = false } = {}) => (basis === "exclusion" ? TARGET_WITH_EXCLUSION : TARGET) - (health ? HEALTH_SAVING : 0);
-const PER_BUILDING_ESTIMATE = PATH_B_SAVINGS.valley.amount / 2;
-
-// Savings from closing valley schools. The district costed only "4 into 2". For other counts we
-// scale by buildings closed, and say so.
-export function valleySavings(closedCount) {
+// Savings from closing valley schools. The district costed one closure with grades 5-6 kept in the valley
+// ($988,158, 8 positions) and two closures with grades 5-6 at Crossett Brook ($1,754,875, 13 positions). Other
+// shapes use the nearest of those, marked as our estimate. Two closures that keep grades 5-6 in the valley need more
+// valley teachers than the district's figure assumes, so that figure is an upper limit for them.
+export function valleySavings(closedCount, valleyTop = 4) {
   if (closedCount === 0) return { amount: 0, fte: 0, kind: "none" };
-  if (closedCount === 2) return { amount: PATH_B_SAVINGS.valley.amount, fte: PATH_B_SAVINGS.valley.fte, kind: "district" };
-  return {
-    amount: Math.round(PER_BUILDING_ESTIMATE * closedCount),
-    fte: (PATH_B_SAVINGS.valley.fte / 2) * closedCount,
-    kind: "estimate",
-  };
+  if (closedCount === 1) return { amount: ONE_CLOSURE.valley.amount, fte: ONE_CLOSURE.valley.fte, kind: valleyTop === 6 ? "district" : "estimate", src: ONE_CLOSURE.src };
+  if (closedCount === 2)
+    return { amount: PATH_B_SAVINGS.valley.amount, fte: PATH_B_SAVINGS.valley.fte, kind: valleyTop === 4 ? "district" : "estimate", upperBound: valleyTop > 4, src: PATH_B_SAVINGS.valley.src };
+  return { amount: Math.round((PATH_B_SAVINGS.valley.amount / 2) * closedCount), fte: (PATH_B_SAVINGS.valley.fte / 2) * closedCount, kind: "estimate", src: PATH_B_SAVINGS.valley.src };
 }
 
-// The district's November 2 figure covers exactly this shape: one valley school closes, the middle schools merge, and
-// valley 5th and 6th graders stay in the valley (Crossett Brook keeps only its own). Such plans use it in place of
-// the merger figure and the one-closure estimate.
-export const usesOneClosureFigure = (plan) => Boolean(plan.msMerge) && closedSchools(plan).length === 1 && plan.valleyTop === 6 && plan.bpsTop !== 6;
+// Savings from merging the middle schools. With valley 5th and 6th graders at Crossett Brook the district's figure is
+// $1,939,361 (18 positions); with them kept in the valley, $1,225,282 (13). Grade 6 alone at Crossett Brook (valley
+// schools through grade 5) lies between the two: the larger figure, as an upper limit. Emptying Crossett Brook
+// (its 5th and 6th graders to Brookside) has no district figure: the smaller one, as our estimate.
+export function middleSavings(plan) {
+  if (plan.valleyTop === 4) return { amount: PATH_B_SAVINGS.middle.amount, fte: PATH_B_SAVINGS.middle.fte, kind: "district", src: PATH_B_SAVINGS.middle.src };
+  if (plan.valleyTop === 5) return { amount: PATH_B_SAVINGS.middle.amount, fte: PATH_B_SAVINGS.middle.fte, kind: "estimate", upperBound: true, src: PATH_B_SAVINGS.middle.src };
+  return { amount: ONE_CLOSURE.middle.amount, fte: ONE_CLOSURE.middle.fte, kind: plan.bpsTop === 6 ? "estimate" : "district", src: ONE_CLOSURE.src };
+}
 
+// The two shapes the district projected into FY29 on December 1.
+export function fy29Shape(plan) {
+  if (!plan.msMerge || plan.prekCenter || plan.center56 || plan.bpsTop === 6 || plan.cuts.length) return null;
+  const closed = closedSchools(plan).length;
+  if (closed === 1 && plan.valleyTop === 6) return { id: "one", ...BUDGET.fy29.oneClosure };
+  if (closed === 2 && plan.valleyTop === 4) return { id: "two", ...BUDGET.fy29.twoClosures };
+  return null;
+}
+
+// Spending per pupil with the bond payments counted (the strict reading); the exclusion takes $193 off.
 export function perPupil(savings) {
-  return PER_PUPIL_AT_TARGET + (TARGET - savings) / PUPILS;
+  return BUDGET.threshold + (TARGET_STRICT - savings) / PUPILS;
 }
 
-export function budget(plan, { basis = "district", health = false } = {}) {
-  const adj = (basis === "exclusion" ? EXCLUSION_PER_PUPIL : 0) + (health ? HEALTH_SAVING / PUPILS : 0);
-  const target = targetFor({ basis, health });
+export function budget(plan, { basis = "exclusion" } = {}) {
+  if (basis !== "strict") basis = "exclusion";
+  const adj = basis === "exclusion" ? EXCLUSION_PER_PUPIL : 0;
+  const target = targetFor({ basis });
   const items = [];
-  const oneFigure = usesOneClosureFigure(plan);
-  // The district's savings assume valley 5th and 6th graders move into Crossett Brook. On October 28 an
-  // administrator said that keeping them in the valley would leave about 126 students there and would not
-  // reach the full $3.9 million. For those plans the middle-school figure is an upper limit, not a costing.
-  // The district's own one-closure figure already reflects keeping them there, so it is not an upper limit.
-  const upperBound = Boolean(plan.msMerge && plan.valleyTop > 4) && !oneFigure; // some valley 5th or 6th graders stay in the valley
   const closed = closedSchools(plan);
-  if (oneFigure) {
-    items.push({
-      id: "oneClosure",
-      label: "Close 1 valley school and merge the middle schools, with grades 5-6 in the valley",
-      amount: ONE_CLOSURE.amount,
-      fte: ONE_CLOSURE.fte,
-      kind: "district",
-    });
-  } else if (plan.msMerge) {
-    items.push({
-      id: "middle",
-      label: "Merge the middle schools",
-      amount: PATH_B_SAVINGS.middle.amount,
-      fte: PATH_B_SAVINGS.middle.fte,
-      kind: upperBound ? "estimate" : "district",
-      upperBound,
-    });
+  if (plan.msMerge) {
+    const m = middleSavings(plan);
+    items.push({ id: "middle", label: "Merge the middle schools", amount: m.amount, fte: m.fte, kind: m.kind, upperBound: Boolean(m.upperBound), src: m.src });
   }
-  const valley = valleySavings(closed.length);
-  if (closed.length && !oneFigure) {
+  const valley = valleySavings(closed.length, plan.valleyTop);
+  if (closed.length) {
     items.push({
       id: "valley",
       label: `Close ${closed.length} valley elementary school${closed.length === 1 ? "" : "s"}`,
       amount: valley.amount,
       fte: valley.fte,
       kind: valley.kind,
+      upperBound: Boolean(valley.upperBound),
+      src: valley.src,
     });
   }
+  // true: the district says this plan saves less than the figures used here
+  const upperBound = items.some((i) => i.upperBound);
   // Keeping a closed school's building open as a Pre-K center gives back part of the closure savings: at least
   // the building's annual operating costs on the district's facility slide (which leave out custodial staff).
   if (plan.prekCenter) {
@@ -115,7 +113,6 @@ export function budget(plan, { basis = "district", health = false } = {}) {
     items,
     savings,
     basis,
-    health,
     target,
     gap: target - savings, // positive = still short
     perPupil: pp,
@@ -123,7 +120,8 @@ export function budget(plan, { basis = "district", health = false } = {}) {
     penalty: over > 0 ? over * PUPILS : 0,
     fte: items.reduce((a, b) => a + (b.fte ?? 0), 0),
     hasEstimate: items.some((i) => i.kind === "estimate"),
-    upperBound, // true: the district says this plan saves less than the figures used here
+    upperBound,
+    fy29: fy29Shape(plan),
     oneTime: {
       portables: units ? { units, low: (MODULAR.low / MODULAR.units) * units, high: (MODULAR.high / MODULAR.units) * units } : null,
       septic: plan.septicWES && plan.open.includes("WES") ? { known: false } : null,

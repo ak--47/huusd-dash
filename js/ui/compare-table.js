@@ -29,7 +29,7 @@ import {
 
 const TIPS = {
   savings:
-    "Yearly savings in the district's presentation, against the $3,339,273 it says the FY28 budget needs. The district gives every Path B version the same $3,929,469; it said on October 28 that the versions keeping grades 5-6 in the valley would save less and could mean a penalty.",
+    "Yearly savings by the district's December 1 figures, against the $1,816,235 that brings next year's budget to the state limit. Every Path B version with grades 5-6 at Crossett Brook saves $3,694,236; keeping them in the valley saves less.",
   buildings: "School buildings in use, out of 7. For Path B: where children from the towns whose schools close would go, the nearest open school.",
   fits: "Whether every open school stays within its wastewater limit (Brookside: its occupancy of 480), counting Pre-K, as in the district's tables or as the state permits read, whichever you choose above. The last line compares students with the classroom capacity the district's consultant calculated.",
   moved:
@@ -66,8 +66,8 @@ export function savingsCell(v) {
   if (b.upperBound)
     return [
       numLine(`Up to ${moneyShort(b.savings)}`),
-      b.gap <= 0 ? sub(unsure("May fall short"), ` (${moneyShort(-b.gap)} above target only if the district's figure holds)`) : sub(`${vs}, or more`),
-      sub("The district said it saves less and could mean a penalty"),
+      b.gap <= 0 ? sub(unsure("May fall short"), ` (${moneyShort(-b.gap)} above target only if the figure used holds)`) : sub(`${vs}, or more`),
+      sub("Keeping grades 5-6 in the valley saves less than the district's two-closure figure"),
     ];
   return [numLine(moneyShort(b.savings)), sub(vs)];
 }

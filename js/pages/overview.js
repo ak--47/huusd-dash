@@ -2,10 +2,10 @@ import { h, moneyShort, num, dateLong } from "../ui/dom.js";
 import { cite, fold, pageHead, section, tag, term } from "../ui/kit.js";
 import { childForm, childProps } from "../ui/child-form.js";
 import { track } from "../ui/track.js";
-import { BUDGET, PATH_A_CUTS, PATH_B_SAVINGS } from "../../data/budget.js";
+import { BUDGET, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS } from "../../data/budget.js";
 import { PREK_2026 } from "../../data/enrollment.js";
 import { TIMELINE } from "../../data/timeline.js";
-import { PATH_B_PLANS, PLAN_A, evaluate, studentsAtLeast, withRoadmap } from "../model/index.js";
+import { PATH_B_PLANS, PLAN_A, TARGET, evaluate, studentsAtLeast, withRoadmap } from "../model/index.js";
 import { ref } from "../../data/sources.js";
 
 const range = (vals, f = num) => {
@@ -16,8 +16,8 @@ const range = (vals, f = num) => {
 
 const cutAmount = (id) => moneyShort(PATH_A_CUTS.items.find((c) => c.id === id).amount);
 
-// The district's savings assume valley 5th and 6th graders move to Crossett Brook (October 28 meeting).
-const fiveSixCite = () => cite(ref("meeting1028", "keeping grades 5-6 in the valley"));
+// The district's two-closure savings assume valley 5th and 6th graders move to Crossett Brook (December 1 deck).
+const fiveSixCite = () => cite(ref("deck1201", "slides 8 and 11"));
 
 // tracks a Start here button that opens another page, e.g. opens("Options Opened")
 const opens = (event) => () => track(event, { from: "start" });
@@ -33,16 +33,16 @@ export default {
     const bFive = bs.filter((r) => r.plan.valleyTop === 4).map((r) => r.fivePlus.total);
     const bFiveK6 = bs.filter((r) => r.plan.valleyTop === 6).map((r) => r.fivePlus.total);
     const roadSix = PATH_B_PLANS.map((p) => studentsAtLeast(withRoadmap(p), 6).total);
-    const surplus = PATH_B_SAVINGS.total - BUDGET.requiredCut;
+    const surplus = PATH_B_SAVINGS.total - TARGET;
 
     el.append(
       pageHead({
         kicker: "Independent guide · HUUSD FY28 budget decision",
         title: "Where things stand on next year's budget and the valley schools",
         lede: [
-          `District leaders say next year's budget needs about ${moneyShort(BUDGET.requiredCut)} in savings to stay under Vermont's `,
+          `Next year's budget has to shrink to stay under Vermont's `,
           term("threshold", "excess spending threshold"),
-          ", a state limit on education spending per pupil; going over raises local property taxes. The board has dropped Path A's program cuts and is working on Path B: close 2 of the 4 valley elementary schools and move Crossett Brook's 7th and 8th graders to Harwood. On November 18 it sent Moretown and Fayston to public hearings on closing, so Waitsfield and Warren are the valley schools proposed to stay open. Nothing is final until the hearings and the closure votes, each needing two-thirds of the board, set for January 6.",
+          `, a state limit on education spending per pupil; going over raises local property taxes. The district's December 1 figures put the gap at about ${moneyShort(TARGET)} (it said ${moneyShort(BUDGET.firstCut)} until November 18). The board has dropped Path A's program cuts and is working on Path B: close 2 of the 4 valley elementary schools and move Crossett Brook's 7th and 8th graders to Harwood. On November 18 it sent Moretown and Fayston to public hearings on closing, so Waitsfield and Warren are the valley schools proposed to stay open. Nothing is final until the hearings and the closure votes, each needing two-thirds of the board, set for January 6.`,
         ],
       }),
 
@@ -53,6 +53,22 @@ export default {
         h(
           "ul",
           { class: "status-list" },
+          h(
+            "li",
+            {},
+            h("strong", {}, "December 1, the first hearing: "),
+            `about 56 people spoke in Moretown, most asking the board to keep Moretown open and many to model "Option C," a residents' plan that closes one valley school instead of two. Board members listened; there was no vote. `,
+            h("a", { href: "#/meetings?at=m-1201" }, "What was said")
+          ),
+          h(
+            "li",
+            {},
+            h("strong", {}, "New district figures (December 1): "),
+            `two closures and the merger save ${moneyShort(PATH_B_SAVINGS.total)} and ${num(PATH_B_SAVINGS.fteTotal)} positions (was ${moneyShort(PATH_B_SAVINGS.before.total)}); one closure with grades 5-6 kept in the valley, ${moneyShort(ONE_CLOSURE.amount)} and ${num(ONE_CLOSURE.fte)}. With updated student weights, the district says neither would pay a penalty next year (one closure counting the debt exclusion). For FY29 it projects one closure would need about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more in cuts, while two closures stay under the limit. It called the numbers "a snapshot in time." `,
+            cite(ref("deck1201", "slides 8-14")),
+            " ",
+            h("a", { href: "#/budget" }, "The budget")
+          ),
           h(
             "li",
             {},
@@ -82,7 +98,7 @@ export default {
             "li",
             {},
             h("strong", {}, "Also on November 18: "),
-            "the administration's fall 2027 counts, matching each child to the nearest open school by home address, fit both finalist pairs in their classrooms (Waitsfield 180, Warren 117, Brookside 380). Moretown's kitchen was priced at $134,033. Asked about tax increases regardless of school closings, the finance director said she has heard figures higher than 10%; the state's December 1 letter will say more. The superintendent hopes to have bus routes from the bus company within about a month. ",
+            "the administration's fall 2027 counts, matching each child to the nearest open school by home address, fit both finalist pairs in their classrooms (Waitsfield 180, Warren 117, Brookside 380). Moretown's kitchen was priced at $134,033. Asked about tax increases regardless of school closings, the finance director said she has heard figures higher than 10%; on December 1 the superintendent said the state's yield, released that day, was better than expected. The superintendent hopes to have bus routes from the bus company within about a month. ",
             cite(ref("deck1118", "slides 7-8")),
             " ",
             h("a", { href: "#/meetings?at=m-1118" }, "What was said")
@@ -91,8 +107,8 @@ export default {
             "li",
             {},
             h("strong", {}, "Next: "),
-            "public hearings on Tuesday, December 1 in Moretown, Thursday, December 3 in Fayston, and Monday, December 14 at Brookside in Waterbury, each at 6 PM; on December 16, a vote to warn the closure votes; on January 6, a closure vote for each school, each needing two-thirds of the board's weighted vote. ",
-            cite(ref("meeting1118", "hearing dates, 4:57-5:12"))
+            "the board meets Wednesday, December 2 at Harwood (budget overview); the second hearing is Thursday, December 3 in Fayston and the third Monday, December 14 at Brookside in Waterbury, each at 6 PM; on December 16, a vote to warn the closure votes; on January 6, a closure vote for each school, each needing two-thirds of the board's weighted vote. ",
+            cite(ref("meeting1201", "chair's opening, 0:08"))
           ),
           h("li", {}, h("strong", {}, "Still open: "), "bus routes and ride times, especially for valley 5th and 6th graders; how long grades 5 and 6 stay at Crossett Brook once Brookside moves there; and the architects' study, whose scope the board must now set.")
         ),
@@ -130,7 +146,7 @@ export default {
             title: "Keep all 7 buildings, cut programs",
             sub: "Make the full cut from programs and services.",
             facts: [
-              ["Saves", h("span", {}, `${moneyShort(PATH_A_CUTS.total)} a year, exactly the target `, tag("district"), " ", cite(ref("deck", "slide 13")))],
+              ["Saves", h("span", {}, `${moneyShort(PATH_A_CUTS.total)} a year, exactly the October target `, tag("district"), " ", cite(ref("deck", "slide 13")))],
               [
                 "What is cut",
                 `Bus routes (${cutAmount("transport")}), district Pre-K classes (${cutAmount("prek")}), Farm to School, outdoor education, and learning center supports (${cutAmount("special")}), intervention teachers and aides (${cutAmount("staff")}), 70% of sports and activities like theater and clubs (${cutAmount("athletics")}), and some electives and technology (${cutAmount("electives")})`,
@@ -162,15 +178,15 @@ export default {
                 h(
                   "span",
                   {},
-                  `${moneyShort(PATH_B_SAVINGS.total)} a year with valley 5th and 6th graders at Crossett Brook, ${moneyShort(surplus)} more than the target `,
+                  `${moneyShort(PATH_B_SAVINGS.total)} a year with valley 5th and 6th graders at Crossett Brook, ${moneyShort(surplus)} more than the target (December 1) `,
                   tag("district"),
                   " ",
-                  cite(ref("deck", "slide 19")),
+                  cite(PATH_B_SAVINGS.src),
                   h("br"),
-                  h("span", { class: "small muted" }, "An administrator said keeping them in the valley would save less. ", fiveSixCite())
+                  h("span", { class: "small muted" }, "Keeping them in the valley would save less: the merger alone drops to $1.23M. ", fiveSixCite())
                 ),
               ],
-              ["What changes", `Two valley schools close. Crossett Brook's 7th and 8th graders move to Harwood. ${num(PATH_B_SAVINGS.fteTotal, 1)} fewer staff positions.`],
+              ["What changes", `Two valley schools close. Crossett Brook's 7th and 8th graders move to Harwood. ${num(PATH_B_SAVINGS.fteTotal)} fewer staff positions.`],
               [
                 "The district's view",
                 h("span", {}, "Larger groups of classmates, a full-time nurse and arts staff on site at each valley school that stays open, and more electives and activities in one middle school ", cite(ref("deck", "slides 14-18"))),
@@ -195,7 +211,7 @@ export default {
         ),
         fold(
           "How these numbers are counted",
-          h("p", {}, "Savings, cuts, and staff positions are the district's figures from its October 28 presentation. The rest is calculated on this site from the district's October 1 enrollment report:"),
+          h("p", {}, "Path A's cuts are the district's October figures; Path B's savings and staff positions are its December 1 figures. The rest is calculated on this site from the district's October 1 enrollment report:"),
           h(
             "ul",
             {},
@@ -226,6 +242,7 @@ export default {
         h(
           "ul",
           { class: "prose" },
+          h("li", {}, h("a", { href: "#/meetings?at=m-1201" }, "December 1"), ": first closure hearing, in Moretown, with updated figures"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1118" }, "November 18"), ": board meeting, Moretown and Fayston sent to closure hearings"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1116" }, "November 16"), ": Warren community forum"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1112" }, "November 12"), ": Waterbury-Duxbury community forum"),
@@ -244,7 +261,7 @@ export default {
           TIMELINE.filter((t) => t.key || ["2026-11-04", "2026-12-16", "2027-01-13", "2027-08"].includes(t.date) || t.title.includes("closure hearing")).map((t) =>
             h(
               "li",
-              { class: [t.key ? "is-key" : "", t.date < "2026-11-19" ? "is-past" : ""].join(" ") },
+              { class: [t.key ? "is-key" : "", t.date < "2026-12-02" ? "is-past" : ""].join(" ") },
               h("span", { class: "when" }, dateLong(t.date)),
               h("span", { class: "what" }, t.title),
               t.detail ? h("p", { class: "detail" }, t.detail, " ", cite(t.src)) : null

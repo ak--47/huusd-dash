@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import { DISTRICT_TABLES, RECEIVING, PAIRS } from "../data/district-scenarios.js";
 import { ATTENDING, RESIDENTS_2026, PREK_2026, ENROLLMENT_FACTS } from "../data/enrollment.js";
-import { BUDGET, PATH_A_CUTS, PATH_B_SAVINGS } from "../data/budget.js";
+import { BUDGET, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS } from "../data/budget.js";
 import { BOARD } from "../data/schools.js";
 import * as M from "../js/model/index.js";
 import * as V from "../js/model/vote.js";
@@ -63,28 +63,43 @@ test("nearest-school rule reproduces where the district tables send each closed 
 
 test("Path A cuts and Path B savings add up to the printed totals", () => {
   assert.equal(PATH_A_CUTS.items.reduce((a, c) => a + c.amount, 0), PATH_A_CUTS.total);
-  assert.equal(PATH_A_CUTS.total, BUDGET.requiredCut);
+  assert.equal(PATH_A_CUTS.total, BUDGET.firstCut);
   assert.equal(PATH_B_SAVINGS.valley.amount + PATH_B_SAVINGS.middle.amount, PATH_B_SAVINGS.total);
+  assert.equal(PATH_B_SAVINGS.valley.fte + PATH_B_SAVINGS.middle.fte, PATH_B_SAVINGS.fteTotal);
+  assert.equal(ONE_CLOSURE.valley.amount + ONE_CLOSURE.middle.amount, ONE_CLOSURE.amount);
+  assert.equal(ONE_CLOSURE.valley.fte + ONE_CLOSURE.middle.fte, ONE_CLOSURE.fte);
   const ls = BUDGET.scenarios.find((s) => s.id === "level-service").budget;
-  assert.equal(ls - BUDGET.requiredCut, BUDGET.fy27);
-  assert.equal(ls - PATH_B_SAVINGS.total, BUDGET.scenarios.find((s) => s.id === "consolidation").budget);
+  // two closures: slide 12's budget is level service less the savings, to the dollar (slide 14 prints $3,694,237)
+  assert.equal(ls - PATH_B_SAVINGS.total - 1, BUDGET.scenarios.find((s) => s.id === "two-closures").budget);
+  // one closure: slide 9's budget is $80,000 higher than slide 8's savings imply
+  assert.equal(ls - ONE_CLOSURE.amount + 80000, BUDGET.scenarios.find((s) => s.id === "one-closure").budget);
+  assert.equal(BUDGET.october[0].budget - BUDGET.firstCut, BUDGET.fy27);
 });
 
-test("per-pupil line reproduces the district's level-funded and Path B cards", () => {
-  const a = M.budget(M.PLAN_A);
-  assert.ok(Math.abs(a.vsThreshold - -25.67) < 0.01, `Path A ${a.vsThreshold}`);
-  const b = M.budget(M.pathB(["MES", "WRN"], 4));
-  assert.ok(Math.abs(b.perPupil - 16306.24) < 0.01, `Path B ${b.perPupil}`);
-  assert.equal(b.penalty, 0);
-  assert.equal(b.gap, -590196);
+test("per-pupil line reproduces the district's December 1 figures", () => {
+  // level service: slide 14's $697.36 over and $1,816,235 penalty, with the debt exclusion
   const none = M.budget(M.PLAN_TODAY);
-  assert.ok(none.vsThreshold > 1081, "no-change overage on the corrected basis is above the printed $1,081");
-  assert.ok(Math.abs(M.PUPILS - BUDGET.scenarios[0].penalty / BUDGET.scenarios[0].perPupilVsThreshold) < 1, "pupil count matches the penalty card");
+  assert.ok(Math.abs(none.vsThreshold - 697.36) < 0.01, `no change ${none.vsThreshold}`);
+  assert.ok(Math.abs(none.penalty - 1816235) < 1);
+  assert.equal(M.TARGET, 1816235);
+  assert.ok(Math.abs(M.PUPILS - BUDGET.scenarios[0].penalty / BUDGET.scenarios[0].perPupilVsThreshold) < 0.01, "pupil count matches the penalty card");
+  // two closures without the exclusion: slide 12 prints $16,034.38 ($527.62 under)
+  const b = M.budget(M.pathB(["WES", "WRN"], 4), { basis: "strict" });
+  assert.ok(Math.abs(b.perPupil - 16034.38) < 1, `Path B ${b.perPupil}`);
+  assert.equal(b.penalty, 0);
+  // one closure with the exclusion: slide 9's $121.79 under, less the $80,000 its budget adds ($30.72 a pupil)
+  const one = M.budget(M.makePlan({ open: ["MES", "WES", "WRN"], msMerge: true }));
+  assert.ok(Math.abs(one.vsThreshold + 80000 / M.PUPILS - -121.79) < 1, `one closure ${one.vsThreshold}`);
+  assert.equal(one.penalty, 0);
 });
 
-test("valley savings: district figure for two closures, scaled estimate otherwise", () => {
-  assert.deepEqual(M.valleySavings(2), { amount: 1826527, fte: 16, kind: "district" });
-  assert.equal(M.valleySavings(1).kind, "estimate");
+test("valley savings: the district's one- and two-closure figures, estimates otherwise", () => {
+  assert.deepEqual(M.valleySavings(2, 4), { amount: 1754875, fte: 13, kind: "district", upperBound: false, src: PATH_B_SAVINGS.valley.src });
+  assert.equal(M.valleySavings(2, 6).upperBound, true);
+  assert.equal(M.valleySavings(1, 6).kind, "district");
+  assert.equal(M.valleySavings(1, 6).amount, 988158);
+  assert.equal(M.valleySavings(1, 4).kind, "estimate");
+  assert.equal(M.valleySavings(3).amount, Math.round((1754875 / 2) * 3));
   assert.equal(M.valleySavings(0).amount, 0);
 });
 
@@ -232,29 +247,30 @@ test("draft roadmap: a new valley school in fall 2029 makes six schools for some
   assert.deepEqual(M.planAt(r, 2029).open, ["NEW"]);
 });
 
-test("bond-exclusion basis: the target falls by about $500,000", () => {
-  assert.ok(Math.abs(M.TARGET_WITH_EXCLUSION - 2839080) < 500, `target ${M.TARGET_WITH_EXCLUSION}`);
-  const a = M.budget(M.PLAN_A, { basis: "exclusion" });
-  assert.ok(Math.abs(a.vsThreshold - -220.67) < 0.01, "Path A lands $220.67 under, the district's pre-correction figure");
-  const none = M.budget(M.PLAN_TODAY, { basis: "exclusion" });
-  assert.ok(Math.abs(none.vsThreshold - 1081.19) < 1, `no change is ~$1,081 over on this basis (${none.vsThreshold})`);
-  const ms = M.budget(M.makePlan({ msMerge: true, open: ["FES", "MES", "WRN"], valleyTop: 4 }), { basis: "exclusion" });
-  assert.ok(ms.gap < 0, "merging the middle schools and closing one valley school, grades 5-6 at Crossett Brook, meets the lower target (estimate)");
-  // the district's November 2 figure for one closure with grades 5-6 kept in the valley does not
-  const k6 = M.budget(M.makePlan({ msMerge: true, open: ["FES", "MES", "WRN"] }), { basis: "exclusion" });
-  assert.ok(k6.gap > 0, "one closure with grades 5-6 in the valley falls short even of the lower target");
+test("strict basis: counting older bond payments raises the target by about $500,000", () => {
+  assert.equal(M.TARGET_STRICT, 2318894);
+  assert.equal(M.targetFor(), M.TARGET);
+  assert.equal(M.targetFor({ basis: "strict" }), M.TARGET_STRICT);
+  const none = M.budget(M.PLAN_TODAY, { basis: "strict" });
+  assert.ok(Math.abs(none.vsThreshold - (697.36 + 193)) < 0.01, `no change ${none.vsThreshold}`);
+  // one closure with grades 5-6 in the valley meets the target, not the stricter one
+  const k6 = M.makePlan({ msMerge: true, open: ["FES", "MES", "WRN"] });
+  assert.ok(M.budget(k6).gap < 0);
+  assert.ok(M.budget(k6, { basis: "strict" }).gap > 0);
+  // links: x=0 is the strict reading; anything else (old x=1 links) is the default
+  assert.equal(M.basisFromParam("0"), "strict");
+  assert.equal(M.basisFromParam("1"), "exclusion");
+  assert.equal(M.basisFromParam(null), "exclusion");
+  assert.notEqual(M.evaluate(M.PLAN_TODAY, { basis: "strict" }).budget.gap, M.evaluate(M.PLAN_TODAY).budget.gap, "evaluate keys its cache on the choice");
 });
 
-test("health insurance update (November 2): either target falls by $300,000", () => {
-  assert.equal(M.targetFor({ health: true }), M.TARGET - 300000);
-  assert.equal(M.targetFor({ basis: "exclusion", health: true }), M.TARGET_WITH_EXCLUSION - 300000);
-  const a = M.budget(M.PLAN_A, { health: true });
-  assert.equal(a.gap, -300000, "Path A's cuts now leave $300,000 to spare");
-  assert.ok(Math.abs(a.vsThreshold - (-25.67 - 300000 / M.PUPILS)) < 0.01);
-  const none = M.budget(M.PLAN_TODAY, { basis: "exclusion", health: true });
-  // the finance director: $962.81 over, from $1,081 (our 2,565-pupil line gives about $964)
-  assert.ok(Math.abs(none.vsThreshold - 962.81) < 2, `no change is about $962.81 over (${none.vsThreshold})`);
-  assert.notEqual(M.evaluate(M.PLAN_TODAY, { health: true }).budget.gap, M.evaluate(M.PLAN_TODAY).budget.gap, "evaluate keys its cache on the choice");
+test("FY29: the district's projections for its one- and two-closure plans only", () => {
+  assert.equal(M.budget(M.pathB(["WES", "WRN"], 4)).fy29.id, "two");
+  assert.equal(M.budget(M.makePlan({ msMerge: true, open: ["FES", "WES", "WRN"] })).fy29.id, "one");
+  assert.equal(M.budget(M.makePlan({ msMerge: true, open: ["FES", "WES", "WRN"] })).fy29.cutsNeeded, 2840139);
+  assert.equal(M.budget(M.pathB(["WES", "WRN"], 6)).fy29, null);
+  assert.equal(M.budget(M.PLAN_TODAY).fy29, null);
+  assert.equal(M.budget(M.makePlan({ msMerge: true, open: ["FES", "WES", "WRN"], valleyTop: 4 })).fy29, null);
 });
 
 test("capacity, permit reading: each permit's own wording, staff counted where the permit counts them", () => {
@@ -300,11 +316,10 @@ test("capacity, middle schools: the merger puts about 257 7th and 8th graders at
   assert.equal(two.middle.find((m) => m.id === "CBMS").total, 386);
 });
 
-test("savings: keeping grades 5-6 in the valley makes the middle-school figure an upper limit", () => {
-  // On October 28 the administration said those versions would not reach the full $3.9 million.
+test("savings: keeping grades 5-6 in the valley uses the smaller merger figure, and two closures become an upper limit", () => {
   for (const p of M.PATH_B_PLANS) {
     const b = M.budget(p);
-    assert.equal(b.savings, PATH_B_SAVINGS.total, p.id);
+    assert.equal(b.savings, p.valleyTop === 4 ? PATH_B_SAVINGS.total : PATH_B_SAVINGS.valley.amount + ONE_CLOSURE.middle.amount, p.id);
     assert.equal(b.upperBound, p.valleyTop === 6, p.id);
     assert.equal(b.hasEstimate, p.valleyTop === 6, p.id);
   }
@@ -326,21 +341,18 @@ test("valley schools through grade 5: 6th graders go to Crossett Brook", () => {
   assert.ok(cb.total > 131 && cb.total < 256, `Crossett Brook holds its own 5th-6th graders plus valley 6th graders (${cb.total})`);
 });
 
-test("closing one school: the district's November 2 figure with grades 5-6 in the valley, our estimate otherwise", () => {
-  // grades 5-6 in the valley: the finance director's total for one closure plus the merger
+test("closing one school: the district's December 1 figures with grades 5-6 in the valley, our estimate otherwise", () => {
   const k6 = M.budget(M.makePlan({ open: ["MES", "WES", "WRN"], msMerge: true }));
-  assert.deepEqual(k6.items.map((i) => [i.id, i.amount, i.kind]), [["oneClosure", 2304281, "district"]]);
-  assert.equal(k6.fte, 24);
-  assert.equal(k6.upperBound, false, "the district's figure already reflects keeping them in the valley");
-  // grades 5-6 at Crossett Brook: the district's merger figure, and half its two-school figure for the closure
+  assert.deepEqual(k6.items.map((i) => [i.id, i.amount, i.kind]), [["middle", 1225282, "district"], ["valley", 988158, "district"]]);
+  assert.equal(k6.savings, ONE_CLOSURE.amount);
+  assert.equal(k6.fte, 21);
+  assert.equal(k6.upperBound, false);
+  // grades 5-6 at Crossett Brook: the larger merger figure, and the one-closure figure as our estimate
   const k4 = M.budget(M.makePlan({ open: ["MES", "WES", "WRN"], valleyTop: 4, msMerge: true }));
-  const valley = k4.items.find((i) => i.id === "valley");
-  assert.equal(valley.amount, Math.round(PATH_B_SAVINGS.valley.amount / 2));
-  assert.equal(valley.kind, "estimate");
-  assert.equal(k4.items.find((i) => i.id === "middle").kind, "district");
+  assert.equal(k4.items.find((i) => i.id === "valley").kind, "estimate");
+  assert.equal(k4.items.find((i) => i.id === "middle").amount, 1939361);
   assert.equal(k4.upperBound, false);
-  // without the merger, or with grade 6 only at Crossett Brook, the district's figure does not apply
-  assert.equal(M.budget(M.makePlan({ open: ["MES", "WES", "WRN"] })).items[0].id, "valley");
+  // grade 6 only at Crossett Brook: the larger merger figure as an upper limit
   assert.equal(M.budget(M.makePlan({ open: ["MES", "WES", "WRN"], valleyTop: 5, msMerge: true })).upperBound, true);
 });
 
@@ -357,10 +369,9 @@ test("option: one closure with Path B's grades, every version", () => {
     const r = M.evaluate(v.plan ?? o.plan);
     const w = want[v.id];
     assert.deepEqual(r.closed, [w.closed], v.id);
-    assert.equal(r.budget.savings, 2102942 + Math.round(1826527 / 2), v.id);
-    assert.equal(r.budget.gap, 323067, v.id);
-    assert.equal(M.evaluate(v.plan ?? o.plan, { health: true }).budget.gap, 23067, v.id);
-    assert.equal(M.evaluate(v.plan ?? o.plan, { basis: "exclusion", health: true }).budget.gap, -477121, v.id);
+    assert.equal(r.budget.savings, 1939361 + 988158, v.id);
+    assert.equal(r.budget.gap, -1111284, v.id);
+    assert.equal(M.evaluate(v.plan ?? o.plan, { basis: "strict" }).budget.gap, -608625, v.id);
     assert.equal(r.budget.upperBound, false, v.id);
     assert.equal(r.buildingsOpen, 6, v.id);
     assert.equal(r.moved.k12, w.moved, v.id);
@@ -369,22 +380,17 @@ test("option: one closure with Path B's grades, every version", () => {
     assert.deepEqual(r.capacity.overPeople, [], v.id);
     assert.equal(r.capacity.middle.find((m) => m.id === "CBMS").total, 256, "Crossett Brook as full as in Path B");
   }
-  // break-even for the one closure, counting the health insurance update
-  assert.equal(M.TARGET - 300000 - 2102942, 936331);
-  assert.equal(M.TARGET_WITH_EXCLUSION - 300000 - 2102942, 436143);
   // a quarter of Fayston's children to Warren fits Waitsfield's classrooms too
   const q = M.capacity(M.makePlan({ ...o.plan, split: { fayston: { WRN: 0.25 } } }));
   assert.ok(q.schools.every((s) => !s.overRooms && !s.overConsultant));
 });
 
-test("merger with three smaller cuts: meets the target on paper with no closure, as an upper limit", () => {
+test("merger with three smaller cuts: meets the target with no closure", () => {
   const o = M.OPTIONS.find((x) => x.id === "MS+cuts");
   const b = M.budget(o.plan);
-  assert.equal(b.savings, 3516215);
-  assert.equal(b.gap, -176942);
-  assert.equal(b.upperBound, true, "the merger figure assumes valley 5th and 6th graders fill Crossett Brook");
-  // break-even for the merger alone
-  assert.equal(M.TARGET - (583516 + 517000 + 312757), 1926000);
+  assert.equal(b.savings, 2638555);
+  assert.equal(b.gap, -822320);
+  assert.equal(b.upperBound, false, "the district's December 1 merger figure with grades 5-6 kept in the valley");
   assert.equal(M.evaluate(o.plan).moved.k12, 130);
 });
 
@@ -394,7 +400,7 @@ test("Pre-K center: a closed valley building kept for Pre-K, with its operating 
   assert.equal(M.decodePlan(M.encodePlan(plan)).prekCenter.school, "MES", "share links keep the center");
   const r = M.evaluate(plan);
   assert.equal(r.buildingsOpen, 6, "Moretown's building stays in use");
-  assert.equal(r.budget.savings, 2102942 + 1826527 - 185868);
+  assert.equal(r.budget.savings, 1225282 + 1754875 - 185868);
   const mes = r.capacity.schools.find((s) => s.id === "MES");
   assert.equal(mes.total, PREK_2026.bySchool.BPS.PK3 + PREK_2026.bySchool.BPS.PK4 + 64, "all of this year's district Pre-K children");
   assert.equal(r.capacity.schools.find((s) => s.id === "WES").byGrade.PK, undefined, "no Pre-K classes in the K-6 schools");
@@ -419,7 +425,8 @@ test("split: part of a closed town's children go to a second school", () => {
 test("option: close Fayston, Moretown as a Pre-K center, K-6 at Waitsfield, Warren, and Brookside, merge the middle schools", () => {
   const o = M.OPTIONS.find((x) => x.id === "B-center");
   const r = M.evaluate(o.plan);
-  assert.equal(r.budget.savings, 3743601);
+  assert.equal(r.budget.savings, 1754875 + 1225282 - 185868);
+  assert.equal(r.budget.upperBound, true);
   assert.equal(r.capacity.schools.find((s) => s.id === "WES").total, 252);
   assert.deepEqual(r.capacity.overPeople, ["WES"], "22 over the slides' 230");
   assert.equal(r.capacity.schools.find((s) => s.id === "WRN").total, 116);
@@ -506,8 +513,7 @@ test("option: the Pre-K center plan's Waitsfield version", () => {
   const o = M.OPTIONS.find((x) => x.id === "B-center");
   const v = o.versions.find((x) => x.id === "B-center-WES");
   const r = M.evaluate(v.plan);
-  assert.equal(r.budget.savings, 2102942 + 1826527 - 196038);
-  assert.equal(r.budget.savings, 3733431);
+  assert.equal(r.budget.savings, 1754875 + 1225282 - 196038);
   const at = (id) => r.capacity.schools.find((s) => s.id === id).total;
   assert.deepEqual([at("MES"), at("WRN"), at("BPS"), at("WES")], [238, 176, 415, 118]);
   assert.deepEqual(r.capacity.overPeople, ["MES"], "3 over the slides' 235");
@@ -524,12 +530,11 @@ test("option: three valley K-6 schools and a Pre-K center, every building kept",
   const o = M.OPTIONS.find((x) => x.id === "K6x3-center");
   const r = M.evaluate(o.plan);
   assert.equal(r.buildingsOpen, 7);
-  // the district's November 2 figure for one closure with grades 5-6 in the valley, less the center's building costs
-  assert.equal(r.budget.savings, 2304281 - 196038);
+  // the district's December 1 figures for one closure with grades 5-6 in the valley, less the center's building costs
+  assert.equal(r.budget.savings, 2213440 - 196038);
   assert.equal(r.budget.upperBound, false);
-  assert.equal(Math.round(r.budget.gap), 1231030);
-  assert.equal(Math.round(M.evaluate(o.plan, { basis: "exclusion" }).budget.gap), 730842);
-  assert.equal(Math.round(M.evaluate(o.plan, { basis: "exclusion", health: true }).budget.gap), 430842);
+  assert.equal(Math.round(r.budget.gap), -201167);
+  assert.equal(Math.round(M.evaluate(o.plan, { basis: "strict" }).budget.gap), 301492);
   assert.equal(r.capacity.schools.find((s) => s.id === "FES").total, 190);
   assert.deepEqual(r.capacity.overConsultant, ["FES"]);
   assert.equal(r.moved.k12, 213);

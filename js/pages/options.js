@@ -1,28 +1,34 @@
 import { h, moneyShort, num, store } from "../ui/dom.js";
 import { cite, cites, fold, note, pageHead, schoolShort, section, status, tag, unsure } from "../ui/kit.js";
 import { track } from "../ui/track.js";
-import { OPTIONS, TARGET, TARGET_WITH_EXCLUSION, encodePlan, evaluate, targetFor } from "../model/index.js";
+import { OPTIONS, TARGET, TARGET_STRICT, basisFromParam, basisParam, encodePlan, evaluate } from "../model/index.js";
 import { ref } from "../../data/sources.js";
-import { HEALTH_UPDATE, MODULAR, ONE_CLOSURE } from "../../data/budget.js";
+import { BUDGET, MODULAR, ONE_CLOSURE, PATH_B_SAVINGS } from "../../data/budget.js";
 
 const VALLEY_TOWNS = ["moretown", "waitsfield", "fayston", "warren"];
 const pairId = (plan) => [...plan.open].sort().join("+");
 const MOST_SCHOOLS = "Most schools for any child (valley / Waterbury-Duxbury)";
 
-// The district's savings figures assume valley 5th and 6th graders move to Crossett Brook. Where a plan keeps
-// them in the valley, the model marks its savings as an upper limit (budget.upperBound).
+// The district's two-closure figure assumes valley 5th and 6th graders move to Crossett Brook. Where a plan keeps
+// some of them in the valley with that figure, the model marks its savings as an upper limit (budget.upperBound).
 const fiveSixNote = (which, it) =>
-  `The district's savings figures assume valley 5th and 6th graders move to Crossett Brook. On October 28 an administrator said keeping them in the valley would leave about 126 students at Crossett Brook and would not achieve as many staff cuts, so ${which} would save less, with “an impact in terms of a penalty”: staff would have to stay to serve those students or be shared with Brookside. The district has not costed ${it}. `;
-const fiveSixCite = () => cite(ref("meeting1028", "keeping grades 5-6 in the valley"));
+  `The district's figure for closing two valley schools assumes valley 5th and 6th graders move to Crossett Brook. Keeping them in the valley keeps more teachers there, so ${which} would save less. For the merger the district gives both versions (${moneyShort(PATH_B_SAVINGS.middle.amount)} with them at Crossett Brook, ${moneyShort(ONE_CLOSURE.middle.amount)} with them in the valley), but it has not costed ${it}. `;
+const fiveSixCite = () => cite(ref("deck1201", "slides 8 and 11"));
 
-function score(plan, basis, reading, health) {
-  const r = evaluate(plan, { basis, reading, health });
+// The year after (FY29), where the district projected it: one closure with grades 5-6 kept in the valley, and two
+// closures with them at Crossett Brook (December 1).
+const fy29Text = (f) =>
+  !f ? "Not projected by the district" : f.id === "one" ? `About ${moneyShort(f.cutsNeeded)} more to cut, the district projects` : `Still under the limit, the district projects`;
+
+function score(plan, basis, reading) {
+  const r = evaluate(plan, { basis, reading });
   return {
     r,
     savings: r.budget.savings,
     gap: r.budget.gap,
     estimate: r.budget.hasEstimate,
     upperBound: r.budget.upperBound,
+    fy29: r.budget.fy29,
     buildings: r.buildingsOpen,
     overPeople: r.capacity.overPeople,
     overRooms: r.capacity.overRooms,
@@ -53,9 +59,8 @@ const range = (xs, f = num) => {
 export default {
   title: "Options beyond A and B",
   render(el, { params, setParams }) {
-    let basis = params.get("x") === "1" ? "exclusion" : "district";
+    let basis = basisFromParam(params.get("x"));
     let reading = params.get("w") === "permits" ? "permits" : "slides";
-    let health = params.get("hc") === "1";
     const host = h("div", {});
     const scored = h("p", { class: "small scored", role: "status" });
 
@@ -71,7 +76,7 @@ export default {
       h(
         "label",
         {},
-        h("input", { type: "radio", name: "basis", value, checked: basis === value, onchange: () => { basis = value; setParams({ x: value === "exclusion" ? 1 : null }); track("Savings Target Changed", { target: value === "exclusion" ? "lower" : "district", health_update: health }); draw(); } }),
+        h("input", { type: "radio", name: "basis", value, checked: basis === value, onchange: () => { basis = value; setParams({ x: basisParam(value), hc: null }); track("Savings Target Changed", { target: value }); draw(); } }),
         h("span", {}, h("strong", {}, label), h("br"), h("span", { class: "small muted" }, sub))
       );
 
@@ -84,25 +89,10 @@ export default {
         h(
           "div",
           { class: "choice choice--stack" },
-          radio("district", `${moneyShort(TARGET)}: the district's target`, "As presented on October 14 and 28."),
-          radio("exclusion", `${moneyShort(TARGET_WITH_EXCLUSION)}: if older bond payments are left out`, "State law leaves payments on bonds approved before July 1, 2026 out of the FY28 test. The district's target appears to count them; it has not said why.")
+          radio("exclusion", `${moneyShort(TARGET)}: older bond payments left out`, "As state law provides and as the district's December 1 slides count it. This is the cut that brings next year's budget to the state limit."),
+          radio("strict", `${moneyShort(TARGET_STRICT)}: older bond payments counted`, "Stricter: payments on bonds voters approved before July 1, 2026 counted in the FY28 test.")
         ),
-        h(
-          "label",
-          { class: "wonk-check opt-health" },
-          h("input", {
-            type: "checkbox",
-            checked: health,
-            onchange: (e) => {
-              health = e.target.checked;
-              setParams({ hc: health ? 1 : null });
-              track("Savings Target Changed", { target: basis === "exclusion" ? "lower" : "district", health_update: health });
-              draw();
-            },
-          }),
-          ` Count the November 2 health insurance update: about ${moneyShort(HEALTH_UPDATE.amount)} less to cut, from either target`
-        ),
-        h("p", { class: "hint" }, "Next year's health insurance rates came in lower than projected; the finance director called it \"roughly a $300,000 savings in our level service.\" The district's November 18 slide, titled as revised with the 2.5% health care rate, still gives $3,339,273 as the cut needed, though its level-service budget ($54,924,120) less this year's ($51,884,847) is $3,039,273 (our arithmetic). So this box starts off, and the site uses the district's $3,339,273. ", cite(HEALTH_UPDATE.src, "Nov 2 committee"), " ", cite(ref("deck1118", "slide 2"))),
+        h("p", { class: "hint" }, "Both come from the district's December 1 figures, which include the lower health insurance rates. Until November 18 the district's target was $3,339,273. ", cite(ref("deck1201", "slides 9 and 14"))),
         h("p", { class: "hint" }, "Why there are two targets: ", h("a", { href: "#/budget?at=options" }, "The budget"), ". ", cite(ref("vsa4001", "§ 4001(6)(B)"), "State law"))
       ),
       h(
@@ -128,7 +118,7 @@ export default {
     );
     assumptions.classList.add("no-print", "opt-assumptions");
     // A shared link with other settings opens the choices, so the reader sees what changed.
-    if (basis !== "district" || reading !== "slides" || health) assumptions.open = true;
+    if (basis !== "exclusion" || reading !== "slides") assumptions.open = true;
 
     el.append(
       pageHead({
@@ -149,7 +139,7 @@ export default {
               "li",
               {},
               h("strong", {}, "Saves"),
-              `: yearly savings. District figures for the Path A cuts, for closing two valley schools ($1.83M), and for merging the middle schools ($2.10M); the last two assume valley 5th and 6th graders move to Crossett Brook. Where a plan keeps grades 5-6 in the valley, the middle-school figure is an upper limit. For closing one school with the merger and grades 5-6 kept in the valley, we use the district's November 2 figure, about ${moneyShort(ONE_CLOSURE.amount)} in all. Otherwise our estimate for closing one school is half the two-school figure. Upper limits and estimates are marked `,
+              `: yearly savings. The district's figures: the Path A cuts; with valley 5th and 6th graders at Crossett Brook, ${moneyShort(PATH_B_SAVINGS.valley.amount)} for closing two valley schools and ${moneyShort(PATH_B_SAVINGS.middle.amount)} for merging the middle schools; with them kept in the valley, ${moneyShort(ONE_CLOSURE.valley.amount)} for closing one and ${moneyShort(ONE_CLOSURE.middle.amount)} for the merger (December 1). Other shapes use the nearest figure: two closures that keep grades 5-6 in the valley are an upper limit, and one closure that sends them to Crossett Brook is our estimate. Upper limits and estimates are marked `,
               tag("estimate"),
               "."
             ),
@@ -157,8 +147,9 @@ export default {
               "li",
               {},
               h("strong", {}, "Against the target"),
-              ": what would still have to come from cuts on the Path A list, or be paid as an excess spending penalty of roughly the same amount each year. \"May fall short\" and \"or more\" mark plans whose savings are an upper limit."
+              ": what would still have to come from cuts, or be paid as an excess spending penalty of roughly the same amount, in FY28. \"May fall short\" and \"or more\" mark plans whose savings are an upper limit."
             ),
+            h("li", {}, h("strong", {}, "The year after (FY29)"), `: the threshold falls again. The district projected two plans: one closure with grades 5-6 kept in the valley would need about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more in cuts, and two closures with grades 5-6 at Crossett Brook would stay under the limit. `, cite(ref("deck1201", "slides 10 and 13"))),
             h("li", {}, h("strong", {}, "Grades 5-6"), ": whether valley 5th and 6th graders stay in a valley school or go to Crossett Brook Middle School in Duxbury."),
             h(
               "li",
@@ -207,16 +198,16 @@ export default {
       const rows = [];
       for (const o of OPTIONS) {
         if (o.versions) {
-          rows.push({ o, versions: o.versions.map((v) => ({ v, s: score(v.plan ?? o.plan, basis, reading, health) })) });
+          rows.push({ o, versions: o.versions.map((v) => ({ v, s: score(v.plan ?? o.plan, basis, reading) })) });
         } else if (o.family) {
-          const s = o.family.map((p) => score(p, basis, reading, health));
+          const s = o.family.map((p) => score(p, basis, reading));
           rows.push({ o, family: s });
         } else {
-          rows.push({ o, s: score(o.plan, basis, reading, health) });
+          rows.push({ o, s: score(o.plan, basis, reading) });
         }
       }
-      const against = basis === "exclusion" ? `${moneyShort(TARGET_WITH_EXCLUSION)} (older bond payments left out)` : `the district's ${moneyShort(TARGET)} target`;
-      scored.textContent = `Scored against ${health ? `${moneyShort(targetFor({ basis, health }))}: ${against}, less the November 2 health insurance update` : against}, with wastewater limits ${reading === "permits" ? "as the state permits read" : "as on the slides"}.`;
+      const against = basis === "strict" ? `the stricter target, ${moneyShort(TARGET_STRICT)} (older bond payments counted)` : `the ${moneyShort(TARGET)} target (the district's December 1 figures)`;
+      scored.textContent = `Scored against ${against}, with wastewater limits ${reading === "permits" ? "as the state permits read" : "as on the slides"}.`;
       host.replaceChildren(
         note(
           "info",
@@ -243,6 +234,7 @@ export default {
         { class: "opt-metrics" },
         metric("Saves a year", `${s.upperBound ? "Up to " : ""}${moneyShort(s.savings)}`, s.estimate ? [" ", tag("estimate")] : null),
         metric("Against the target", gapCell(s.gap, s.upperBound)),
+        metric("The year after (FY29)", fy29Text(s.fy29)),
         metric("Buildings in use", String(s.buildings)),
         metric("Grades 5-6", s.r.plan.center56 ? `Every 5th and 6th grader at ${schoolShort(s.r.plan.center56)}` : s.r.plan.valleyTop === 6 ? "Stay in the valley" : "Go to Crossett Brook"),
         metric("Students fit", fitCell(s), null, { wide: true }),
@@ -256,7 +248,7 @@ export default {
         h(
           "p",
           { class: "opt-actions no-print" },
-          h("a", { href: `#/build?${encodePlan(plan)}${basis === "exclusion" ? "&x=1" : ""}${health ? "&hc=1" : ""}${reading === "permits" ? "&w=permits" : ""}`, onclick: () => track("Option Opened in Build", { option }) }, "Open in Build a plan"),
+          h("a", { href: `#/build?${encodePlan(plan)}${basis === "strict" ? "&x=0" : ""}${reading === "permits" ? "&w=permits" : ""}`, onclick: () => track("Option Opened in Build", { option }) }, "Open in Build a plan"),
           plan.open.length === 2 && plan.msMerge && !plan.prekCenter && !plan.center56
             ? [
                 " · ",
@@ -288,6 +280,7 @@ export default {
             { class: "opt-metrics" },
             metric("Saves a year", moneyShort(toCB.savings), muted(`the district's figure with grades 5-6 at Crossett Brook; an upper limit in the ${inValley} versions that keep them in the valley`)),
             metric("Against the target", gapCell(toCB.gap), muted(toCB.gap <= 0 ? `with grades 5-6 at Crossett Brook; the ${inValley} versions that keep them in the valley may fall short` : "more if grades 5-6 stay in the valley")),
+            metric("The year after (FY29)", fy29Text(toCB.fy29), muted("with grades 5-6 at Crossett Brook; not projected for the versions that keep them in the valley")),
             metric("Buildings in use", "5"),
             metric("Grades 5-6", `Crossett Brook in ${family.length - inValley} versions, valley in ${inValley}`),
             metric(
@@ -347,7 +340,7 @@ export default {
     function gapCell(gap, upperBound = false) {
       if (upperBound) {
         return gap <= 0
-          ? h("span", {}, unsure("May fall short"), muted(`${moneyShort(-gap)} to spare only if the district's full figure holds; the district says keeping grades 5-6 in the valley saves less`))
+          ? h("span", {}, unsure("May fall short"), muted(`${moneyShort(-gap)} to spare only if the full figure used holds; keeping grades 5-6 in the valley saves less`))
           : h("span", {}, `${moneyShort(gap)} short, or more`, muted("from cuts or a penalty"));
       }
       if (gap === 0) return h("span", { class: "status status--ok" }, "✓ Meets it exactly");

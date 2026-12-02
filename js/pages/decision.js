@@ -191,7 +191,7 @@ export default {
           {},
           finRow("Board members' scores", `${num(top.published)} points (${avg(top.total, membersN)} a member)`, `${num(second.published)} points (${avg(second.total, membersN)} a member)`, tag("district")),
           finRow("Schools that close", "Fayston and Moretown", "Fayston and Waitsfield"),
-          finRow("Savings", "$3.93M (the district's figure is the same for every pair)", "$3.93M", tag("district")),
+          finRow("Savings", "$3.69M (December 1; the district's figure is the same for every pair)", "$3.69M", tag("district")),
           finRow("Classrooms, fall 2027 by home address (November 18)", fall27(TOP, "rooms"), fall27(SECOND, "rooms"), cite(CLASSROOM_1118.src)),
           finRow("Classrooms, the administration's November 4 chart (Pre-K to 4, this year's students)", rooms(A, "pk4"), rooms(B, "pk4"), cite(CLASSROOM_CHART.src)),
           finRow("Classrooms, the administration's chart (Pre-K to 6)", rooms(A, "pk6"), rooms(B, "pk6"), cite(CLASSROOM_CHART.src)),

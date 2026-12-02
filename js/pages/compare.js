@@ -7,8 +7,8 @@ import { comparisonTable } from "../ui/compare-table.js";
 import { scoreSection } from "../ui/compare-score.js";
 import { MEASURES, SETUPS, jumpTo, nameWithSetup, pairLabel, setReading, versionList } from "../ui/compare-versions.js";
 import { track } from "../ui/track.js";
-import { PK_PLAN, evaluate, tableMismatches } from "../model/index.js";
-import { BUDGET, PATH_B_SAVINGS } from "../../data/budget.js";
+import { PK_PLAN, TARGET, evaluate, tableMismatches } from "../model/index.js";
+import { BUDGET, ONE_CLOSURE, PATH_B_SAVINGS } from "../../data/budget.js";
 import { DISTRICT_TABLES } from "../../data/district-scenarios.js";
 import { PREK_2026 } from "../../data/enrollment.js";
 import { FACILITIES, VALLEY } from "../../data/schools.js";
@@ -81,7 +81,7 @@ export default {
       const fitting = pathB.filter((v) => !v.r.capacity.overPeople.length);
       const fitCount = fitting.length;
       const fitList = fitCount ? ` ${bySetup(fitting)}` : "";
-      const target = BUDGET.requiredCut;
+      const target = TARGET;
       const surplus = PATH_B_SAVINGS.total - target;
       // the slides' own verdicts
       const slidesFit = DISTRICT_TABLES.filter((t) => /^No school/.test(t.headline)).length;
@@ -121,14 +121,14 @@ export default {
           h(
             "p",
             { class: "section-intro" },
-            `The district gives one savings figure for Path B, ${money(PATH_B_SAVINGS.total)} a year, ${money(surplus)} more than the ${money(target)} target; Path A saves the target exactly. `,
+            `The district gives one savings figure for Path B with grades 5-6 at Crossett Brook, ${money(PATH_B_SAVINGS.total)} a year (December 1), ${money(surplus)} more than the ${money(target)} target. `,
             tag("district"),
             " ",
-            cite(ref("deck", "slide 13")),
+            cite(PATH_B_SAVINGS.src),
+            ` For the six versions that keep grades 5-6 in the valley, the table uses the district's merger figure for that case (${money(ONE_CLOSURE.middle.amount)}) and its two-closure figure as an upper limit, since keeping those grades keeps more teachers in the valley. Path A's cuts add up to the October target, ${money(BUDGET.firstCut)}. `,
+            cite(ref("deck1201", "slides 8 and 11")),
             " ",
-            cite(ref("deck", "slide 19")),
-            " On October 28 an administrator said the versions that keep grades 5-6 in the valley would save less, because Crossett Brook would keep only about 126 students, and would have “an impact in terms of a penalty”: staff would have to stay to serve those students or be shared with Brookside. The district has not costed them, so the table shows its figure as an upper limit for those six. ",
-            cite(ref("meeting1028", "keeping grades 5-6 in the valley"))
+            cite(ref("deck", "slide 13"))
           ),
           h("p", { class: "section-intro" }, fitText),
           h("p", { class: "section-intro" }, "Measured against the classroom capacities the district's consultant counted in 2025, which count only rooms now used as classrooms, every version puts more students than that in at least one school. The consultant did not study Path B."),
@@ -316,15 +316,15 @@ function howToRead(onBack) {
         ),
         item(
           "Saves each year",
-          `The district's figures: Path A's cuts add up to the target exactly; Path B saves ${money(PATH_B_SAVINGS.valley.amount)} by closing two valley schools and ${money(PATH_B_SAVINGS.middle.amount)} by merging the middle schools. The district gave one savings figure for closing any two schools, so every pairing shows the same savings. `,
-          cite(ref("deck", "slide 13")),
+          `The district's December 1 figures: Path B saves ${money(PATH_B_SAVINGS.valley.amount)} by closing two valley schools and ${money(PATH_B_SAVINGS.middle.amount)} by merging the middle schools, with valley 5th and 6th graders at Crossett Brook. The district gave one savings figure for closing any two schools, so every pairing shows the same savings. Path A's cuts add up to the October target, ${money(BUDGET.firstCut)}. `,
+          cite(PATH_B_SAVINGS.src),
           " ",
-          cite(ref("deck", "slides 17-19")),
-          " Those figures assume valley 5th and 6th graders move to Crossett Brook. For the six versions that keep them in the valley, an administrator said on October 28 the savings would be lower, so the table marks the figure “Up to.” ",
+          cite(ref("deck", "slide 13")),
+          ` For the six versions that keep grades 5-6 in the valley, the merger saves ${money(ONE_CLOSURE.middle.amount)} (the district's figure for that case), and the two-closure figure is an upper limit, so the table marks the total “Up to.” `,
           tag("estimate"),
           " ",
-          cite(ref("meeting1028", "keeping grades 5-6 in the valley")),
-          " This page measures savings against the district's target; Options beyond A and B and Build a plan can also use the lower target if older bond payments are left out."
+          cite(ONE_CLOSURE.src),
+          ` This page measures savings against the ${money(TARGET)} target, the cut that brings next year's budget to the state limit by the district's December 1 figures; Options beyond A and B and Build a plan can also use the stricter target, which counts older bond payments.`
         ),
         item(
           "Buildings in use",

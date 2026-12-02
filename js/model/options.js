@@ -68,7 +68,7 @@ export const OPTIONS = [
         name: "Moretown as the Pre-K center",
         what: "Waitsfield and Warren teach K-6. About two thirds of Fayston's children go to Waitsfield and a third to Warren; about two thirds of Moretown's K-6 children go to Waitsfield and a third to Brookside.",
         notes: [
-          "Savings: the district's figures for closing two K-6 schools and merging the middle schools, minus Moretown's building operating costs ($185,868, not counting custodial staff). That is $404,328 over the target on paper.",
+          "Savings: the district's December 1 figures for closing two valley schools ($1,754,875, an upper limit here) and for the merger with grades 5-6 kept in the valley ($1,225,282), minus Moretown's building operating costs ($185,868, not counting custodial staff). That is $978,054 over the target on paper.",
           "Brookside would hold about 461 students: under its occupancy of 480 counting students only, over it if staff count (about 553 with our staff estimate), and 62 over the consultant's classroom capacity of 399. Waitsfield would hold about 252: 22 over the slides' 230, under the 1991 permit's 300 (about 297 with our staff estimate, which that permit does not count), and 78 over the consultant's 174. Fitting Waitsfield under 230 would take a permit increase or sending about 22 more children to Warren, which has room. Warren (about 116) and Moretown (118 Pre-K children) are within every limit. Reaching the consultant's classroom space would take about 2 portable units each at Brookside and Waitsfield.",
           "If Crossett Brook keeps its 5th and 6th graders instead (a choice in Build a plan): Brookside holds about 315 and needs no portables, Crossett Brook about 146, Waterbury and Duxbury children attend 4 K-12 schools instead of 3, and 64 fewer students change schools.",
         ],
@@ -89,20 +89,20 @@ export const OPTIONS = [
           split: { waitsfield: { WRN: 0.2 }, fayston: { MES: 0.2 } },
         }),
         notes: [
-          "Savings: the same district figures, minus Waitsfield's building operating costs ($196,038, about $10,000 more than Moretown's). That is $394,158 over the target on paper.",
+          "Savings: the same district figures, minus Waitsfield's building operating costs ($196,038, about $10,000 more than Moretown's). That is $967,884 over the target on paper.",
           "Waitsfield's disputed wastewater limit stops mattering: its 118 Pre-K children fit under 230 or 300. Moretown would hold about 238 K-6 students: 3 over the slides' 235 (about 3 more Waitsfield children going to Warren would bring it under) and 73 over the consultant's 165. Warren would hold about 176: under its 237, and 21 over the consultant's 155. Brookside would hold about 415: under its occupancy of 480 counting students only, over it if staff count (about 498 with our staff estimate), and 16 over the consultant's 399. Under the permits' reading, which counts staff at Moretown and Warren, no split of these two towns fits both schools: one is always slightly over. Reaching the consultant's classroom space would take about 2 portable units at Moretown, 1 at Warren, and 1 at Brookside.",
           "About 351 K-12 students change schools, 52 fewer than with Moretown as the center, because Moretown's children stay where they are. Waitsfield and Fayston children would attend 4 K-12 schools; everyone else 3.",
         ],
       },
     ],
     notes: [
-      "The merger figure is an upper limit because valley 5th and 6th graders stay in the valley. Nothing is counted for an empty Crossett Brook: the district has published no operating cost for it, and an empty building still needs heat, power, and upkeep, more so during repairs.",
-      "Pre-K staff: the district's Path B tables already plan Pre-K classes in both valley schools that stay open, so its savings figure likely still pays for Pre-K teachers; here they would teach at the center instead. Not counted: staff a Pre-K-only building may need, such as a custodian, office staff, or a nurse. The margin over the target is the room for those costs, and less if the merger saves less than the district's figure.",
+      "The closure figure is an upper limit: the district's figure for closing two schools assumes valley 5th and 6th graders move to Crossett Brook, and here they stay in the valley. The merger figure is the district's for grades 5-6 kept in the valley; it is our estimate here, since Crossett Brook's own 5th and 6th graders move to Brookside too. Nothing is counted for an empty Crossett Brook: the district has published no operating cost for it, and an empty building still needs heat, power, and upkeep, more so during repairs.",
+      "Pre-K staff: the district's Path B tables already plan Pre-K classes in both valley schools that stay open, so its savings figure likely still pays for Pre-K teachers; here they would teach at the center instead. Not counted: staff a Pre-K-only building may need, such as a custodian, office staff, or a nurse. The margin over the target is the room for those costs, and less if closing two K-6 schools saves less than the district's figure.",
       "No portable classrooms are included; either version would need about 4 units to reach the consultant's classroom space, about $1.2M to $1.4M over two years, a one-time cost outside the yearly savings (step 6 in Build a plan adds them). The splits are estimates: the district's tables send most of a town to one school, and we do not know where families live. Build a plan lets you set each share to the percent. Waterbury and Duxbury 3- and 4-year-olds would go to the center for Pre-K, unless it serves valley families only.",
       "On October 28 a board member asked to see versions with Pre-K in one of the closed buildings instead of in the schools that stay open. An administrator offered to bring one, adding that it \"would be keeping a building. So our numbers are going to be going down.\"",
       "At the November 2 committee meeting, a board member said moving Crossett Brook's 5th and 6th graders back to Brookside was looked at last year and \"was going to be incredibly challenging and tight squeeze... it wasn't logistically feasible,\" with concerns about the cafeteria. The superintendent said that for Brookside he \"would go with the functional capacity,\" the consultant's 399, rather than the occupancy of 480. On moving Pre-K to a building of its own he said: \"We would not recommend that for next year without... a lot of further work and research.\"",
     ],
-    refs: [ref("deck", "slide 22"), ref("deck", "slides 17-18"), ref("deck", "slides 27-32"), ref("truexCap", "Capacities"), ref("meeting1028", "Pre-K in a separate building"), ref("meeting1102", "Brookside and Pre-K")],
+    refs: [ref("deck", "slide 22"), ref("deck1201", "slides 8 and 11"), ref("deck", "slides 27-32"), ref("truexCap", "Capacities"), ref("meeting1028", "Pre-K in a separate building"), ref("meeting1102", "Brookside and Pre-K")],
   },
   {
     id: "K6x3-center",
@@ -111,11 +111,11 @@ export const OPTIONS = [
     what: "Waitsfield's building becomes a Pre-K center for valley families; Fayston, Moretown, and Warren teach K-6, and grades 5-6 stay in the valley. Crossett Brook's 7th and 8th graders move to Harwood. No building closes. Waitsfield's K-6 children go to the nearest open school, Fayston, unless you split them in Build a plan. Suggested by a resident, who proposed testing each valley building as the center, Waitsfield first because it sits near the middle of the valley.",
     plan: makePlan({ id: "K6x3-center", open: ["FES", "MES", "WRN"], valleyTop: 6, msMerge: true, prekCenter: { school: "WES", scope: "valley" } }),
     notes: [
-      "Savings: the district's figure for closing one valley school with the middle schools merged and grades 5-6 kept in the valley, $2,304,281 in all (November 4), minus Waitsfield's building operating costs ($196,038). That is about $2.11M: about $1.23 million short of the district's target and about $731,000 short of the lower one (about $431,000 short of it counting the health insurance update). With Fayston, Moretown, or Warren as the center instead, only the building's operating costs change (about $2.12M to $2.13M). Before November 2 the site used our own estimate here, about $2.82M.",
+      "Savings: the district's December 1 figures for closing one valley school with the middle schools merged and grades 5-6 kept in the valley ($2,213,440 in all), minus Waitsfield's building operating costs ($196,038). That is about $2.02M: about $201,000 over the target and about $301,000 short of the stricter one, which counts older bond payments. With Fayston, Moretown, or Warren as the center instead, only the building's operating costs change. For one closure the district projects about $2.84 million more to cut in FY29, before the cost of keeping a Pre-K building open.",
       "Its suggester proposed accepting a smaller budget increase or penalty in FY28 while the state's funding formula changes. On November 2 the superintendent said of moving Pre-K: \"We would not recommend that for next year without... a lot of further work and research.\"",
       "Every building stays in use, so its deferred maintenance stays too. Fayston would hold about 190 K-6 students: under its 250 on the slides, and 51 over the consultant's 139. Moretown (137) and Warren (87) have room, so a split of Waitsfield's children would ease Fayston. Brookside keeps its own Pre-K.",
     ],
-    refs: [ref("deck1104", "slide 10"), ref("deck", "slide 23"), ref("truexCap", "Capacities")],
+    refs: [ref("deck1201", "slides 8-10"), ref("deck", "slide 23"), ref("truexCap", "Capacities")],
   },
   {
     id: "MS-only",
@@ -123,7 +123,8 @@ export const OPTIONS = [
     name: "Merge the middle schools, keep all four valley schools",
     what: "Crossett Brook's 7th and 8th graders move to Harwood. No valley school closes. The rest of the savings would come from cuts or a penalty.",
     plan: makePlan({ id: "MS-only", msMerge: true }),
-    notes: ["Uses the district's middle school savings figure as an upper limit."],
+    notes: ["Uses the district's December 1 figure for the merger with valley 5th and 6th graders kept in the valley: $1,225,282 and 13 positions."],
+    refs: [ref("deck1201", "slide 8")],
   },
   {
     id: "MS+cuts",
@@ -132,11 +133,11 @@ export const OPTIONS = [
     what: "Crossett Brook's 7th and 8th graders move to Harwood, every valley school stays open through grade 6, and three of Path A's smaller cuts fill the rest: special programming, the Pre-K tuition model, and athletics and activities. Daily busing and intervention staff stay.",
     plan: makePlan({ id: "MS+cuts", msMerge: true, cuts: ["special", "prek", "athletics"] }),
     notes: [
-      "Every plan that closes no school and keeps busing has to merge the middle schools and make at least three of Path A's five smaller cuts; this is one of those combinations. The students who change schools are about 130 Crossett Brook 7th and 8th graders, the same students who move in every Path B version, and district Pre-K classes end (about 118 children a year).",
-      "Its largest number comes from Path B. The district costed the merger ($2,102,942) with valley 5th and 6th graders filling Crossett Brook; on October 28 the finance director said keeping only Crossett Brook's own 5th and 6th graders there means fewer staff cuts. This version meets the district's target only if the merger still saves at least $1,926,000; on October 14 the district put the merger at $1,783,005. Against the lower target it needs $1,425,812. On November 4 the district put the merger plus one closure, with grades 5-6 in the valley, at $2,304,281 in all, so, if that total is simply the merger plus the one closure (our arithmetic), the merger alone would reach $1,926,000 only if closing that school saved less than about $378,000.",
+      "With the December 1 figures, a plan that closes no school and keeps busing can meet the target with the merger and two or more of Path A's five smaller cuts; this one makes three. The students who change schools are about 130 Crossett Brook 7th and 8th graders, the same students who move in every Path B version, and district Pre-K classes end (about 118 children a year).",
+      "Its largest number is the merger. On December 1 the district costed it with valley 5th and 6th graders kept in the valley for the first time: $1,225,282 and 13 positions, against $1,939,361 with them at Crossett Brook. With the three cuts that is $2,638,555, about $822,000 over the target and about $320,000 over the stricter one. Against the October target ($3,339,273) it was short. The district has not projected it for FY29.",
       "The three cuts are among those the district called devastating. Special programming (Farm to School, outdoor education, and learning center supports) has not been itemized; the athletics line includes $85,000 of athletic travel; and the district says private Pre-K programs lack room.",
     ],
-    refs: [ref("deck", "slides 13 and 18"), ref("oct14", "savings estimates"), ref("meeting1028", "merger without valley grades 5-6")],
+    refs: [ref("deck", "slide 13"), ref("deck1201", "slide 8")],
   },
   ...["FES", "MES", "WES", "WRN"].map((closed) => ({
     id: `MS+close-${closed}`,
@@ -146,9 +147,10 @@ export const OPTIONS = [
     what: "Crossett Brook's 7th and 8th graders move to Harwood, and one valley school closes; its students go to the nearest open school. Grades 5-6 stay in the valley.",
     plan: makePlan({ id: `MS+close-${closed}`, msMerge: true, open: ["FES", "MES", "WES", "WRN"].filter((x) => x !== closed) }),
     notes: [
-      "Savings: the district's figure for this plan, given at the November 2 committee meeting and presented on November 4: $2,304,281 in all, with about 24 positions on the November 18 slide (21 said on November 2; Path B: $3.93 million and 32.5), which its slide calls a net loss of $1,625,188 in savings. The finance director said keeping valley 5th and 6th graders in the valley leaves about 131 students at Crossett Brook, which \"still impacts the merger of the middle schools.\" Counting the lower health insurance rates she announced the same day, it would still mean a penalty of $165,324 in FY28, and in FY29 either a $325,299 penalty or at least $350,000 more in cuts. No portable classrooms would be needed, \"but they're larger, much larger class sizes.\" She did not say which school; the site uses the figure for each.",
+      "Savings: the district's December 1 figures for this plan: $988,158 for closing one valley school (8 positions) and $1,225,282 for the merger (13), $2,213,440 in all (Path B: $3.69 million and 31). The finance director described Fayston closing; the site uses the figures for each school. With the new student weights the district says it would have no penalty in FY28, counting the debt exclusion. For FY29 it projects that a level-service budget would be $1,044.06 per pupil over the limit, a $2,681,125 penalty, so about $2,840,139 more would have to be cut. Its FY28 budget slide is $80,000 higher than the savings imply; the deck does not say why.",
+      "Earlier figures: about $2.3 million and 21 positions (November 2), then $2,304,281 with a $165,324 penalty and about 24 positions (November 4 and 18). On November 2 the finance director said no portable classrooms would be needed, \"but they're larger, much larger class sizes.\"",
     ],
-    refs: [ref("deck1104", "slides 10-11"), ref("deck1118", "slide 3"), ref("meeting1102", "closing one school"), ref("qdoc", "closing one school")],
+    refs: [ref("deck1201", "slides 8-10"), ref("deck1104", "slides 10-11"), ref("meeting1102", "closing one school"), ref("qdoc", "closing one school")],
   })),
   {
     id: "K4x3",
@@ -203,15 +205,14 @@ export const OPTIONS = [
       },
     ],
     notes: [
-      "Savings, about $3.02 million: the district's figure for merging the middle schools ($2,102,942), which assumes valley 5th and 6th graders fill Crossett Brook, as they would here (about 256 students in grades 5-6), plus our estimate for closing one school, half the district's figure for two ($913,264). That is about $323,000 short of the district's target. Counting the lower health insurance rates reported on November 2 (about $300,000), it is about $23,000 short. Against the lower target, which leaves out older bond payments, it would have about $477,000 to spare.",
-      "Everything turns on what one closure saves, and the district has not costed one closure with grades 5-6 at Crossett Brook. Counting the health insurance rates, it would have to save about $936,000 to meet the district's target, or about $436,000 to meet the lower one. The board's question-and-answer document says closing one school \"does not look like it would save enough money to make it worthwhile,\" because staff would move rather than all be cut, and an administrator said on October 28: \"One building will not get us to where we need to be.\" The district's November 2 figure for one closure keeps grades 5-6 in the valley (about $2.3 million in all, with the merger); the finance director said that is part of why it saves less, since only about 131 students would remain at Crossett Brook. The threshold drops again in FY29, when she said that version would need at least $350,000 more; this one has not been projected.",
+      "Savings, about $2.93 million, an estimate: the district's December 1 figure for merging the middle schools with valley 5th and 6th graders at Crossett Brook ($1,939,361), as they would be here (about 256 students in grades 5-6), plus its figure for closing one valley school, $988,158, which it gave for grades 5-6 kept in the valley. That is about $1.11 million over the target and about $609,000 over the stricter one.",
+      "The district has not costed one closure with grades 5-6 at Crossett Brook, so the closure figure here is our estimate: moving those grades out of the valley could change what one closure saves either way. On December 1 the district projected one closure with grades 5-6 kept in the valley to need about $2.84 million more in cuts in FY29 ($2.21 million saved in FY28); this version saves more, about $714,000, because the merger figure is larger, but it has not been projected. The board's question-and-answer document says closing one school \"does not look like it would save enough money to make it worthwhile,\" because staff would move rather than all be cut, and an administrator said on October 28: \"One building will not get us to where we need to be.\"",
       "When the superintendent said on November 2 that Path B is \"the best option educationally,\" one reason he gave was its grade pattern, which this plan shares: \"K to four buildings, a 5 to six building and a 7 through 12.\" Another was the number of classes per building, and with three valley schools instead of two there would be fewer classes per grade in each. As in Path B, every valley child would attend 4 K-12 schools, and younger children from the closed school would attend 5; this year's 3rd graders there would change schools two years in a row. Valley 5th and 6th graders would ride to Duxbury, about 31 minutes by car from Warren village before bus stops; routes have not been modeled, and the consultant's planning guideline is 45 minutes at most for elementary riders.",
       "Three valley buildings stay open instead of two, so shared staff such as nurses and specialists are spread over more buildings than in Path B. The superintendent said on November 2 that with one closure \"you would have to take that capacity probably from Crossett Brook, who is a full-time nurse now... There's not an even split.\" Pre-K stays in district schools, as the administration recommended for next year; our counts put 30 Pre-K children at each open valley school (42 at Warren), the district's planning numbers. Where Moretown stays open, its meals still come from Harwood by car; the superintendent said the district would need other options.",
     ],
     refs: [
-      ref("deck", "slides 17-18"),
+      ref("deck1201", "slides 8-11"),
       ref("meeting1102", "closing one school"),
-      ref("meeting1102", "health insurance update"),
       ref("qdoc", "closing one school"),
       ref("meeting1028", "closing one school"),
       ref("truexCap", "Capacities"),
@@ -235,7 +236,7 @@ export const OPTIONS = [
         name: "Waitsfield as the grades 5-6 center",
         what: "Moretown and Warren teach Pre-K to 4, the pair the board's November 4 straw poll chose (on November 18 the board advanced Moretown for closure instead). Waitsfield's building, near the middle of the valley, teaches grades 5 and 6.",
         notes: [
-          "Savings: the district's Path B figures, minus Waitsfield's building operating costs ($196,038). That is $394,158 over the target on paper.",
+          "Savings: the district's December 1 Path B figures, minus Waitsfield's building operating costs ($196,038). That is $1,681,963 over the target on paper.",
           "Waitsfield would hold about 256 5th and 6th graders: 26 over the slides' 230, under the 1991 permit's 300, and 82 over the consultant's 174. They need about 12 classes and Waitsfield has 11 classrooms, so about one portable unit (two rooms), or a room now used for something else. The town sewer the school is to join by about fall 2028 would end the wastewater question. Waitsfield has a full kitchen. Moretown (about 134) and Warren (about 227) match the district's November 4 classroom chart for this pair: Moretown needs 6 of its 11 classrooms and Warren 12 of its 14. (The district's November 18 count for fall 2027, with grades 5-6 at Crossett Brook rather than Waitsfield, has Moretown using all 11.) Warren is over its 237 if staff count, as its permit says.",
           "By car, Waitsfield is about 21 minutes from Waterbury village and 13 from Warren village; in Path B, valley 5th and 6th graders ride to Duxbury, about 31 minutes from Warren village.",
         ],
@@ -247,7 +248,7 @@ export const OPTIONS = [
         what: "Moretown and Waitsfield teach Pre-K to 4. Warren's building, the largest in the valley (14 classrooms), teaches grades 5 and 6.",
         plan: makePlan({ id: "center56-WRN", open: ["MES", "WES"], valleyTop: 4, msMerge: true, center56: "WRN" }),
         notes: [
-          "Savings: the same figures, minus Warren's building operating costs ($183,521). That is $406,675 over the target on paper.",
+          "Savings: the same figures, minus Warren's building operating costs ($183,521). That is $1,694,480 over the target on paper.",
           "Warren is the only valley building with room for the 12 classes on the district's count of classrooms. Its 256 students would be 19 over its permit of 237 even without staff, which its permit counts, and 101 over the consultant's 155. Waitsfield would hold about 217 children in Pre-K to 4: under 230, but 13 classes for 11 classrooms; on the district's chart for this pair, sending some children to Moretown, which has room, would fit both.",
           "Warren is the farthest valley school from Waterbury: about 35 minutes by car from Waterbury village.",
         ],
@@ -259,7 +260,7 @@ export const OPTIONS = [
         what: "Waitsfield and Warren teach Pre-K to 4, the pair the board's scores ranked first. Moretown's building, the closest valley school to Waterbury, teaches grades 5 and 6.",
         plan: makePlan({ id: "center56-MES", open: ["WES", "WRN"], valleyTop: 4, msMerge: true, center56: "MES" }),
         notes: [
-          "Savings: the same figures, minus Moretown's building operating costs ($185,868). That is $404,328 over the target on paper.",
+          "Savings: the same figures, minus Moretown's building operating costs ($185,868). That is $1,692,133 over the target on paper.",
           "Moretown would hold about 256 5th and 6th graders: 21 over its 235 even without staff, 91 over the consultant's 165, and 12 classes for 11 classrooms. Its kitchen is a prep kitchen whose meals come from Harwood by car. Waitsfield would hold about 239 children in Pre-K to 4, over the slides' 230 and the consultant's 174.",
           "About 17 minutes by car from Waterbury village, and 23 from Warren village. This version moves the most students next fall (about 497 in K-12).",
         ],
@@ -271,7 +272,7 @@ export const OPTIONS = [
       "Why a resident suggested it: the administration's long-term plan moves Brookside into Crossett Brook, and its principals named \"potential relocation of the Waterbury Duxbury Elementary School to the current CBMS campus\" among the changes their recommended grade setup leaves room for. A board member's published notes say Crossett Brook could not then hold valley 5th and 6th graders too: Brookside plus Crossett Brook's own 5th and 6th graders is about 470 students, the consultant modeled room for up to 515 with a small addition, and adding about 125 valley children comes to about 600. A 5-6 center in the valley gives those grades a home that does not depend on that sequence.",
       "Its weak points: renovating Crossett Brook needs a bond, and under Act 169 payments on a new bond count against the threshold; the superintendent said on November 4 that construction takes years from planning to opening. Until then Crossett Brook stands empty and Brookside keeps its building. No district table or costing covers this plan, every center building is over the consultant's capacity, and on the slides' limits the center is over its wastewater number in every version.",
     ],
-    refs: [ref("deck", "slides 17-18"), ref("deck1104", "slides 6-9"), ref("meeting1104", "principals' letter"), ref("maconScores", "Why sequence matters"), ref("meeting1104", "bonds and construction"), ref("truexCap", "Capacities"), ref("osrm", "table service, towns and schools")],
+    refs: [ref("deck1201", "slide 11"), ref("deck1104", "slides 6-9"), ref("meeting1104", "principals' letter"), ref("maconScores", "Why sequence matters"), ref("meeting1104", "bonds and construction"), ref("truexCap", "Capacities"), ref("osrm", "table service, towns and schools")],
     startNote: "No district table or costing covers this plan. Renovating Crossett Brook needs a bond, which under Act 169 counts against the threshold.",
   },
   {
@@ -280,6 +281,6 @@ export const OPTIONS = [
     name: "Close two valley schools, keep both middle schools",
     what: "Two valley schools close; Crossett Brook stays a grades 5-8 school. The rest of the savings would come from cuts or a penalty. Shown here for Moretown + Warren staying open, with valley 5th and 6th graders at Crossett Brook.",
     plan: makePlan({ id: "two-only", open: ["MES", "WRN"], valleyTop: 4 }),
-    notes: ["Uses the district's savings figure for closing two valley schools."],
+    notes: ["Uses the district's December 1 figure for closing two valley schools, $1,754,875."],
   },
 ];

@@ -63,7 +63,7 @@ test("straw poll: 9 to 4 as announced, 64.45 weighted points; by members' own sh
 });
 
 test("grades 5-6 center: savings, buildings, and where children go", () => {
-  const want = { WES: [3733431, 457], WRN: [3745948, 470], MES: [3743601, 497] };
+  const want = { WES: [3694236 - 196038, 457], WRN: [3694236 - 183521, 470], MES: [3694236 - 185868, 497] };
   for (const [c, [savings, moved]] of Object.entries(want)) {
     const open = ["MES", "WES", "WRN"].filter((x) => x !== c);
     const p = M.makePlan({ open, valleyTop: 4, msMerge: true, center56: c });
@@ -145,4 +145,16 @@ test("November 18 roll calls: every member but the chair, weighted totals, and b
   assert.deepEqual(fes.count, { yes: 13, no: 0, notHeard: 0 });
   assert.equal(fes.yes, 9280);
   assert.ok(fes.passes && fes.twoThirdsBoard);
+});
+
+test("every December 1 hearing quote appears in the cached transcript, piece by piece", async () => {
+  const { MEETING_1201 } = await import("../data/decision.js");
+  const transcript = norm(readFileSync(new URL("../sources/2026-12-01-closure-hearing/hearing-transcript.txt", import.meta.url), "utf8"));
+  for (const g of MEETING_1201.groups) {
+    for (const q of g.items) {
+      for (const piece of q.text.split("...").map((x) => norm(x)).filter(Boolean)) {
+        assert.ok(transcript.includes(piece), `not in the transcript (${q.who}): "${piece}"`);
+      }
+    }
+  }
 });

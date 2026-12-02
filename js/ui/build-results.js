@@ -1,11 +1,11 @@
 // Results for the "Build a plan" page: budget, buildings, students, and a comparison with the
 // district's plans. The panel is rebuilt on every change; the controls are not.
 
-import { BUDGET, HEALTH_UPDATE, MODULAR, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS } from "../../data/budget.js";
+import { BUDGET, MODULAR, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS } from "../../data/budget.js";
 import { ATTENDING } from "../../data/enrollment.js";
 import { FACILITIES, SCHOOLS, TOWNS, VALLEY } from "../../data/schools.js";
 import { ref } from "../../data/sources.js";
-import { EXCLUSION_PER_PUPIL, PK_PLAN, PLAN_A, PLAN_TODAY, PUPILS, TARGET, TARGET_WITH_EXCLUSION, budget, effectiveSplit, encodePlan, evaluate, pathB, receivingSchool, townSchool } from "../model/index.js";
+import { EXCLUSION_PER_PUPIL, PK_PLAN, PLAN_A, PLAN_TODAY, PUPILS, TARGET, TARGET_STRICT, budget, effectiveSplit, encodePlan, evaluate, pathB, receivingSchool, townSchool } from "../model/index.js";
 import { h, listJoin, money, moneyShort, num, plural, store } from "./dom.js";
 import { cite, note, schoolName, schoolShort, status, tag, term, unsure } from "./kit.js";
 import { heatGrid } from "./heat.js";
@@ -16,14 +16,14 @@ const pc = (x) => `${Math.max(0, Math.min(100, x * 100)).toFixed(2)}%`;
 const fte = (n) => (Number.isInteger(n) ? num(n) : num(n, 1));
 const sr = (text) => h("span", { class: "wonk-sr" }, text);
 const TODAY_SCHOOLS = 3; // every child attends three K-12 schools today
-// "No change" is the district's level-service budget (slide 10)
+// "No change" is the district's level-service budget (December 1, slide 14)
 const LEVEL_SERVICE = BUDGET.scenarios.find((x) => x.id === "level-service");
 const STATE_LAW = () => cite(ref("vsa4001", "§ 4001(6)(B)"), "State law");
 // Pre-K in our own estimates: the planning numbers in the district's capacity tables
 const PK_WORDS = `${PK_PLAN.FES} at each valley school that stays open (${PK_PLAN.WRN} at Warren) and ${PK_PLAN.BPS} at Brookside`;
 
-const lowerTarget = (b) => b.basis === "exclusion";
-const targetWord = (b) => (lowerTarget(b) ? "the lower target" : "the target");
+const strictTarget = (b) => b.basis === "strict";
+const targetWord = (b) => (strictTarget(b) ? "the stricter target" : "the target");
 
 // What the plan would save if the portable classrooms' cost all came out of next year's budget, at the high
 // and low ends of the district's quote ({ lo, hi }); null when the plan adds none.
@@ -51,7 +51,7 @@ export function verdictSentence(r) {
     b.gap > 0
       ? `It is ${b.upperBound ? "at least " : ""}${money(b.gap)} short of ${targetWord(b)}.`
       : b.upperBound
-        ? `It would meet ${targetWord(b)} only if the district's full figure holds.`
+        ? `It would meet ${targetWord(b)} only if the full figure used here holds.`
         : portablesShort(b)
           ? `It meets ${targetWord(b)} before portable classrooms, but ${portWould(b)} fall short if their cost all came out of next year's budget.`
           : `It meets ${targetWord(b)} ${spare(b)}.`;
@@ -74,8 +74,8 @@ function verdictWords(b) {
   if (b.gap > 0) return [`Short of ${targetWord(b)} by ${b.upperBound ? "at least " : ""}${money(b.gap)}`];
   if (b.upperBound) {
     return [
-      `Meets ${targetWord(b)} only if the district's full figure holds (then ${b.gap === 0 ? "nothing" : money(-b.gap)} to spare${b.oneTime.portables ? ", before portable classrooms" : ""}).`,
-      "The district said this version saves less and could mean a penalty.",
+      `Meets ${targetWord(b)} only if the full figure used here holds (then ${b.gap === 0 ? "nothing" : money(-b.gap)} to spare${b.oneTime.portables ? ", before portable classrooms" : ""}).`,
+      "The district's figure assumes valley 5th and 6th graders move to Crossett Brook; this version keeps some in the valley, so it saves less.",
     ];
   }
   if (portablesShort(b))
@@ -86,12 +86,12 @@ function verdictWords(b) {
   return [`Meets ${targetWord(b)} ${spare(b)}`];
 }
 
-const shortText = (b) => `${lowerTarget(b) ? `Short of lower target by ${moneyShort(b.gap)}` : `Short ${moneyShort(b.gap)}`}${b.upperBound ? " or more" : ""}`;
+const shortText = (b) => `${strictTarget(b) ? `Short of stricter target by ${moneyShort(b.gap)}` : `Short ${moneyShort(b.gap)}`}${b.upperBound ? " or more" : ""}`;
 // The savings status in the summary strip and (brief) the phone bar.
 const budgetMark = (b, brief = false) =>
   mayFallShort(b)
     ? unsure(brief ? "May fall short" : `May fall short of ${targetWord(b)}`)
-    : status(b.gap <= 0, lowerTarget(b) ? "Meets lower target" : "Meets target", shortText(b));
+    : status(b.gap <= 0, strictTarget(b) ? "Meets stricter target" : "Meets target", shortText(b));
 
 function kpi(label, value, sub) {
   return h("div", { class: "bp-kpi" }, h("span", { class: "wonk-label" }, label), h("span", { class: "wonk-num bp-kpi-val" }, value), sub ? h("span", { class: "bp-kpi-sub" }, sub) : null);
@@ -217,7 +217,7 @@ function savingsMeter(b) {
   const max = Math.max(b.target * 1.5, b.savings * 1.08);
   const at = (v) => pc(v / max);
   const targetPos = b.target / max;
-  const label = lowerTarget(b) ? "Lower target" : "Target";
+  const label = strictTarget(b) ? "Stricter target" : "Target";
   return h(
     "div",
     {
@@ -238,64 +238,98 @@ function savingsMeter(b) {
 function itemSource(it, plan) {
   if (it.id === "prekCenter") return FACILITIES[plan.prekCenter.school].src;
   if (it.id === "center56") return FACILITIES[plan.center56].src;
-  if (it.id === "oneClosure") return ONE_CLOSURE.src;
-  if (it.id === "middle") return PATH_B_SAVINGS.middle.src;
-  if (it.id === "valley") return PATH_B_SAVINGS.valley.src;
+  if (it.src) return it.src;
   return PATH_A_CUTS.src;
+}
+
+// The note under one savings item: where the figure comes from and how far it fits this plan (null for none).
+function itemNote(it, plan, closed) {
+  if (it.id === "middle") {
+    if (plan.valleyTop === 5)
+      return `An upper limit. This is the district's figure with every valley 5th and 6th grader at Crossett Brook; this plan keeps valley 5th graders in the valley. With grades 5 and 6 both kept in the valley the district puts the merger at ${money(ONE_CLOSURE.middle.amount)}, so this plan saves somewhere between the two.`;
+    if (plan.valleyTop === 6 && plan.bpsTop === 6)
+      return `Our estimate. The district's figure for the merger with valley 5th and 6th graders kept in the valley (December 1). Here Crossett Brook's own 5th and 6th graders move to Brookside too, which the district has not costed. Nothing is counted for Crossett Brook's empty building: the district has published no operating cost for it, and an empty building still needs heat, power, and upkeep, more so during repairs.`;
+    if (plan.valleyTop === 6) return "The district's December 1 figure for the merger with valley 5th and 6th graders kept in the valley; Crossett Brook keeps only its own.";
+    return "The district's December 1 figure, with every valley 5th and 6th grader at Crossett Brook, using the actual salaries of the staff who would be cut.";
+  }
+  if (it.id === "valley") {
+    if (closed === 1 && plan.valleyTop === 6)
+      return "The district's December 1 figure for one closure with grades 5-6 kept in the valley. The finance director described Fayston closing; the site uses it for whichever school closes. The district's FY28 budget for this plan is $80,000 higher than its savings figures imply; the deck does not say why.";
+    if (closed === 1)
+      return `Our estimate. The district's figure for one closure (${money(ONE_CLOSURE.valley.amount)}, December 1) keeps grades 5-6 in the valley; this plan moves ${plan.valleyTop === 5 ? "6th graders" : "them"} to Crossett Brook, which could change it either way.`;
+    if (closed === 2 && plan.valleyTop > 4)
+      return "An upper limit. The district's figure for closing two schools assumes valley 5th and 6th graders move to Crossett Brook. This plan keeps them in the valley, which keeps more teachers there, so it would save less. The district has not costed this version.";
+    if (closed === 2) return "The district's December 1 figure, using the actual salaries of the staff who would be cut. The district gives one figure for closing any two valley schools.";
+    return `Our estimate. The district costed closing one or two schools; for more we use half its two-school figure, ${money(PATH_B_SAVINGS.valley.amount / 2)}, for each school closed.`;
+  }
+  return null;
 }
 
 function budgetSection(plan, r, named, keptFold, onShowBasis) {
   const b = r.budget;
   const meets = b.gap <= 0;
   const closed = r.closed.length;
-  const lower = lowerTarget(b);
-  // no change on the same basis: the district's level-service budget (slide 10)
-  const noChange = budget(PLAN_TODAY, { basis: b.basis, health: b.health });
-  // the November 2 health insurance update, when the reader counts it (Advanced)
-  const healthWords = b.health
-    ? [
-        ` The target here also takes off about ${money(HEALTH_UPDATE.amount)} for the lower health insurance rates the finance director reported on November 2; the district's November 18 slide, which uses those rates, still labels the cut $3,339,273. `,
-        cite(HEALTH_UPDATE.src),
-      ]
-    : null;
+  const strict = strictTarget(b);
+  // no change on the same basis: the district's level-service budget (December 1, slide 14)
+  const noChange = budget(PLAN_TODAY, { basis: b.basis });
 
   // where the total comes from: printed (a district plan), our sum of printed items, or with our estimate
   const totalKind = b.hasEstimate ? "estimate" : named?.kind === "district" || b.items.length <= 1 ? "district" : "derived";
-  const totalCite = named?.id === "A" ? PATH_A_CUTS.src : named?.kind === "district" ? ref("deck", "slide 19") : b.items.length === 1 ? itemSource(b.items[0], plan) : null;
+  const totalCite = named?.id === "A" ? PATH_A_CUTS.src : named?.kind === "district" ? PATH_B_SAVINGS.src : b.items.length === 1 ? itemSource(b.items[0], plan) : null;
 
-  const targetLine = lower
+  const targetLine = strict
     ? h(
         "p",
         {},
         b.upperBound ? "Saves at most " : "Saves ",
         h("strong", { class: "wonk-num" }, money(b.savings)),
-        ` a year. Using the lower target, ${money(b.target)}: ${b.health ? `${money(TARGET_WITH_EXCLUSION)} is` : "it is"} the cut needed if payments on bonds voters approved before July 1, 2026 are left out of the FY28 test, as state law provides. The district's own target is ${money(TARGET)}. `,
+        ` a year. The stricter target, ${money(b.target)}, counts payments on bonds voters approved before July 1, 2026 in the FY28 test. State law leaves them out, and so do the district's December 1 slides; then the target is ${money(TARGET)}. `,
         STATE_LAW(),
         " ",
-        tag("derived"),
-        healthWords
+        tag("derived")
       )
     : h(
         "p",
         {},
         b.upperBound ? "Saves at most " : "Saves ",
         h("strong", { class: "wonk-num" }, money(b.savings)),
-        b.health ? ` a year. The target here is ${money(b.target)}. The district's own target, ${money(TARGET)}, is the amount that keeps next year's budget level with this year's. ` : ` a year. The district's target is ${money(b.target)}, the amount that keeps next year's budget level with this year's. `,
+        ` a year. The target, ${money(b.target)}, is what next year's budget would have to cut to reach the state limit, by the district's December 1 figures: with nothing closed, spending would be ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil over the limit, a ${money(LEVEL_SERVICE.penalty)} penalty. `,
         cite(BUDGET.src),
-        healthWords
+        " ",
+        tag("derived")
       );
+
+  // FY29, the year after: the district projected only its one- and two-closure plans
+  const f = b.fy29;
+  const fy29Line = f
+    ? h(
+        "p",
+        {},
+        h("strong", {}, "The year after (FY29). "),
+        f.id === "one"
+          ? `The district projects that with this plan and a level-service budget in FY29, spending would be ${money(f.perPupilVsThreshold, 2)} per pupil over that year's lower limit (${money(BUDGET.fy29.threshold)}), a ${money(f.penalty)} penalty, so about ${money(f.cutsNeeded)} more would have to be cut. `
+          : `The district projects that with this plan, spending would stay ${money(-f.perPupilVsThreshold, 2)} per pupil under FY29's limit (${money(BUDGET.fy29.threshold)}), with the budget up ${Math.round(f.growth * 100)}%. `,
+        cite(f.src),
+        " ",
+        tag("district")
+      )
+    : b.savings > 0
+      ? h(
+          "p",
+          { class: "bp-note" },
+          `The year after (FY29): the district has not projected this plan. For one closure with grades 5-6 kept in the valley it projects about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more to cut in FY29; for two closures, spending still under the limit. `,
+          cite(ref("deck1201", "slides 10 and 13"))
+        )
+      : null;
 
   const pp = Math.round(Math.abs(b.vsThreshold));
   const thresholdTerm = term("threshold", "excess spending threshold");
-  // a plan that saves nothing is the district's level-service budget, which slide 10 also prices
+  // a plan that saves nothing is the district's level-service budget, which slide 14 also prices
   const slide10 =
-    b.savings === 0 && !b.health
-      ? lower
-        ? [`Slide 10 prints the same figures for this budget: ${money(LEVEL_SERVICE.perPupilVsThreshold)} per pupil and ${money(LEVEL_SERVICE.penalty)}. `, cite(BUDGET.src)]
-        : [
-            `Slide 10 prints ${money(LEVEL_SERVICE.perPupilVsThreshold)} per pupil and ${money(LEVEL_SERVICE.penalty)} for this same budget, before the district's own debt-exclusion correction; see How the budget numbers work below. `,
-            cite(BUDGET.src),
-          ]
+    b.savings === 0
+      ? strict
+        ? [`Slide 14 prints ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil and ${money(LEVEL_SERVICE.penalty)} for this same budget, with the older bond payments left out of the test. `, cite(BUDGET.src)]
+        : [`Slide 14 prints the same figures for this budget: ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil and ${money(LEVEL_SERVICE.penalty)}. `, cite(BUDGET.src)]
       : null;
   // what portable classrooms would add to spending per pupil if their cost all came out of next year's budget
   const port = b.oneTime.portables;
@@ -324,12 +358,12 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
     perPupil = h(
       "p",
       {},
-      `If the district's full figure held, spending per pupil would be about ${money(pp)} under the `,
+      `If the full figure used here held, spending per pupil would be about ${money(pp)} under the `,
       thresholdTerm,
       ". ",
       port ? `${portAdds}${portOver ? `, which ${portOver} put it over` : ""}. ` : null,
-      "On October 28 an administrator said keeping grades 5-6 in the valley would save less and would have “an impact in terms of a penalty,” because staff would have to stay to serve about 126 students at Crossett Brook, or be shared between Brookside and Crossett Brook. The district has not said how much. ",
-      cite(ref("meeting1028", "keeping grades 5-6 in the valley")),
+      "The district's figure assumes valley 5th and 6th graders move to Crossett Brook. Keeping them in the valley keeps more teachers there, so this version would save less; the district has not costed it. ",
+      cite(ref("deck1201", "slides 8 and 11")),
       " ",
       tag("derived")
     );
@@ -387,34 +421,7 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
                     { class: "bp-item-note" },
                     "The building's annual operating costs from the district's facility slide, which leave out custodial salaries and benefits, so keeping it open costs more than this. The district's figure for closing two schools assumes both buildings close. Pre-K staff move with the children."
                   )
-                : it.upperBound
-                ? h(
-                    "span",
-                    { class: "bp-item-note" },
-                    `An upper limit. The district's figure assumes every valley 5th and 6th grader moves to Crossett Brook; this plan keeps ${plan.valleyTop === 5 ? "valley 5th graders" : "them"} in the valley. On October 28 an administrator said keeping them there would leave about 126 students at Crossett Brook and would not achieve as many staff cuts, so this would save less. `,
-                    cite(ref("meeting1028", "keeping grades 5-6 in the valley")),
-                    closed === 1 && plan.valleyTop === 5
-                      ? ` With grades 5 and 6 both kept in the valley, the district put one closure plus the merger at ${money(ONE_CLOSURE.amount)} in all on November 4, so this version may well save less than the total shown here.`
-                      : null,
-                    plan.bpsTop === 6
-                      ? " Here those 5th and 6th graders move to Brookside instead, which the district has not costed. Nothing is counted for Crossett Brook's empty building: the district has published no operating cost for it, and an empty building still needs heat, power, and upkeep, more so during repairs."
-                      : null
-                  )
-                : it.id === "oneClosure"
-                  ? h(
-                      "span",
-                      { class: "bp-item-note" },
-                      `The district's figure, first given at the November 2 committee meeting and presented on November 4 and 18: ${money(ONE_CLOSURE.amount)} in all, with about ${ONE_CLOSURE.fte} positions, against ${money(PATH_B_SAVINGS.total)} for Path B. It keeps valley 5th and 6th graders in the valley, which she said leaves about 131 students at Crossett Brook and "still impacts the merger of the middle schools." She did not say which school; it is used for each.`
-                    )
-                  : it.kind === "estimate"
-                    ? h(
-                        "span",
-                        { class: "bp-item-note" },
-                        `The district costed closing exactly two schools (${money(PATH_B_SAVINGS.valley.amount)}). We use half of that, ${money(PATH_B_SAVINGS.valley.amount / 2)}, for each school closed.${
-                          closed === 1 && plan.valleyTop === 4 ? ` Its November 2 figure for one closure keeps grades 5-6 in the valley, so it does not apply here.` : ""
-                        }`
-                      )
-                    : null
+                : itemNote(it, plan, closed) && h("span", { class: "bp-item-note" }, itemNote(it, plan, closed))
             )
           )
         ),
@@ -502,8 +509,6 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
     );
   }
 
-  // the per-pupil amount slide 10 moved its level-funded figure by when it removed the debt exclusion
-  const correction = money(EXCLUSION_PER_PUPIL);
   const [verdict, why] = verdictWords(b);
   return h(
     "section",
@@ -517,8 +522,9 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
     ),
     savingsMeter(b),
     targetLine,
-    lower && onShowBasis ? h("p", { class: "bp-note" }, h("button", { type: "button", class: "bp-textbtn", onclick: onShowBasis }, "Change the target")) : null,
+    strict && onShowBasis ? h("p", { class: "bp-note" }, h("button", { type: "button", class: "bp-textbtn", onclick: onShowBasis }, "Change the target")) : null,
     perPupil,
+    fy29Line,
     slide10 && b.vsThreshold > 0 ? h("p", { class: "bp-note" }, slide10) : null,
     h("h4", {}, "Where the savings come from"),
     items,
@@ -550,70 +556,36 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
       h(
         "ul",
         {},
-        lower
-          ? h(
-              "li",
-              {},
-              `The lower target, ${money(TARGET_WITH_EXCLUSION)}, is the district's ${money(TARGET)} less ${money(TARGET - TARGET_WITH_EXCLUSION)}: ${correction} per pupil, the amount slide 10 added to its level-funded figure when it removed the debt exclusion. State law leaves payments on bonds voters approved before July 1, 2026 out of the FY28 test; payments on a new bond would count. `,
-              STATE_LAW(),
-              " ",
-              cite(BUDGET.src)
-            )
-          : h(
-              "li",
-              {},
-              `The district's target, ${money(TARGET)}, is the cut it says holds the FY28 budget level with this year's, which keeps spending per pupil just under the state threshold. `,
-              cite(BUDGET.src),
-              ` If payments on bonds voters approved before July 1, 2026 are left out of the test, as state law provides, the cut needed is about $500,000 smaller. You can switch to that target under Advanced. `,
-              STATE_LAW()
-            ),
-        b.health
-          ? h(
-              "li",
-              {},
-              `Health insurance: on November 2 the superintendent said next year's increase came in at about 2.5% for most plans, lower than projected, and the finance director called it "roughly a ${money(HEALTH_UPDATE.amount)} savings in our level service." She said spending per pupil over the threshold with no change falls from ${money(HEALTH_UPDATE.perPupilBefore)} to ${money(HEALTH_UPDATE.perPupilAfter, 2)}. The target here is lowered by that ${money(HEALTH_UPDATE.amount)}; the district's November 18 slide, which uses the 2.5% rate, still labels the cut $3,339,273. `,
-              cite(HEALTH_UPDATE.src)
-            )
-          : null,
         h(
           "li",
           {},
-          "Savings for each lever are the district's figures. ",
-          b.items.some((i) => i.id === "oneClosure")
-            ? `For one closure with the middle schools merged and grades 5-6 kept in the valley, the district presented a figure on November 4, ${money(ONE_CLOSURE.amount)} in all, which this plan uses. `
-            : closed && closed !== 2
-              ? `The district costed closing exactly two valley schools. For ${closed === 1 ? "one" : closed === 3 ? "three" : "four"}, we scale its figure by the number of buildings closed. Real savings would depend on which schools close and how staff are reassigned. `
-              : "The district costed closing exactly two valley schools; for any other number we scale its figure by the number of buildings closed and label it an estimate. ",
-          cite(PATH_B_SAVINGS.valley.src)
+          `The target, ${money(TARGET)}, is the December 1 penalty for keeping everything as it is (slide 14): ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil over the limit times ${num(PUPILS, 2)} weighted pupils. Cutting that much brings spending to the limit. It leaves payments on bonds voters approved before July 1, 2026 out of the test, as state law provides and as the district's one-closure slide does (${money(EXCLUSION_PER_PUPIL)} per pupil). Counting them, the stricter target is ${money(TARGET_STRICT)}. You can switch under Advanced. `,
+          cite(BUDGET.src),
+          " ",
+          cite(BUDGET.exclusionSrc),
+          " ",
+          STATE_LAW()
         ),
         h(
           "li",
           {},
-          `Spending per pupil and the penalty are calculated on this site. The district's level-funded and Path B figures fall on a straight line: every ${money(Math.round(PUPILS))} saved lowers spending per pupil by $1. The penalty is the amount over the threshold times about ${num(Math.round(PUPILS))} pupils. `,
-          cite(ref("deck", "slides 10 and 20"))
+          `Savings are the district's December 1 figures, using the actual salaries of the staff who would be cut: with valley 5th and 6th graders at Crossett Brook, ${money(PATH_B_SAVINGS.valley.amount)} for closing two valley schools and ${money(PATH_B_SAVINGS.middle.amount)} for the merger; with them kept in the valley, ${money(ONE_CLOSURE.valley.amount)} for closing one and ${money(ONE_CLOSURE.middle.amount)} for the merger. Other shapes use the nearest figure and are labeled. `,
+          cite(PATH_B_SAVINGS.src),
+          " ",
+          cite(ONE_CLOSURE.src)
         ),
-        b.health
-          ? h(
-              "li",
-              {},
-              `For no change, this gives about ${money(Math.round(noChange.vsThreshold))} per pupil over the threshold and a penalty of about ${moneyShort(noChange.penalty)}. Slide 10, before the health insurance update, prints ${money(LEVEL_SERVICE.perPupilVsThreshold)} and ${money(LEVEL_SERVICE.penalty)}; on November 2 the finance director gave ${money(HEALTH_UPDATE.perPupilAfter, 2)} per pupil with the update${lower ? "" : ", counting older bond payments the way slide 10's level-service card does"}. `,
-              cite(BUDGET.src),
-              " ",
-              cite(HEALTH_UPDATE.src)
-            )
-          : lower
-          ? h(
-              "li",
-              {},
-              `For no change, this gives about ${money(Math.round(noChange.vsThreshold))} per pupil over the threshold and a penalty of about ${moneyShort(noChange.penalty)}, the figures slide 10 prints for the same budget (${money(LEVEL_SERVICE.perPupilVsThreshold)} and ${money(LEVEL_SERVICE.penalty)}). `,
-              cite(BUDGET.src)
-            )
-          : h(
-              "li",
-              {},
-              `For no change, this gives about ${money(Math.round(noChange.vsThreshold))} per pupil over the threshold and a penalty of about ${moneyShort(noChange.penalty)}. Slide 10 prints ${money(LEVEL_SERVICE.perPupilVsThreshold)} and ${money(LEVEL_SERVICE.penalty)} for the same budget. The slide notes that its level-funded figure was corrected by ${correction} per pupil to remove the debt exclusion; we apply the same correction to every plan, which accounts for the difference. `,
-              cite(BUDGET.src)
-            ),
+        h(
+          "li",
+          {},
+          `Spending per pupil and the penalty are calculated on this site: every ${money(Math.round(PUPILS))} saved lowers spending per pupil by $1, and the penalty is the amount over the limit times about ${num(Math.round(PUPILS))} weighted pupils. For no change this gives ${money(noChange.vsThreshold, 2)} per pupil over and a penalty of about ${moneyShort(noChange.penalty)}${strict ? ", counting the older bond payments" : ", the figures slide 14 prints"}. `,
+          cite(BUDGET.pupilsSrc)
+        ),
+        h(
+          "li",
+          {},
+          `Until November 18 the district's target was ${money(BUDGET.firstCut)} and two closures saved ${money(PATH_B_SAVINGS.before.total)}. The new student weights, the lower health insurance rate, actual salaries, and counting the debt exclusion changed both. The figures can still move: the finance director called them "a snapshot in time." `,
+          cite(ref("meeting1201", "administration's update, 0:21-0:31"))
+        ),
         h("li", {}, "Staff positions are the district's counts for the two consolidations. It did not publish positions for the Path A cuts.")
       )
     )
@@ -1004,13 +976,12 @@ function kpiCard(label, value, sub) {
 // ---------------------------------------------------------------- comparison
 function compareSection(plan, r, classSize) {
   const basis = r.budget.basis;
-  const lower = lowerTarget(r.budget);
+  const strict = strictTarget(r.budget);
   const pairB = plan.open.length === 2;
   const planB = pairB ? pathB(plan.open, plan.valleyTop === 4 ? 4 : 6) : pathB(["WES", "WRN"], 4); // the pair the board kept on November 18
   const reading = r.capacity.reading;
-  const health = r.budget.health;
-  const a = evaluate(PLAN_A, { classSize, basis, reading, health });
-  const bb = evaluate(planB, { classSize, basis, reading, health });
+  const a = evaluate(PLAN_A, { classSize, basis, reading });
+  const bb = evaluate(planB, { classSize, basis, reading });
   const cols = [
     ["Your plan", r],
     ["Path A", a],
@@ -1019,7 +990,7 @@ function compareSection(plan, r, classSize) {
   const rows = [
     // "Up to" sits on its own line in a narrow panel (build.css), so all three plans still fit
     ["Savings a year", (x) => [x.budget.upperBound ? h("span", { class: "bp-upto" }, "Up to ") : null, moneyShort(x.budget.savings)]],
-    [lower ? "Meets the lower target" : "Meets the target", (x) => (mayFallShort(x.budget) ? unsure("Not known") : status(x.budget.gap <= 0, "Yes", "No"))],
+    [strict ? "Meets the stricter target" : "Meets the target", (x) => (mayFallShort(x.budget) ? unsure("Not known") : status(x.budget.gap <= 0, "Yes", "No"))],
     ["Buildings in use", (x) => `${x.buildingsOpen} of 7`],
     ["Most schools for any child", (x) => String(x.maxYoung.all)],
     ["Changing schools next fall", (x) => num(x.moved.k12)],
@@ -1044,13 +1015,13 @@ function compareSection(plan, r, classSize) {
     h(
       "p",
       { class: "bp-muted" },
-      `Path B here: ${bName}${pairB ? ", the same schools as your plan" : ", one of twelve versions"}. “Most schools for any child” is for a child now in Pre-K to grade 2; “changing schools” counts K-12 students. Savings for Path A and Path B are the district's figures (an upper limit when grades 5 and 6 stay in the valley); the rest is calculated${lower || health ? `, against ${lower ? "the lower target" : "the target"} of ${moneyShort(r.budget.target)}${health ? " (with the November 2 health insurance update)" : ""}` : ""}. `,
+      `Path B here: ${bName}${pairB ? ", the same schools as your plan" : ", one of twelve versions"}. “Most schools for any child” is for a child now in Pre-K to grade 2; “changing schools” counts K-12 students. Savings for Path A and Path B are the district's figures (an upper limit when grades 5 and 6 stay in the valley); the rest is calculated, against ${strict ? "the stricter target" : "the target"} of ${moneyShort(r.budget.target)}. `,
       portablesShort(r.budget) && !r.budget.upperBound
         ? `Your plan's savings do not count its portable classrooms; if their cost all came out of next year's budget, it ${portWould(r.budget)} fall short. `
         : null,
-      // keep the reader's wastewater reading; Compare has no lower target, so say which one it uses
+      // keep the reader's wastewater reading; Compare has no stricter target, so say which one it uses
       h("a", { href: `#/compare${reading === "permits" ? "?w=permits" : ""}`, onclick: () => track("Compare Opened", { from: "build" }) }, "Compare all the plans"),
-      lower || health ? ` (Compare measures savings against the district's ${money(TARGET)} target.)` : null
+      strict ? ` (Compare measures savings against the ${money(TARGET)} target.)` : null
     )
   );
 }
