@@ -29,8 +29,8 @@ const ROUTES = [
   ["sources", "#/sources"],
   // the other readings and settings each page offers
   ["compare-permits", "#/compare?w=permits&sort=fits"],
-  ["options-permits", "#/options?w=permits&x=1"],
-  ["build-permits", "#/build?w=permits&x=1"],
+  ["options-permits", "#/options?w=permits&x=0"],
+  ["build-permits", "#/build?w=permits&x=0"],
   ["build-k6-portables", "#/build?o=FR&t=6&m=1&p=FES2.BPS1"],
   ["build-close-one", "#/build?o=MWR&t=6&m=1"],
   ["build-hybrid", "#/build?o=FMWR&t=6&m=1&c=special.prek.athletics"],
@@ -41,13 +41,16 @@ const ROUTES = [
   ["build-shares", "#/build?o=WR&t=6&m=1&sp=fayston.moretown~BPS~14~WRN~5"],
   ["build-three-k6-center", "#/build?o=FMR&t=6&m=1&k=WES.valley"],
   ["build-close-one-k4", "#/build?o=MWR&t=4&m=1"],
-  ["build-close-one-k4-health", "#/build?o=MWR&t=4&m=1&x=1&hc=1"],
-  ["options-health", "#/options?hc=1"],
+  ["build-close-one-k4-old-link", "#/build?o=MWR&t=4&m=1&x=1&hc=1"],
+  ["build-close-one-fy29", "#/build?o=FWR&m=1"],
+  ["options-old-link", "#/options?hc=1&x=1"],
   ["decision", "#/decision"],
   ["meetings", "#/meetings"],
   ["meetings-at", "#/meetings?at=m-1112"],
   ["decision-nov18", "#/decision?at=nov18"],
   ["meetings-1118", "#/meetings?at=m-1118"],
+  ["meetings-1201", "#/meetings?at=m-1201"],
+  ["budget-fy29", "#/budget?at=fy29"],
   ["build-center56", "#/build?o=MR&t=4&m=1&f=W"],
   ["build-center56-wrn", "#/build?o=MW&t=4&m=1&f=R&w=permits"],
   ["vote", "#/vote"],
@@ -333,13 +336,11 @@ async function analytics(page) {
   await form.getByRole("button", { name: "Add this child" }).click();
   await expect("Your child's path: add a child", "your-child", { "Child Added": { town: "warren", grade: 3, grade_label: "Grade 3", child_count: 2 } });
 
-  // Options: open the assumptions and choose the lower savings target
+  // Options: open the assumptions and choose the stricter savings target
   await visit("#/options", "options");
   await page.locator("details.opt-assumptions > summary").click();
-  await page.locator('input[name="basis"][value="exclusion"]').check();
-  await expect("Options: the lower savings target", "options", { "Section Expanded": {}, "Savings Target Changed": { target: "lower", health_update: false } });
-  await page.locator(".opt-health input").check();
-  await expect("Options: count the health insurance update", "options", { "Savings Target Changed": { target: "lower", health_update: true } });
+  await page.locator('input[name="basis"][value="strict"]').check();
+  await expect("Options: the stricter savings target", "options", { "Section Expanded": {}, "Savings Target Changed": { target: "strict" } });
 
   // Board vote simulator: one member's vote, then the motion, then everyone yes
   await visit("#/vote", "vote");

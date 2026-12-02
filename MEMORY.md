@@ -6,6 +6,15 @@ What changed, when, and why, newest first, so any person or AI session can pick 
 
 ## Changelog
 
+## 2026-12-02: the December 1 closure hearing and new district figures (staging, then live at the owner's OK)
+
+Input from the owner (`~/tmp/huusd-12-01-packet`): a transcript of the Moretown closure hearing (YouTube H2sQyWZ6hy4; captions with voice matching) and the district's 15-slide deck. Cached in `sources/2026-12-01-closure-hearing/` (board and staff parts only; public comment left out). Owner's calls: recompute the target from the Dec 1 figures and show FY29; the debt exclusion is the default target; remove the health insurance checkbox; "Option C" on the Meetings page only, no Options card. The owner said this can go to live.
+
+- **What happened:** the first of three Article 6(E) hearings. About 56 people spoke over three hours, most asking to keep Moretown open and to model "Option C" (Harwood Sustainable Schools Alliance: close one school, Moretown, Waitsfield, Warren Pre-K to 6). No vote. The administration presented new figures.
+- **New district figures (deck1201):** 2,604.45 weighted pupils (was about 2,565); yield $10,613. Level service $54,924,120, $697.36 per pupil over, penalty $1,816,235 (counting the $193 debt exclusion). Two closures + merger with actual salaries: $1,754,875 (13) + $1,939,361 (18) = $3,694,236 and 31 positions (was $3,929,469, 32.5); budget $51,229,883, $527.62 under. One closure, grades 5-6 in the valley: $988,158 (8) + $1,225,282 (13) = $2,213,440 and 21 (was $2,304,281, 24); budget $52,790,680, $121.79 under, no penalty. FY29 (threshold $16,843): one closure $1,044.06 over, $2,681,125 penalty, about $2,840,139 more to cut; two closures $52,254,481, $255.71 under. Slide 9's budget is $80,000 above what slide 8's savings imply; not explained.
+- **Model:** target is now $1,816,235 by default (`TARGET`), $2,318,894 without the exclusion (`TARGET_STRICT`, link `x=0`); old `x=1` and `hc=1` links read as the default. Savings are a valley part plus a middle part (`valleySavings`, `middleSavings`), so one-closure plans and the grades-5-6-in-the-valley versions use the Dec 1 merger figure ($1,225,282) instead of an upper limit. `budget().fy29`. With the lower target nearly every option meets FY28, so Options and Build show an FY29 line.
+- **On the site:** Budget page rewritten (three Dec 1 budgets, things that do not line up, October figures in a fold, FY29 section); Meetings `m-1201` (`MEETING_1201`, quotes tested); Start here lede and status card; Options notes and FY29 metric; Build result lines and item notes; Compare and decision savings; Sources method; timeline; source keys `meeting1201`, `deck1201` (link is huusd.org: no direct link to the deck yet); data date Dec 1; UPDATES line. Analytics: "Savings Target Changed" sends `target` "exclusion" or "strict"; `health_update` removed.
+
 ## 2026-11-19: Nov 18 recount and cleanup promoted to live
 
 - At the owner's request, PR #48 promoted #47 (the Nov 18 recount in the model; What we checked removed) and #46 to live. The live deploy passed; `staging:diff` showed nothing.
@@ -224,14 +233,17 @@ Question from parents: "drop Pre-K and close only Fayston". Answer from the mode
 - Cindy Senning's November 4 straw-poll answer is inferred (no open microphone). Check the board's minutes when approved and update `STRAW_POLL` in `data/decision.js`.
 - Cindy Senning's and Robert Dabrowski's November 18 roll-call answers are not clear on the recording; recorded as Yes on both per the owner. Confirm against the approved minutes.
 - The Nov 18 recount covers only two pairs' Pre-K to 4 versions; if the district recounts the other pairs or the K-6 versions, add them to `UPDATED_TABLES`.
-- After the hearings (Dec 1, 3, 14): add what was said; Dec 16: record the vote to warn the closure votes; Jan 6: the closure votes. Still open: bus routes (First Student, about a month), early-retirement modeling, the architects' study scope.
+- After the remaining hearings (Dec 3, 14) and the Dec 2 board meeting: add what was said; Dec 16: record the vote to warn the closure votes; Jan 6: the closure votes. Still open: bus routes (First Student, about a month), early-retirement modeling, the architects' study scope.
 - The grades 5-6 center plan (`center56`) has no district costing; if the district prices it or Crossett Brook's operating cost, replace the estimate.
 - Analytics: after the first deploy, check in Mixpanel that page views, the named events, and session replays arrive through the proxy. The browser checks only see the localhost stub (`window.__mpEvents`).
 - Before sharing widely (owner's call): consider a corrections channel residents will use (a form or a dedicated address, not the work email); GitHub issues is a barrier for most.
 - Owner decision: the `ak--47.github.io` host reads like "AK-47" in link previews. Moving to a GitHub organization or a custom domain means updating `og:url`, `og:image`, README links, and the GitHub links on the site.
 - Owner decision: whether to say the AI-assisted fact-check was "reviewed by the author" (only if true).
-- After Nov 4: replace the Nov 2 figures said aloud (`ONE_CLOSURE`, `HEALTH_UPDATE`, `MEETING_1102` notes) with the presentation's. If the district restates its target with the health insurance rates, make that the default target (or drop the checkbox). If it costs one closure with grades 5-6 at Crossett Brook, replace the `K4x3` estimate. Check whether its penalty figures leave out older bond payments, as the Nov 2 numbers suggest.
-- Ask the district: what one closure saves with valley 5th and 6th graders at Crossett Brook (decides `K4x3`); what the middle-school merger saves with only Crossett Brook's own 5th and 6th graders (the Nov 2 figure implies it is below the $1,926,000 `MS+cuts` needs unless one closure saves under about $374,000); bus routes and ride times by pairing.
+- If the district costs one closure with grades 5-6 at Crossett Brook, replace the `K4x3` estimate.
+- The Dec 1 one-closure budget (slide 9) is $80,000 above what its savings imply; if the district explains it, update `ONE_CLOSURE` and the note in `js/ui/build-results.js`.
+- The Dec 1 figures are "a snapshot in time": final student weights come in January, and the threshold may be updated from the Dec 1 tax letter. Update `BUDGET` when they change. Add a direct link for `deck1201` when one is posted.
+- "Option C" (Harwood Sustainable Schools Alliance): its own figures were not in the packet. If the board or the district models it, consider an Options card.
+- Ask the district: what one closure saves with valley 5th and 6th graders at Crossett Brook (decides `K4x3`) (the merger with only Crossett Brook's own 5th and 6th graders is now priced: $1,225,282 on Dec 1); bus routes and ride times by pairing.
 - Attendee notes from the Nov 2 and Nov 4 meetings: add to `data/meeting.js`, labeled "reported by attendees".
 - CI: the `ubuntu-22.04` runner retires in April 2027; upgrade Playwright (currently 1.44.1) and move the test job to `ubuntu-latest` before then. WebKit is not in CI; a WebKit overflow check on Your child's path would catch iPhone-only layout bugs.
 - No license file yet; the owner may want one (for example CC BY for text, MIT for code).

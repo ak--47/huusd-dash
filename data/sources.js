@@ -140,6 +140,22 @@ export const SOURCES = {
     url: "https://docs.google.com/presentation/d/1_EJhS_6iEnNCkJkcDHJja9nYSIw45Ds2KrlQ4g5nVE4/edit",
     note: "The administration's presentation, 10 slides: next year's budget with the 2.5% health care rate and the $3,339,273 target (slide 2), one valley closure (slides 3-4), two closures with the middle-school merger (slides 5-6), FY28 headcounts and classrooms for Moretown + Warren and Waitsfield + Warren with students matched to the nearest school by address (slide 7), Moretown's kitchen and building costs (slide 8), and grade alignment (slide 9). Linked from the agenda.",
   },
+  meeting1201: {
+    title: "HUUSD closure hearing, Moretown, December 1, 2026 (public recording)",
+    by: "HUUSD",
+    date: "2026-12-01",
+    kind: "district",
+    url: "https://www.youtube.com/watch?v=H2sQyWZ6hy4",
+    note: "About three hours at Moretown Elementary: the first of the three public hearings the Articles require before a closure vote. The chair's opening, a 15-minute update from the superintendent and the finance director, then about 56 public comments; board members listened and did not discuss or vote. Quotes come from a transcript made from the automatic captions, with speakers matched by voice; staff are named by role, board members by name, and residents who spoke are not named.",
+  },
+  deck1201: {
+    title: "HUUSD School Closure Hearings, December 1, 3, & 14, 2026",
+    by: "HUUSD (superintendent and finance director)",
+    date: "2026-12-01",
+    kind: "district",
+    url: "https://huusd.org/",
+    note: "The administration's presentation at the December 1 hearing, 15 slides: Acts 169 and 170 and the threshold schedule (slide 3), the original budget snapshot with the 2.5% health care rate (slide 4), enrollment (slide 5), what changed: actual salaries and new student weights, 2,604.45 weighted pupils (slide 6), the debt exclusion (slide 7), one valley closure with grades 5-6 kept in the valley, FY28 and FY29 (slides 8-10), two closures with the middle-school merger, FY28 and FY29 (slides 11-13), and 0, 1, or 2 closures side by side (slide 14). The finance director said it would be posted on the district's website that night, after correcting typos (slide 9 shows a +1.746% change with a downward arrow). The link is the district's website.",
+  },
   agenda1104: {
     title: "HUUSD Board of Directors agenda, November 4, 2026",
     by: "HUUSD",

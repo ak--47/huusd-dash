@@ -1,7 +1,7 @@
 // Controls for the "Build a plan" page. They are built once; sync() sets their values in place,
 // so a keyboard user never loses their place while the results redraw.
 
-import { HEALTH_UPDATE, MODULAR, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS } from "../../data/budget.js";
+import { MODULAR, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS } from "../../data/budget.js";
 import { PAIRS } from "../../data/district-scenarios.js";
 import { ATTENDING } from "../../data/enrollment.js";
 import { FACILITIES, SCHOOLS, TOWNS, VALLEY } from "../../data/schools.js";
@@ -10,7 +10,7 @@ import {
   CLASS_SIZE_DEFAULT,
   OPTIONS,
   TARGET,
-  TARGET_WITH_EXCLUSION,
+  TARGET_STRICT,
   districtShares,
   effectiveSplit,
   encodePlan,
@@ -44,7 +44,7 @@ const slidesLimit = (f) => `Wastewater limit ${f.wastewater} on the slides${f.wa
 export const topWords = (top) => (top === 4 ? "grades 5 and 6 at Crossett Brook" : top === 5 ? "grade 6 at Crossett Brook" : "grades 5 and 6 in the valley");
 
 // Starting points beyond the district's plans. "one": Path B's middle-school move with one valley school closing
-// instead of two and grades 5-6 kept in the valley (the district's November 2 figure). "k4x3": the same closure with
+// instead of two and grades 5-6 kept in the valley (the district's December 1 figure). "k4x3": the same closure with
 // Path B's grades, every 5th and 6th grader at Crossett Brook (not costed; Options' K4x3 card). "hybrid": the fewest
 // closures that meets the target on paper: the middle-school move, every valley school open, and three of the
 // smaller Path A cuts.
@@ -206,7 +206,7 @@ function stepper({ id, min, max, get, onSet, describedby }) {
   return { input, el: h("span", { class: "bp-stepper" }, btn(-1, "−"), input, btn(1, "+")) };
 }
 
-export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, onBasis, onHealth, onReading }) {
+export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, onBasis, onReading }) {
   // ---- 1. start from ----
   const presetBtns = [
     ["today", "No change"],
@@ -317,7 +317,7 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
       h(
         "p",
         { class: "bp-bversion-hint", id: "bp-one-hint" },
-        `Path B's middle-school move with one valley school closing instead of two, and grades 5 and 6 staying in the valley. The district put this at ${moneyShort(ONE_CLOSURE.amount)} in all on November 4.`
+        `Path B's middle-school move with one valley school closing instead of two, and grades 5 and 6 staying in the valley. The district put this at ${moneyShort(ONE_CLOSURE.amount)} in all on December 1.`
       ),
       h("div", { class: "wonk-field" }, h("label", { class: "wonk-label", for: "bp-one" }, h("span", { class: "wonk-sr" }, "Close one school: "), "School that closes"), oneSel)
     ),
@@ -328,7 +328,7 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
       h(
         "p",
         { class: "bp-bversion-hint", id: "bp-k4-hint" },
-        "One valley school closes and the other three teach Pre-K to grade 4; every 5th and 6th grader goes to Crossett Brook and every 7th and 8th grader to Harwood, as in Path B. The district has not costed it: we add half its figure for closing two to its merger figure. Options shows each school closing."
+        "One valley school closes and the other three teach Pre-K to grade 4; every 5th and 6th grader goes to Crossett Brook and every 7th and 8th grader to Harwood, as in Path B. The district has not costed it: we add its one-closure figure to its merger figure. Options shows each school closing."
       ),
       h("div", { class: "wonk-field" }, h("label", { class: "wonk-label", for: "bp-k4" }, h("span", { class: "wonk-sr" }, "One closure, Path B's grades: "), "School that closes"), k4Sel)
     ),
@@ -411,7 +411,7 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
       h(
         "span",
         { class: "bp-hint-line" },
-        `Uncheck one school to close one, or two to close two; their children go to the nearest open school. The district puts the savings from closing two at ${money(PATH_B_SAVINGS.valley.amount)} a year. For one, with the middle schools merged and grades 5-6 in the valley, it gave about ${moneyShort(ONE_CLOSURE.amount)} in all on November 2; otherwise we use half the two-school figure, an estimate. `,
+        `Uncheck one school to close one, or two to close two; their children go to the nearest open school. The district puts the savings from closing two at ${money(PATH_B_SAVINGS.valley.amount)} a year (grades 5-6 at Crossett Brook), and from closing one at ${money(ONE_CLOSURE.valley.amount)} (grades 5-6 kept in the valley). Other shapes use the nearest figure, an estimate. `,
         cite(PATH_B_SAVINGS.valley.src)
       ),
       // the definition sits outside the school cards, so tapping it never opens or closes a school
@@ -539,7 +539,7 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
     h(
       "span",
       {},
-      `The district puts the savings from the move at ${money(PATH_B_SAVINGS.middle.amount)} a year and ${num(PATH_B_SAVINGS.middle.fte, 1)} staff positions. `,
+      `The district puts the savings from the move at ${money(PATH_B_SAVINGS.middle.amount)} a year and ${num(PATH_B_SAVINGS.middle.fte)} staff positions with valley 5th and 6th graders at Crossett Brook, and ${money(ONE_CLOSURE.middle.amount)} and ${num(ONE_CLOSURE.middle.fte)} with them kept in the valley. `,
       cite(PATH_B_SAVINGS.middle.src)
     ),
     h("div", { class: "choice bp-choice-stack" }, msRadios.map((r) => r.label)),
@@ -647,14 +647,11 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
   );
 
   // ---- 7. advanced ----
-  // the savings target: the district's, or the lower one if older bond payments are left out (the Options page's choice)
+  // the savings target: older bond payments left out of the test (the default, as state law and the district's
+  // December 1 slides do), or counted (the stricter target); the same choice as on the Options page
   const basisRadios = [
-    ["district", `${money(TARGET)}: the district's target`, "As presented on October 14 and 28."],
-    [
-      "exclusion",
-      `${money(TARGET_WITH_EXCLUSION)}: if older bond payments are left out`,
-      "State law leaves payments on bonds voters approved before July 1, 2026 out of the FY28 test. The district's target appears to count them; it has not said why.",
-    ],
+    ["exclusion", `${money(TARGET)}: older bond payments left out`, "As state law provides and as the district's December 1 slides count it."],
+    ["strict", `${money(TARGET_STRICT)}: older bond payments counted`, "Stricter: payments on bonds voters approved before July 1, 2026 counted in the FY28 test."],
   ].map(([v, title, sub]) => {
     const input = h("input", { type: "radio", name: "bp-basis", value: v });
     input.addEventListener("change", () => {
@@ -663,9 +660,6 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
     return { v, input, label: h("label", {}, input, h("span", {}, h("span", { class: "bp-choice-title" }, title), h("span", { class: "bp-choice-sub" }, sub))) };
   });
 
-  // the November 2 health insurance update: lowers either target by about $300,000 (the district has not restated it)
-  const healthBox = h("input", { type: "checkbox", id: "bp-health", class: "wonk-check-input" });
-  healthBox.addEventListener("change", () => onHealth(healthBox.checked));
 
   // the wastewater limits: as the slides apply them, or as each state permit is written
   const readingRadios = [
@@ -754,14 +748,11 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
           cite(ref("vsa4001", "§ 4001(6)(B)"), "State law")
         ),
         h("div", { class: "choice bp-choice-stack" }, basisRadios.map((r) => r.label)),
-        h("label", { class: "wonk-check", for: "bp-health" }, healthBox, ` Count the November 2 health insurance update: about ${moneyShort(HEALTH_UPDATE.amount)} less to cut`),
         h(
           "p",
           { class: "hint" },
-          "The finance director said next year's health insurance rates came in lower than projected. The district's November 18 slide, titled as revised with the 2.5% health care rate, still gives $3,339,273 as the cut needed, though its level-service budget ($54,924,120) less this year's ($51,884,847) is $3,039,273 (our arithmetic). So this box starts off, and the site uses the district's $3,339,273. ",
-          cite(HEALTH_UPDATE.src, "Nov 2 committee"),
-          " ",
-          cite(ref("deck1118", "slide 2"))
+          "Both come from the district's December 1 figures, which include the lower health insurance rates. ",
+          cite(ref("deck1201", "slides 9 and 14"))
         )
       ),
       h(
@@ -803,8 +794,8 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
     ...recvRows.map((r) => r.wrap),
     recvDistrict
   );
-  // a link that arrives with the lower target opens this section, so the reader sees which target is in use
-  if (state.basis === "exclusion" || state.health || state.reading === "permits" || state.plan.roadmap) advanced.open = true;
+  // a link that arrives with the stricter target opens this section, so the reader sees which target is in use
+  if (state.basis === "strict" || state.reading === "permits" || state.plan.roadmap) advanced.open = true;
 
   const el = h(
     "div",
@@ -856,7 +847,7 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
                   "One step from ",
                   h("strong", {}, namedLabel(rel.nearB)),
                   `: Path B also moves Crossett Brook's 7th and 8th graders to Harwood (step 4), which the district says saves ${money(PATH_B_SAVINGS.middle.amount)} a year${
-                    plan.valleyTop > 4 ? ", though it said keeping valley 5th and 6th graders out of Crossett Brook would save less" : ""
+                    plan.valleyTop > 4 ? `, or ${money(ONE_CLOSURE.middle.amount)} with valley 5th and 6th graders kept in the valley` : ""
                   }. `,
                   h("button", { type: "button", class: "bp-textbtn", onclick: addMove }, "Add that move")
                 )
@@ -866,7 +857,7 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
                     {},
                     "Path B's middle-school move with ",
                     h("strong", {}, `${SCHOOLS[VALLEY.find((id) => !plan.open.includes(id))].short} closing`),
-                    " instead of two schools, with grades 5 and 6 in the valley: the district's November 2 figure."
+                    " instead of two schools, with grades 5 and 6 in the valley: the district's December 1 figure."
                   )
                 : preset === "k4x3"
                   ? h(
@@ -971,7 +962,6 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
 
     // advanced: target, class sizes
     for (const b of basisRadios) b.input.checked = r.budget.basis === b.v;
-    healthBox.checked = Boolean(r.budget.health);
     for (const b of readingRadios) b.input.checked = r.capacity.reading === b.v;
     roadmapBox.checked = Boolean(plan.roadmap);
     if (plan.roadmap) roadmapTop.value = String(plan.roadmap.top);

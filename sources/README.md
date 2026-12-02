@@ -17,6 +17,16 @@ Retrieved October 28-29, 2026. Text files (`.txt`) are plain-text exports or ext
 | [superintendents-report.txt](2026-10-28-board-meeting/superintendents-report.txt) | Superintendent's report to the board. | `supt` | [Google Docs](https://docs.google.com/document/d/1nTaq42IK9IvJ8IxNYPqLTzYnLkfn8XuA/edit) |
 | [articles-of-agreement-consolidation-slide-text.txt](2026-10-28-board-meeting/articles-of-agreement-consolidation-slide-text.txt) | Text of the slides on the Articles of Agreement's rules for closing a school. | `aoaDeck` | [Google Slides](https://docs.google.com/presentation/d/1s-DHcTxnXO3LyotmKGnqqf84tGEfEEo5/edit) |
 
+## December 1, 2026 closure hearing (Moretown)
+
+Provided by the site's owner on December 2: a transcript made from the YouTube auto-captions, with speakers matched by voice, and the district's presentation. This copy keeps only the board's and staff's parts (0:08-0:32 and 3:08-3:09); about three hours of public comment are left out, so no resident is named.
+
+| File | What it is | Key | Original |
+|---|---|---|---|
+| [hearing-transcript.txt](2026-12-01-closure-hearing/hearing-transcript.txt) | Transcript of the board's and staff's parts of the hearing, with timestamps. Public comment (about 0:32-3:08) is left out. | `meeting1201` | [YouTube](https://www.youtube.com/watch?v=H2sQyWZ6hy4) |
+| [hearing-presentation.pptx](2026-12-01-closure-hearing/hearing-presentation.pptx) | The district's presentation, "HUUSD School Closure Hearing Meeting 12.1.26" (15 slides): updated student weights and yield, one closure and two closures with actual salaries, FY28 and FY29 budgets and the threshold test. | `deck1201` | |
+| [hearing-presentation-slide-text.txt](2026-12-01-closure-hearing/hearing-presentation-slide-text.txt) | Text of the slides, with slide 2 (an image) transcribed by hand. | `deck1201` | |
+
 ## November 18, 2026 board meeting
 
 Provided by the site's owner on November 19: a transcript made from the YouTube auto-captions, with speakers matched by voice and context, plus the agenda, the district's presentation, and the board leadership's discussion and decision protocol. In this copy of the transcript, public comment (0:05-1:33, about 55 speakers) is left out, and the names of private people mentioned in passing are removed. Board members and staff keep their names. Its labels "Rob", "Jill", "Carl", and "Lang Davidson" are Robert Dabrowski, Jillan Cantor-Sackett, Karl Naden, and Langford Davidson.
