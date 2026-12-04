@@ -29,7 +29,7 @@ import {
 
 const TIPS = {
   savings:
-    "Yearly savings by the district's December 1 figures, against the $1,816,235 that brings next year's budget to the state limit. Every Path B version with grades 5-6 at Crossett Brook saves $3,694,236; keeping them in the valley saves less.",
+    "Yearly savings by the district's December 1 figures, against the $1,242,230 that brings next year's budget to the state limit (December 2). Every Path B version with grades 5-6 at Crossett Brook saves $3,694,236; keeping them in the valley saves less.",
   buildings: "School buildings in use, out of 7. For Path B: where children from the towns whose schools close would go, the nearest open school.",
   fits: "Whether every open school stays within its wastewater limit (Brookside: its occupancy of 480), counting Pre-K, as in the district's tables or as the state permits read, whichever you choose above. The last line compares students with the classroom capacity the district's consultant calculated.",
   moved:

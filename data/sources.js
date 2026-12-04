@@ -148,6 +148,14 @@ export const SOURCES = {
     url: "https://www.youtube.com/watch?v=H2sQyWZ6hy4",
     note: "About three hours at Moretown Elementary: the first of the three public hearings the Articles require before a closure vote. The chair's opening, a 15-minute update from the superintendent and the finance director, then about 56 public comments; board members listened and did not discuss or vote. Quotes come from a transcript made from the automatic captions, with speakers matched by voice; staff are named by role, board members by name, and residents who spoke are not named.",
   },
+  meeting1202: {
+    title: "HUUSD board meeting, December 2, 2026 (public recording)",
+    by: "HUUSD",
+    date: "2026-12-02",
+    kind: "district",
+    url: "https://www.youtube.com/watch?v=jiUGOI-YVLQ",
+    note: "About four hours and forty minutes at Harwood, the night after the first closure hearing: 45 minutes of public comment (19 speakers), the finance director's and superintendent's budget update on zero, one, and two closures with the state's newest pupil count and threshold (1:13-3:14), and a discussion of buildings and long-term planning led by Langford Davidson and JB Weir (3:30-4:40). No votes on closures or buildings. The finance director's slides were posted with the agenda; this site uses only the figures said aloud. Quotes come from a transcript made from the automatic captions, with speakers matched by voice; board members are named, staff by role, and residents who spoke are not named.",
+  },
   deck1201: {
     title: "HUUSD School Closure Hearings, December 1, 3, & 14, 2026",
     by: "HUUSD (superintendent and finance director)",

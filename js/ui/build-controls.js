@@ -650,7 +650,7 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
   // the savings target: older bond payments left out of the test (the default, as state law and the district's
   // December 1 slides do), or counted (the stricter target); the same choice as on the Options page
   const basisRadios = [
-    ["exclusion", `${money(TARGET)}: older bond payments left out`, "As state law provides and as the district's December 1 slides count it."],
+    ["exclusion", `${money(TARGET)}: older bond payments left out`, "As state law provides and as the district's no-closure figure counts it."],
     ["strict", `${money(TARGET_STRICT)}: older bond payments counted`, "Stricter: payments on bonds voters approved before July 1, 2026 counted in the FY28 test."],
   ].map(([v, title, sub]) => {
     const input = h("input", { type: "radio", name: "bp-basis", value: v });
@@ -751,8 +751,8 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
         h(
           "p",
           { class: "hint" },
-          "Both come from the district's December 1 figures, which include the lower health insurance rates. ",
-          cite(ref("deck1201", "slides 9 and 14"))
+          "Both come from the district's figures as of December 2, which include the lower health insurance rates and the state's newer threshold. ",
+          cite(ref("meeting1202", "budget update, 3:11-3:13"))
         )
       ),
       h(

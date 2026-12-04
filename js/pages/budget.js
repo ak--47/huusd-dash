@@ -41,7 +41,7 @@ export default {
       pageHead({
         kicker: "The FY28 budget",
         title: "Next year's budget and the state limit",
-        lede: `Keeping every school, program, and position next year would cost ${moneyShort(ls.budget)}, ${pct(ls.growth, 1)} more than this year. By the district's December 1 figures that is ${money(ls.perPupilVsThreshold, 2)} per pupil over a state limit, a tax penalty of about ${moneyShort(ls.penalty)}, unless about that much is cut.`,
+        lede: `Keeping every school, program, and position next year would cost ${moneyShort(ls.budget)}, ${pct(ls.growth, 1)} more than this year. By the district's figures as of December 2 that is ${money(ls.perPupilVsThreshold, 2)} per pupil over a state limit, a tax penalty of about ${moneyShort(ls.penalty)}, unless about that much is cut.`,
       }),
 
       h(
@@ -49,12 +49,12 @@ export default {
         { class: "stat-row" },
         statCard("This year's budget (FY27)", moneyShort(BUDGET.fy27), "2026-27", "district", ref("deck1201", "slide 4")),
         statCard("Same services next year", moneyShort(ls.budget), `+${pct(ls.growth, 1)} over this year`, "district", ls.src),
-        statCard("Savings needed", moneyShort(TARGET), `to reach the limit (${moneyShort(BUDGET.firstCut)} until November 18)`, "derived", ls.src),
-        statCard("State limit per pupil (FY28)", money(BUDGET.threshold), term("threshold", "the excess spending threshold"), "district", ls.src)
+        statCard("Savings needed", moneyShort(TARGET), `to reach the limit (${moneyShort(BUDGET.december1.penalty)} on December 1, ${moneyShort(BUDGET.firstCut)} until November 18)`, "derived", ls.src),
+        statCard("State limit per pupil (FY28)", money(BUDGET.threshold), term("threshold", "the excess spending threshold"), "district", BUDGET.thresholdSrc)
       ),
 
       section(
-        { id: "options", title: "Three budgets the district priced on December 1", intro: "Next year's budget with no valley school closed, one, or two, and how much each changes from this year's." },
+        { id: "options", title: "Three budgets the district priced", intro: "Next year's budget with no valley school closed, one, or two, and how much each changes from this year's. The budgets are from December 1; the comparison with the limit is as of December 2." },
         budgetChart,
         h(
           "div",
@@ -72,7 +72,7 @@ export default {
                 h("th", { scope: "col" }, "Option"),
                 h("th", { scope: "col", class: "num" }, "FY28 budget"),
                 h("th", { scope: "col", class: "num" }, "Change"),
-                h("th", { scope: "col", class: "num", "data-tip": "Spending per pupil compared with the $16,562 threshold. Negative means under." }, "Vs. limit, per pupil"),
+                h("th", { scope: "col", class: "num", "data-tip": `Spending per pupil compared with the ${money(BUDGET.threshold)} threshold. Negative means under.` }, "Vs. limit, per pupil"),
                 h("th", { scope: "col", class: "num", "data-tip": "Extra property tax the district says HUUSD taxpayers would owe" }, "Tax penalty"),
                 h("th", { scope: "col", class: "num" }, "Staff positions cut")
               )
@@ -95,14 +95,15 @@ export default {
             )
           )
         ),
-        h("p", { class: "small" }, "All figures as printed by the district ", tag("district"), " ", cite(ref("deck1201", "slides 9, 12, and 14")), ". The finance director called them \"a snapshot in time\": the yield, the final student weights (January), and the threshold the state sets from its December 1 tax letter can still change them. ", cite(ref("meeting1201", "administration's update, 0:21-0:31"))),
+        h("p", { class: "small" }, "The district's figures ", tag("district"), ": budgets from December 1 ", cite(ref("deck1201", "slides 9, 12, and 14")), "; the comparison with the limit as the finance director gave it on December 2, with the state's newer pupil count (2,610.11) and threshold ($16,746) ", cite(ref("meeting1202", "budget update, 2:11-3:13")), ". The finance director gave the no-closure penalty as about $1.2 million; the exact figure is our arithmetic ", tag("derived"), ". On December 1 the same three were $697.36 over (a $1,816,235 penalty), $121.79 under, and $527.62 under, against $16,562. The finance director called the figures \"a snapshot in time\": the yield and the final student weights (January) can still change them."),
         fold(
           "Things in these slides that do not line up",
           h(
             "ul",
             {},
             h("li", {}, `One closure: the budget, ${money(one.budget)}, is ${money(ls.budget - one.budget)} below level service, but the savings on slide 8 add up to ${money(ONE_CLOSURE.amount)}, ${money(ONE_CLOSURE.amount - (ls.budget - one.budget))} more. The deck does not say why. This site uses the savings figure. `, tag("derived")),
-            h("li", {}, `Spending per pupil is not counted the same way on every slide. Slide 9's ${money(one.perPupil, 2)} for one closure takes off the ${money(EXCLUSION_PER_PUPIL)} debt exclusion; slide 12's ${money(two.perPupil, 2)} for two closures does not appear to. Counted the same way as slide 9, two closures would be about ${money(Math.round(-twoWithExclusion))} under the limit. Slide 14's "cost per pupil" figures ($17,956.72, $16,705.32, and $16,034.38) are on yet another basis the deck does not explain; its ${money(ls.perPupilVsThreshold, 2)} over for no closures matches its penalty. `, tag("derived")),
+            h("li", {}, `Spending per pupil is not counted the same way for each option. The no-closure figure takes off the ${money(EXCLUSION_PER_PUPIL)} debt exclusion; by our arithmetic the December 2 figures for one closure (${money(one.perPupilVsThreshold, 2)}) and two (${money(two.perPupilVsThreshold, 2)}) do not. Counted the same way as no closures, one closure would be about ${money(Math.round(one.perPupilVsThreshold - EXCLUSION_PER_PUPIL))} and two closures about ${money(Math.round(twoWithExclusion))} against the limit. On December 1, slide 9 did take it off for one closure. `, tag("derived")),
+            h("li", {}, "On December 2 a board member pointed out that the one-closure slide's spending per pupil divides by the older count (about 2,605) instead of 2,610; the finance director answered, \"I'll go back and look at that.\" ", cite(ref("meeting1202", "2:29-2:30"))),
             h("li", {}, "Slide 9 printed one closure's +1.746% change with a downward arrow. At the hearing a board member pointed out that it is an increase in spending, and the finance director said she had \"a minus instead of a plus\" and would correct it. ", cite(ref("meeting1201", "0:31"))),
             h("li", {}, `Slide 4 still prints ${money(BUDGET.slide4Cut)} as the target cut. The finance director presented it as the original September snapshot, updated for the lower health insurance rate, before the new student weights. Slide 13 labels FY29's ${money(BUDGET.fy29.threshold)} threshold as FY28's.`)
           ),
@@ -122,7 +123,8 @@ export default {
           h("li", {}, h("strong", {}, "One closure, grades 5-6 kept in the valley. "), `With a level-service budget in FY29 (${money(BUDGET.fy29.oneClosure.budget)}, +${pct(BUDGET.fy29.oneClosure.growth, 1)}), spending would be ${money(BUDGET.fy29.oneClosure.perPupilVsThreshold, 2)} per pupil over the ${money(BUDGET.fy29.threshold)} limit, a ${money(BUDGET.fy29.oneClosure.penalty)} penalty, so about ${money(BUDGET.fy29.oneClosure.cutsNeeded)} more would have to be cut. `, tag("district"), " ", cite(BUDGET.fy29.oneClosure.src)),
           h("li", {}, h("strong", {}, "Two closures and the merger. "), `A budget of ${money(BUDGET.fy29.twoClosures.budget)} (+${pct(BUDGET.fy29.twoClosures.growth, 1)}) would stay ${money(-BUDGET.fy29.twoClosures.perPupilVsThreshold, 2)} per pupil under the limit. The finance director called it "a sustainable budget path." `, tag("district"), " ", cite(BUDGET.fy29.twoClosures.src))
         ),
-        h("p", { class: "small muted" }, "The district did not project FY29 with no closures. FY29 depends on next year's yield, student weights, and any change the Legislature makes to the threshold.")
+        h("p", { class: "small" }, "On December 2 the finance director repeated these projections, which use a 2% rise in revenue and fewer weighted pupils (and last year's yield for the tax rate), and said projections further out would come before January 6, after checking the state's inflation assumptions. A resident asked why the one-closure projection grows 5.38% and the two-closure one 2%; the finance director said the 5.38% is a level-service budget's increase over the year before, and did not explain the 2% further. ", cite(ref("meeting1202", "2:20-2:46"))),
+        h("p", { class: "small muted" }, "The district did not project FY29 with no closures. FY29 depends on next year's yield, student weights, and any change the Legislature makes to the threshold. For the years after, see ", h("a", { href: "#/long-term" }, "the long-term picture"), ".")
       ),
 
       section(
@@ -152,17 +154,19 @@ export default {
         h(
           "ul",
           { class: "prose change-list" },
-          h("li", {}, h("strong", {}, "Student weights. "), `Spending per pupil divides the budget by weighted pupils, which count some students more than others (special education, English learners, low income). The district's December 1 figures use ${num(PUPILS, 2)}, up from about 2,565 in October; the finance director said more families returned free and reduced lunch forms this year. The state's final count comes in January. `, cite(BUDGET.pupilsSrc), " ", cite(ref("meeting1201", "administration's update, 0:21-0:31"))),
-          h("li", {}, h("strong", {}, "The tax yield and the limit. "), `The yield is a state number that turns spending per pupil into a tax rate. The state released it on December 1: ${money(BUDGET.yield)}, which the superintendent called better than expected, adding that lower town appraisal ratios may push rates the other way. The district will update the threshold from the state's December 1 tax letter. `, cite(ref("deck1201", "slide 6")), " ", cite(ref("vsa5401", "§ 5401(12)"), "State law")),
+          h("li", {}, h("strong", {}, "Student weights. "), `Spending per pupil divides the budget by weighted pupils, which count some students more than others (special education, English learners, low income). The district's figures use ${num(PUPILS, 2)} as of December 2 (2,604.45 on December 1, about 2,565 in October); the finance director and superintendent credited families returning free and reduced lunch income forms. The state's final count comes in January. `, cite(BUDGET.pupilsSrc), " ", cite(ref("meeting1201", "administration's update, 0:21-0:31"))),
+          h("li", {}, h("strong", {}, "The tax yield and the limit. "), `The yield is a state number that turns spending per pupil into a tax rate. The state released it on December 1: ${money(BUDGET.yield)}, which the superintendent called better than expected, adding that lower town appraisal ratios may push rates the other way. After the state's December 1 tax letter the FY28 threshold rose from $16,562 to ${money(BUDGET.threshold)}, which lowered the cut needed. `, cite(ref("deck1201", "slide 6")), " ", cite(BUDGET.thresholdSrc), " ", cite(ref("vsa5401", "§ 5401(12)"), "State law")),
           h("li", {}, h("strong", {}, "Teacher health insurance. "), "The district's September estimate assumed a 10% rise. On November 2 the superintendent said the rates came in at about 2.5% for most plans, and the finance director called it \"roughly a $300,000 savings in our level service.\" The December 1 figures include it. ", cite(ref("sep23", "slide 44")), " ", cite(ref("meeting1102", "health insurance update"))),
           h("li", {}, h("strong", {}, "Staff costs. "), "Since December 1 the closure savings use the actual salaries of the staff who would be cut under the union contracts, instead of averages; they could still change as retirements become known. ", cite(ref("deck1201", "slide 6"))),
-          h("li", {}, h("strong", {}, "Bond payments. "), `State law leaves payments on bonds voters approved before July 1, 2026 out of the FY28 test, and the district's December 1 slides do too (${money(EXCLUSION_PER_PUPIL)} per pupil). Counted in, the cut needed would be about ${moneyShort(TARGET_STRICT - TARGET)} larger. Payments on a new bond would count. `, cite(ref("deck1201", "slide 7"))),
+          h("li", {}, h("strong", {}, "Bond payments. "), `State law leaves payments on bonds voters approved before July 1, 2026 out of the FY28 test, and so does the district's no-closure figure (${money(EXCLUSION_PER_PUPIL)} per pupil). Counted in, the cut needed would be about ${moneyShort(TARGET_STRICT - TARGET)} larger. Payments on a new bond would count; the finance director said about half the district's current debt comes off in FY29 and FY30. `, cite(ref("deck1201", "slide 7")), " ", cite(ref("meeting1202", "4:09-4:11"))),
           h(
             "li",
             {},
             h("strong", {}, "The Legislature. "),
-            "Rep. Dara Torre told the board the threshold is \"too fast\" and that relief is more likely for FY29 than FY28. Both legislators also said the state has no more money for schools, and Rep. Candice White said the planned foundation formula would mean a decrease for this district. At the December 1 hearing residents read statements they said came from legislative leaders, that bills to revisit the threshold are being drafted (reported by residents, not confirmed by this site). ",
-            cite(ref("meeting1028", "legislators"))
+            "Rep. Dara Torre told the board the threshold is \"too fast\" and that relief is more likely for FY29 than FY28. Both legislators also said the state has no more money for schools, and Rep. Candice White said the planned foundation formula would mean a decrease for this district. At the December 1 hearing residents read statements they said came from legislative leaders, that bills to revisit the threshold are being drafted (reported by residents, not confirmed by this site). On December 2 a newly elected state representative from outside the district said in public comment that several legislators, including that representative, have committed to revisiting it. A Warren board member and a Moretown board member said they do not expect much change to the threshold; the Moretown member was somewhat hopeful that new bonds would stop counting against it. ",
+            cite(ref("meeting1028", "legislators")),
+            " ",
+            cite(ref("meeting1202", "public comment; 4:01-4:12"))
           )
         )
       ),

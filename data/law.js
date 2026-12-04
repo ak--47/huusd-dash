@@ -4,7 +4,7 @@ import { ref } from "./sources.js";
 export const LAW = [
   {
     title: "The FY28 limit is not official yet",
-    text: "The Secretary of Education sets each year's threshold on or before November 15, based on budgets passed so far. The district's $16,562 is a projection; the official FY28 figure is due after the November 4 meeting.",
+    text: "The Secretary of Education sets each year's threshold on or before November 15, based on budgets passed so far. The district used a projection, $16,562, until December 2, when the finance director gave $16,746 from the state's December 1 tax letter. It can still change before budgets are final.",
     ref: ref("vsa5401", "§ 5401(12)"),
   },
   {

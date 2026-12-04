@@ -89,10 +89,10 @@ export default {
         h(
           "div",
           { class: "choice choice--stack" },
-          radio("exclusion", `${moneyShort(TARGET)}: older bond payments left out`, "As state law provides and as the district's December 1 slides count it. This is the cut that brings next year's budget to the state limit."),
+          radio("exclusion", `${moneyShort(TARGET)}: older bond payments left out`, "As state law provides and as the district's no-closure figure counts it. This is the cut that brings next year's budget to the state limit."),
           radio("strict", `${moneyShort(TARGET_STRICT)}: older bond payments counted`, "Stricter: payments on bonds voters approved before July 1, 2026 counted in the FY28 test.")
         ),
-        h("p", { class: "hint" }, "Both come from the district's December 1 figures, which include the lower health insurance rates. Until November 18 the district's target was $3,339,273. ", cite(ref("deck1201", "slides 9 and 14"))),
+        h("p", { class: "hint" }, "Both come from the district's figures as of December 2, which include the lower health insurance rates and the state's newer threshold. On December 1 the target was $1,816,235; until November 18, $3,339,273. ", cite(ref("meeting1202", "budget update, 3:11-3:13"))),
         h("p", { class: "hint" }, "Why there are two targets: ", h("a", { href: "#/budget?at=options" }, "The budget"), ". ", cite(ref("vsa4001", "§ 4001(6)(B)"), "State law"))
       ),
       h(
@@ -206,7 +206,7 @@ export default {
           rows.push({ o, s: score(o.plan, basis, reading) });
         }
       }
-      const against = basis === "strict" ? `the stricter target, ${moneyShort(TARGET_STRICT)} (older bond payments counted)` : `the ${moneyShort(TARGET)} target (the district's December 1 figures)`;
+      const against = basis === "strict" ? `the stricter target, ${moneyShort(TARGET_STRICT)} (older bond payments counted)` : `the ${moneyShort(TARGET)} target (the district's figures as of December 2)`;
       scored.textContent = `Scored against ${against}, with wastewater limits ${reading === "permits" ? "as the state permits read" : "as on the slides"}.`;
       host.replaceChildren(
         note(

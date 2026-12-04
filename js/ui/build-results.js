@@ -283,7 +283,7 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
         {},
         b.upperBound ? "Saves at most " : "Saves ",
         h("strong", { class: "wonk-num" }, money(b.savings)),
-        ` a year. The stricter target, ${money(b.target)}, counts payments on bonds voters approved before July 1, 2026 in the FY28 test. State law leaves them out, and so do the district's December 1 slides; then the target is ${money(TARGET)}. `,
+        ` a year. The stricter target, ${money(b.target)}, counts payments on bonds voters approved before July 1, 2026 in the FY28 test. State law leaves them out, and so does the district's no-closure figure; then the target is ${money(TARGET)}. `,
         STATE_LAW(),
         " ",
         tag("derived")
@@ -293,7 +293,7 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
         {},
         b.upperBound ? "Saves at most " : "Saves ",
         h("strong", { class: "wonk-num" }, money(b.savings)),
-        ` a year. The target, ${money(b.target)}, is what next year's budget would have to cut to reach the state limit, by the district's December 1 figures: with nothing closed, spending would be ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil over the limit, a ${money(LEVEL_SERVICE.penalty)} penalty. `,
+        ` a year. The target, ${money(b.target)}, is what next year's budget would have to cut to reach the state limit, by the district's figures as of December 2: with nothing closed, spending would be ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil over the limit, a ${money(LEVEL_SERVICE.penalty)} penalty. `,
         cite(BUDGET.src),
         " ",
         tag("derived")
@@ -559,7 +559,7 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
         h(
           "li",
           {},
-          `The target, ${money(TARGET)}, is the December 1 penalty for keeping everything as it is (slide 14): ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil over the limit times ${num(PUPILS, 2)} weighted pupils. Cutting that much brings spending to the limit. It leaves payments on bonds voters approved before July 1, 2026 out of the test, as state law provides and as the district's one-closure slide does (${money(EXCLUSION_PER_PUPIL)} per pupil). Counting them, the stricter target is ${money(TARGET_STRICT)}. You can switch under Advanced. `,
+          `The target, ${money(TARGET)}, is the penalty for keeping everything as it is, by the district's figures as of December 2: ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil over the limit times ${num(PUPILS, 2)} weighted pupils. Cutting that much brings spending to the limit. It leaves payments on bonds voters approved before July 1, 2026 out of the test, as state law provides and as the district's no-closure figure does (${money(EXCLUSION_PER_PUPIL)} per pupil). Counting them, the stricter target is ${money(TARGET_STRICT)}. You can switch under Advanced. `,
           cite(BUDGET.src),
           " ",
           cite(BUDGET.exclusionSrc),
@@ -577,13 +577,13 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
         h(
           "li",
           {},
-          `Spending per pupil and the penalty are calculated on this site: every ${money(Math.round(PUPILS))} saved lowers spending per pupil by $1, and the penalty is the amount over the limit times about ${num(Math.round(PUPILS))} weighted pupils. For no change this gives ${money(noChange.vsThreshold, 2)} per pupil over and a penalty of about ${moneyShort(noChange.penalty)}${strict ? ", counting the older bond payments" : ", the figures slide 14 prints"}. `,
+          `Spending per pupil and the penalty are calculated on this site: every ${money(Math.round(PUPILS))} saved lowers spending per pupil by $1, and the penalty is the amount over the limit times about ${num(Math.round(PUPILS))} weighted pupils. For no change this gives ${money(noChange.vsThreshold, 2)} per pupil over and a penalty of about ${moneyShort(noChange.penalty)}${strict ? ", counting the older bond payments" : ", the district's figures"}. `,
           cite(BUDGET.pupilsSrc)
         ),
         h(
           "li",
           {},
-          `Until November 18 the district's target was ${money(BUDGET.firstCut)} and two closures saved ${money(PATH_B_SAVINGS.before.total)}. The new student weights, the lower health insurance rate, actual salaries, and counting the debt exclusion changed both. The figures can still move: the finance director called them "a snapshot in time." `,
+          `Until November 18 the district's target was ${money(BUDGET.firstCut)} and two closures saved ${money(PATH_B_SAVINGS.before.total)}; on December 1 the target was ${money(BUDGET.december1.penalty)}. The new student weights, the lower health insurance rate, actual salaries, the debt exclusion, and on December 2 a higher state threshold changed them. The figures can still move: the finance director called them "a snapshot in time." `,
           cite(ref("meeting1201", "administration's update, 0:21-0:31"))
         ),
         h("li", {}, "Staff positions are the district's counts for the two consolidations. It did not publish positions for the Path A cuts.")
