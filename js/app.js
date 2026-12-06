@@ -19,6 +19,7 @@ const ROUTES = {
   vote: () => import("./pages/vote.js"),
   decision: () => import("./pages/decision.js"),
   meetings: () => import("./pages/meetings.js"),
+  "long-term": () => import("./pages/long-term.js"),
 };
 
 const SITE = "Harwood School Plans Explorer";

@@ -158,3 +158,41 @@ test("every December 1 hearing quote appears in the cached transcript, piece by 
     }
   }
 });
+
+test("every December 3 hearing quote appears in the cached transcript, piece by piece", async () => {
+  const { MEETING_1203 } = await import("../data/decision.js");
+  const transcript = norm(readFileSync(new URL("../sources/2026-12-03-closure-hearing/hearing-transcript.txt", import.meta.url), "utf8"));
+  for (const g of MEETING_1203.groups) {
+    for (const q of g.items) {
+      for (const piece of q.text.split("...").map((x) => norm(x)).filter(Boolean)) {
+        assert.ok(transcript.includes(piece), `not in the transcript (${q.who}): "${piece}"`);
+      }
+    }
+  }
+});
+
+test("every December 2 meeting quote appears in the cached transcript, piece by piece", async () => {
+  const { MEETING_1202 } = await import("../data/decision.js");
+  const transcript = norm(readFileSync(new URL("../sources/2026-12-02-board-meeting/meeting-transcript.txt", import.meta.url), "utf8"));
+  for (const g of MEETING_1202.groups) {
+    for (const q of g.items) {
+      for (const piece of q.text.split("...").map((x) => norm(x)).filter(Boolean)) {
+        assert.ok(transcript.includes(piece), `not in the transcript (${q.who}): "${piece}"`);
+      }
+    }
+  }
+});
+
+test("the long-term outcomes are complete and every citation names a known source", async () => {
+  const { OUTCOMES, TOWN_GROUPS, STARTING_POINTS, DECISION_POINTS, OTHER_IDEAS } = await import("../data/longterm.js");
+  const { SOURCES } = await import("../data/sources.js");
+  assert.equal(OUTCOMES.length, 5);
+  assert.deepEqual(OUTCOMES.map((o) => o.n), [1, 2, 3, 4, 5]);
+  for (const o of OUTCOMES) {
+    assert.ok(["two", "one", "none"].includes(o.plan), `${o.id}: plan`);
+    for (const t of TOWN_GROUPS) assert.ok(o.towns[t.id], `${o.id}: no text for ${t.id}`);
+    for (const k of ["years", "end", "for", "against", "risks", "refs"]) assert.ok(o[k].length, `${o.id}: empty ${k}`);
+  }
+  const refs = [...OUTCOMES, ...STARTING_POINTS, ...DECISION_POINTS, ...OTHER_IDEAS].flatMap((x) => x.refs);
+  for (const r of refs) assert.ok(SOURCES[r.id], `unknown source ${r.id}`);
+});

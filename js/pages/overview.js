@@ -42,7 +42,7 @@ export default {
         lede: [
           `Next year's budget has to shrink to stay under Vermont's `,
           term("threshold", "excess spending threshold"),
-          `, a state limit on education spending per pupil; going over raises local property taxes. The district's December 1 figures put the gap at about ${moneyShort(TARGET)} (it said ${moneyShort(BUDGET.firstCut)} until November 18). The board has dropped Path A's program cuts and is working on Path B: close 2 of the 4 valley elementary schools and move Crossett Brook's 7th and 8th graders to Harwood. On November 18 it sent Moretown and Fayston to public hearings on closing, so Waitsfield and Warren are the valley schools proposed to stay open. Nothing is final until the hearings and the closure votes, each needing two-thirds of the board, set for January 6.`,
+          `, a state limit on education spending per pupil; going over raises local property taxes. The district's figures as of December 2 put the gap at about ${moneyShort(TARGET)} (${moneyShort(BUDGET.december1.penalty)} on December 1, ${moneyShort(BUDGET.firstCut)} until November 18). The board has dropped Path A's program cuts. On November 18 it sent Moretown and Fayston to public hearings on closing; the board can still close none, one, or both. The district says closing one valley school (grades 5-6 kept in the valley) and moving Crossett Brook's 7th and 8th graders to Harwood would meet next year's limit but not the next year's, and closing two (grades 5-6 to Crossett Brook) would meet both. Nothing is final until the closure votes, each needing two-thirds of the board, set for January 6.`,
         ],
       }),
 
@@ -56,6 +56,26 @@ export default {
           h(
             "li",
             {},
+            h("strong", {}, "December 3, the second hearing: "),
+            "30 people spoke in Fayston. Some asked the board to close only one school, keep all four, or take another year to plan; others, including Fayston parents, asked it to close two schools at once so children change schools only once. The administration repeated the December 2 figures; there was no vote. ",
+            h("a", { href: "#/meetings?at=m-1203" }, "What was said"),
+            " · ",
+            h("a", { href: "#/long-term" }, "Five ways the next five years could go")
+          ),
+          h(
+            "li",
+            {},
+            h("strong", {}, "December 2, the board meeting: "),
+            `the administration restated next year's budgets with the state's newest numbers: closing no school would put spending about ${moneyShort(TARGET)} over the limit; one closure (grades 5-6 kept in the valley) or two (grades 5-6 to Crossett Brook) would both be under it. For FY29 one closure would still need about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more in cuts. The superintendent recommended that if only one school closes, all three valley schools stay K-6. The board then talked for an hour about two or three valley schools, Brookside, bonds, and a long-term plan, without votes. `,
+            cite(ref("meeting1202", "budget update, 1:13-3:14")),
+            " ",
+            h("a", { href: "#/meetings?at=m-1202" }, "What was said"),
+            " · ",
+            h("a", { href: "#/long-term" }, "Five ways the next five years could go")
+          ),
+          h(
+            "li",
+            {},
             h("strong", {}, "December 1, the first hearing: "),
             `about 56 people spoke in Moretown, most asking the board to keep Moretown open and many to model "Option C," a residents' plan that closes one valley school instead of two. Board members listened; there was no vote. `,
             h("a", { href: "#/meetings?at=m-1201" }, "What was said")
@@ -63,9 +83,11 @@ export default {
           h(
             "li",
             {},
-            h("strong", {}, "New district figures (December 1): "),
-            `two closures and the merger save ${moneyShort(PATH_B_SAVINGS.total)} and ${num(PATH_B_SAVINGS.fteTotal)} positions (was ${moneyShort(PATH_B_SAVINGS.before.total)}); one closure with grades 5-6 kept in the valley, ${moneyShort(ONE_CLOSURE.amount)} and ${num(ONE_CLOSURE.fte)}. With updated student weights, the district says neither would pay a penalty next year (one closure counting the debt exclusion). For FY29 it projects one closure would need about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more in cuts, while two closures stay under the limit. It called the numbers "a snapshot in time." `,
+            h("strong", {}, "The district's figures (December 1 and 2): "),
+            `two closures and the merger save ${moneyShort(PATH_B_SAVINGS.total)} and ${num(PATH_B_SAVINGS.fteTotal)} positions (was ${moneyShort(PATH_B_SAVINGS.before.total)}); one closure with grades 5-6 kept in the valley, ${moneyShort(ONE_CLOSURE.amount)} and ${num(ONE_CLOSURE.fte)}. With updated student weights and a higher state limit, the district says neither would pay a penalty next year. For FY29 it projects one closure would need about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more in cuts, while two closures stay under the limit. It called the numbers "a snapshot in time." `,
             cite(ref("deck1201", "slides 8-14")),
+            " ",
+            cite(ref("meeting1202", "budget update, 2:11-3:13")),
             " ",
             h("a", { href: "#/budget" }, "The budget")
           ),
@@ -107,15 +129,20 @@ export default {
             "li",
             {},
             h("strong", {}, "Next: "),
-            "the board meets Wednesday, December 2 at Harwood (budget overview); the second hearing is Thursday, December 3 in Fayston and the third Monday, December 14 at Brookside in Waterbury, each at 6 PM; on December 16, a vote to warn the closure votes; on January 6, a closure vote for each school, each needing two-thirds of the board's weighted vote. ",
-            cite(ref("meeting1201", "chair's opening, 0:08"))
+            "the third hearing is Monday, December 14 at Brookside in Waterbury, 6 PM. The Building Use & Visioning Committee meets December 7 at 4:30 PM, on Zoom only, to continue the long-term planning discussion. On December 16, a first line-item budget and a vote to warn the closure votes; on January 6, a closure vote for each school, each needing two-thirds of the board's weighted vote. ",
+            cite(ref("meeting1201", "chair's opening, 0:08")),
+            " ",
+            cite(ref("meeting1202", "1:45-1:46 and 4:36")),
+            " ",
+            cite(ref("meeting1203", "3:15:54"))
           ),
-          h("li", {}, h("strong", {}, "Still open: "), "bus routes and ride times, especially for valley 5th and 6th graders; how long grades 5 and 6 stay at Crossett Brook once Brookside moves there; and the architects' study, whose scope the board must now set.")
+          h("li", {}, h("strong", {}, "Still open: "), "bus routes and ride times, especially for valley 5th and 6th graders; whether and when grades 5 and 6 return to the valley; Brookside's future; and a long-term plan for the buildings, which several board members asked for on December 2. ", h("a", { href: "#/long-term" }, "The long-term picture"))
         ),
         h(
           "div",
           { class: "btn-row" },
           h("a", { class: "wonk-btn wonk-btn--primary", href: "#/decision", onclick: opens("Decision Opened") }, "How the board voted"),
+          h("a", { class: "wonk-btn", href: "#/long-term", onclick: opens("Long-Term Opened") }, "Five ways the next five years could go"),
           h("a", { class: "wonk-btn", href: "#/options", onclick: opens("Options Opened") }, "See options beyond A and B"),
           h("a", { class: "wonk-btn", href: "#/vote", onclick: opens("Vote Simulator Opened") }, "Try the board vote simulator")
         )
@@ -178,7 +205,7 @@ export default {
                 h(
                   "span",
                   {},
-                  `${moneyShort(PATH_B_SAVINGS.total)} a year with valley 5th and 6th graders at Crossett Brook, ${moneyShort(surplus)} more than the target (December 1) `,
+                  `${moneyShort(PATH_B_SAVINGS.total)} a year with valley 5th and 6th graders at Crossett Brook, ${moneyShort(surplus)} more than the target (December 2) `,
                   tag("district"),
                   " ",
                   cite(PATH_B_SAVINGS.src),
@@ -242,6 +269,8 @@ export default {
         h(
           "ul",
           { class: "prose" },
+          h("li", {}, h("a", { href: "#/meetings?at=m-1203" }, "December 3"), ": second closure hearing, in Fayston"),
+          h("li", {}, h("a", { href: "#/meetings?at=m-1202" }, "December 2"), ": board meeting, budget update and the long term"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1201" }, "December 1"), ": first closure hearing, in Moretown, with updated figures"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1118" }, "November 18"), ": board meeting, Moretown and Fayston sent to closure hearings"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1116" }, "November 16"), ": Warren community forum"),

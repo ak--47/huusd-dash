@@ -2,23 +2,32 @@ import { ref } from "./sources.js";
 
 // FY28 = the 2027-28 school year. FY27 = 2026-27 (this year).
 //
-// The district's figures as of the December 1, 2026 closure hearing (deck1201). They replace the October-November
-// figures for the target and the closure savings: new student weights (2,604.45 weighted pupils, up from about 2,565),
-// actual salaries of the staff who would be cut instead of averages, the 2.5% health insurance rate, and the debt
-// exclusion counted in the threshold test. The finance director called them "a snapshot in time": the yield, the
-// final student weights (January), and the threshold itself (from the December 1 tax letter) can still move them.
+// The district's figures as of the December 2, 2026 board meeting (meeting1202), on top of the December 1 closure
+// hearing's (deck1201). December 1 brought new student weights, actual salaries of the staff who would be cut, the
+// 2.5% health insurance rate, and the debt exclusion. On December 2 the finance director gave newer state numbers
+// (version 4 of the weighted pupils, released at 4:10 PM on December 1: 2,610.11; the FY28 threshold raised from
+// $16,562 to $16,746 by the December 1 tax letter) and restated the three budgets against them. The budgets and the
+// savings did not change. Her December 2 slides were posted with the agenda; this site has only what was said aloud.
+// She called the figures "a snapshot in time": the yield, the final student weights (January), and the threshold can
+// still move them.
 export const BUDGET = {
   fy27: 51884847, // printed as the "Level Funded (Cap EST)" budget at 0% year over year
-  threshold: 16562, // FY28 excess spending threshold, dollars per pupil
+  threshold: 16746, // FY28 excess spending threshold, dollars per pupil, as of December 2 (was $16,562)
+  thresholdSrc: ref("meeting1202", "budget update, 1:48-1:51"),
   firstCut: 3339273, // the cut the district gave from October 14 to November 18 (deck slide 10); history only
   slide4Cut: 3039273, // December 1 slide 4, which the finance director called the original September snapshot, updated for health care
-  pupils: 2604.45, // weighted pupils, "most current AOE version" (deck1201 slide 6)
-  pupilsSrc: ref("deck1201", "slide 6"),
+  pupils: 2610.11, // weighted pupils, version 4 (meeting1202, 2:13); 2,604.45 on December 1
+  pupilsSrc: ref("meeting1202", "budget update, 2:13"),
   exclusionPerPupil: 193, // "debt exclusion of $193 per pupil" (deck1201 slide 9)
   exclusionSrc: ref("deck1201", "slides 7 and 9"),
   yield: 10613, // "Updated Yield released today" (deck1201 slide 6)
-  src: ref("deck1201", "slide 14"),
-  // The three budgets the district priced on December 1 (slide 14, with slides 9 and 12 for the closures).
+  src: ref("meeting1202", "budget update, 3:11-3:13"),
+  // December 1 (deck1201 slides 6, 9, 12, 14), before the newer weights and threshold.
+  december1: { threshold: 16562, pupils: 2604.45, levelOver: 697.36, penalty: 1816235, oneUnder: 121.79, twoUnder: 527.62, src: ref("deck1201", "slides 6, 9, 12, and 14") },
+  // The three budgets the district priced on December 1 (slide 14, with slides 9 and 12 for the closures), measured
+  // against the limit on December 2. The level-service penalty, said as "$1.2 million", is our arithmetic:
+  // $475.93 x 2,610.11 = $1,242,230. On December 2 the one- and two-closure figures appear not to take off the debt
+  // exclusion, while the no-closure figure does (as on December 1): see the Budget page.
   scenarios: [
     {
       id: "level-service",
@@ -26,22 +35,23 @@ export const BUDGET = {
       plain: "Keep every school open and every program and position (level service)",
       budget: 54924120,
       growth: 0.05858,
-      perPupilVsThreshold: 697.36,
-      penalty: 1816235,
+      perPupil: 17221.93,
+      perPupilVsThreshold: 475.93,
+      penalty: 1242230,
       fte: 0,
-      src: ref("deck1201", "slide 14"),
+      src: ref("meeting1202", "budget update, 3:11-3:13"),
     },
     {
       id: "one-closure",
       name: "1 school closure",
       plain: "Close one valley school, keep grades 5-6 in the valley, merge the middle schools",
       budget: 52790680,
-      growth: 0.01746, // printed with a downward arrow; the finance director corrected it to an increase at the hearing
-      perPupil: 16440.21,
-      perPupilVsThreshold: -121.79, // slide 9: $16,440.21 against $16,562, counting the $193 debt exclusion
+      growth: 0.01746, // printed with a downward arrow on December 1; the finance director corrected it to an increase
+      perPupil: 16597.59, // as said on December 3, with the newer count; December 2's slide gave $16,633.66, dividing by the older count (about 2,605), as a board member noted
+      perPupilVsThreshold: -148.41,
       penalty: 0,
       fte: 21,
-      src: ref("deck1201", "slides 9 and 14"),
+      src: ref("meeting1202", "budget update, 2:11-2:12"),
     },
     {
       id: "two-closures",
@@ -49,11 +59,11 @@ export const BUDGET = {
       plain: "Close two valley schools, move grades 5-6 to Crossett Brook, merge the middle schools",
       budget: 51229883,
       growth: -0.01262,
-      perPupil: 16034.38,
-      perPupilVsThreshold: -527.62,
+      perPupil: 15999.61, // our arithmetic: $16,746 less $746.39 (said as "$16,000")
+      perPupilVsThreshold: -746.39,
       penalty: 0,
       fte: 31,
-      src: ref("deck1201", "slides 12 and 14"),
+      src: ref("meeting1202", "budget update, 2:43-2:45"),
     },
   ],
   // FY29 (2028-29), the district's projections on December 1. The threshold rises to $16,843.

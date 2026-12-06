@@ -1,14 +1,36 @@
 // Meetings: what was said at each public meeting and forum, newest first. Quotes live in data/meeting.js
-// (October 28, November 2) and data/decision.js (November 4, 12, 16, 18, December 1); summaries reuse the timeline's entries.
+// (October 28, November 2) and data/decision.js (November 4, 12, 16, 18, December 1, 2, 3); summaries reuse the timeline's entries.
 
 import { h, dateLong } from "../ui/dom.js";
 import { cite, fold, pageHead, section } from "../ui/kit.js";
 import { MEETING, MEETING_1102 } from "../../data/meeting.js";
-import { MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, MEETING_1201 } from "../../data/decision.js";
+import { MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, MEETING_1201, MEETING_1202, MEETING_1203 } from "../../data/decision.js";
 import { TIMELINE } from "../../data/timeline.js";
 import { ref } from "../../data/sources.js";
 
 const MEETINGS = [
+  {
+    id: "m-1203",
+    date: "2026-12-03",
+    title: "Second closure hearing, Fayston",
+    kind: "Public hearing at Fayston Elementary, about three hours and fifteen minutes, with 30 public comments. The board listened; no discussion or votes.",
+    who: "The board (one member ran public comment), the superintendent, and the finance director.",
+    data: MEETING_1203,
+    timeline: "Closure hearing in Fayston",
+    note: "The finance director said she used the same figures as at the December 2 board meeting: one closure (grades 5-6 kept in the valley) is $148.41 per pupil under the FY28 threshold of $16,746, at $16,597.59 per pupil (now using the newer pupil count; December 2's slide used the older one); two closures $746.39 under; no closures about $1.2 million over. She described the two-closure budget, $51.2 million, as a 1.26% increase; by the December 1 slides it is 1.26% below this year's budget (our arithmetic). For FY29 she gave a penalty of about $2.3 million with one closure unless about $2.8 million more is cut, and two closures $294.46 per pupil under; the December 1 slides said $2,681,125 and $255.71. These were said aloud and called assumptions; this site keeps the December 1 slide figures until newer slides are available. She added that payments on debt taken on through FY26 can reduce a penalty (Act 169 extended the date), and that some of that debt comes off in FY28 and FY29. The board member who ran public comment said the Building Use & Visioning Committee would continue the board's long-term planning discussion on December 7 at 4:30 PM, on Zoom only.",
+    more: { href: "#/long-term", label: "Five ways the next five years could go" },
+  },
+  {
+    id: "m-1202",
+    date: "2026-12-02",
+    title: "Board meeting: budget update and the long term",
+    kind: "Board meeting at Harwood, about four hours and forty minutes, with about 45 minutes of public comment (about 18 speakers). No votes on closures, buildings, or the budget.",
+    who: "The full board, the superintendent, the finance director, and two other administrators. Langford Davidson and JB Weir led the discussion of buildings and the long term.",
+    data: MEETING_1202,
+    timeline: "Board meeting: budget update and the long term",
+    note: "With the state's newest numbers (2,610.11 weighted pupils, released at 4:10 PM on December 1, and an FY28 threshold of $16,746, up from $16,562 after the state's tax letter), the finance director restated the three budgets; the budgets and savings did not change. No closures: $475.93 per pupil over, a penalty of about $1.2 million. One closure with grades 5-6 kept in the valley: $148.41 under. Two closures: $746.39 under. FY29 as on December 1: one closure would need about $2.8 million more in cuts; two closures stay under. With one closure, services stay as they are (a half-time nurse, music teacher, and librarian per valley school) and Crossett Brook would hold about 121 to 130 students; with two, the valley schools and Crossett Brook get full-time nurses and Crossett Brook holds over 200, though the superintendent called it \"a larger change to families and students\" and their travel time. Keeping every valley 5th and 6th grader in one valley school would cut 17.5 positions instead of 21 (not yet priced). A failed budget means operating on 87% of this year's after June 30; layoff notices are due by March 15 and contracts by April 1. Layoffs go by district-wide seniority, not by the school that closes. A rough line-item budget is expected December 16, final line items in early January after the closure votes. A two-year teacher contract extension was tentatively agreed. On buildings, a Fayston board member proposed a new scope for architects (readying Crossett Brook for Brookside's children; a new valley school against expanding Waitsfield); the board made no motion, and the chair asked the Building Use & Visioning Committee to come back with a clearer proposal. Macon Phillips was named to the Act 170 merger study committee with Mount Mansfield and Champlain Valley.",
+    more: { href: "#/long-term", label: "Five ways the next five years could go" },
+  },
   {
     id: "m-1201",
     date: "2026-12-01",

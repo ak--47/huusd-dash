@@ -1,7 +1,7 @@
 // Plain-language definitions shown on hover, focus, or tap wherever a term appears.
 export const GLOSSARY = {
   threshold:
-    "The excess spending threshold: a state limit on education spending per pupil. A district that spends more per pupil than the limit pays a penalty through higher property taxes. For FY28 the district puts it at $16,562 per pupil.",
+    "The excess spending threshold: a state limit on education spending per pupil. A district that spends more per pupil than the limit pays a penalty through higher property taxes. For FY28 the district puts it at $16,746 per pupil (December 2; $16,562 until then).",
   penalty:
     "If spending per pupil goes over the threshold, Vermont counts the amount over twice when it sets the district's tax rates, so local taxpayers pay extra.",
   perpupil:

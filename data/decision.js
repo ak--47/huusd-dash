@@ -442,6 +442,103 @@ export const MEETING_1201 = {
     "About 56 people spoke, in person and on Zoom, for 90 seconds to two minutes each; most were from Moretown, with others from Fayston, Warren, Waitsfield, and Duxbury (some of them families whose children attend Moretown by choice), and a Moretown legislator. Nearly every speaker asked the board to keep Moretown open, and many asked it to model \"Option C,\" put forward by a new residents' group, the Harwood Sustainable Schools Alliance: close one valley school instead of two, keep Moretown, Waitsfield, and Warren as Pre-K to 6 schools with grades 5-6 in the valley, and look later at bringing Waterbury's elementary school into Crossett Brook. The group said nearly 500 people had asked to see it modeled and that its own figures, using mixed-grade classes, come in under the threshold (not seen by this site); it said it would campaign against the budget if the board does not put Option C forward and for it if the board does, and several other speakers said they would vote no. Speakers cited Moretown's growing enrollment, its outdoor (ECO) program, lower home prices, long bus rides from the edges of Moretown, after-school child care at the school, children who would change schools four times in five years, research on consolidation, the time needed to set up new classrooms over the summer, and the new figures showing no FY28 penalty with one closure, as a reason to slow down while the Legislature revisits the threshold. Several questioned why members changed their votes on November 18, citing remarks about Waitsfield's economy. A Warren resident read from the principals' letter supporting Pre-K to 4, 5-6, and 7-12 and urged the board to stay its course.",
 };
 
+// The second closure hearing, December 3, 2026, at Fayston Elementary. Quotes from the administration's and the board's
+// parts of the recording (sources/2026-12-03-closure-hearing/hearing-transcript.txt, which leaves out public comment),
+// checked by test/decision.test.mjs. The board member who ran public comment is not named on the recording.
+export const MEETING_1203 = {
+  src: ref("meeting1203", "transcript of the recording"),
+  groups: [
+    {
+      id: "admin",
+      title: "The administration's update",
+      items: [
+        { who: "The superintendent, on the three models", at: "0:00:00", text: "Another model is reducing one school in the valley, so a three-school model in the valley. The third option is a two-school model, so reducing two schools in the valley." },
+        { who: "The superintendent", at: "0:00:00", text: "There's a lot of pieces that could still change and will. This is a normal part of the budget process." },
+        { who: "The finance director", at: "0:18:58", text: "Numbers are always a snapshot in time." },
+        { who: "The finance director, on the debt exclusion", at: "0:18:58", text: "It does not reduce the expense or reduces our budget or our educational spend. It just reduces the penalty." },
+        { who: "The finance director, on one closure", at: "0:18:58", text: "In fiscal year 29, we have a cliff with one school closure." },
+        { who: "The finance director, on FY29", at: "0:18:58", text: "these are assumptions for fiscal year 29 these are all assumptions these numbers of course will change based on what comes out from the state" },
+      ],
+    },
+    {
+      id: "board",
+      title: "The board at the hearing",
+      items: [
+        { who: "The board member who ran public comment", at: "0:29:30", text: "I'm not going to cut you off." },
+        { who: "The same board member, closing, a co-chair of the Building Use & Visioning Committee with JB Weir", at: "3:15:54", text: "We intend to continue that conversation and to talk in more depth on December 7th at a Building and Vision Committee at 430, which will only be on Zoom." },
+        { who: "The same board member", at: "3:15:54", text: "So you can listen to us talk more about our strategic vision, which is a big ask that most of you had for us." },
+      ],
+    },
+  ],
+  publicComment:
+    "Thirty people spoke over about two and three-quarter hours, in person and on Zoom: mostly Fayston parents, residents, and current and former teachers, with some from Warren, Waitsfield, and Moretown, including families who send their children to Fayston by choice. Many described the school's teachers, outdoor and winter programs, and test results, and said Fayston has long been treated as the school that closes; several objected to the slogan \"One Valley, Three Schools\" for assuming it. Speakers said 23 of Fayston's 98 students come by inter-district choice, more than at any other valley school, and that about a quarter of its students had special education plans last year (speakers' figures, not checked). They were divided. Several asked the board to close only one school (\"Option C\"), to keep all four, or to take another year, build a long-term plan with bonds and bus routes first, and press the Legislature; one asked about a good-cause exemption from the penalty under S.220 (that bill passed the Senate but not the House and is not law; Act 169, passed instead, has no such exemption). Others, including Fayston parents, asked the board to close two schools once rather than one now and another later, so children change schools only once, to send Fayston's children to a school likely to stay open, and to put the savings into full-time nurses, language for grades 5-6, and later buses so middle schoolers can get back to the valley for after-school activities. Common questions: bus routes and ride times, especially for 5th and 6th graders riding to Crossett Brook (one parent said 16 miles from home); a map of which school each address would go to; whether Waitsfield would hold about 150 and Warren about 75, and whether nurses and specialists would be shared evenly; whether inter-district choice, paused for now, resumes; after-school programs and child care providers left off bus routes; and part-time positions in a three-school model. Some said they would vote against a budget that closes two schools; others urged passing the budget.",
+};
+
+// The December 2 board meeting: the budget update with the state's newer numbers, and the board's first long
+// discussion of buildings and long-term planning. Every quote is checked against the cached transcript
+// (sources/2026-12-02-board-meeting/meeting-transcript.txt) by test/decision.test.mjs.
+export const MEETING_1202 = {
+  src: ref("meeting1202", "transcript of the recording"),
+  groups: [
+    {
+      id: "budget",
+      title: "The budget update: zero, one, or two closures",
+      items: [
+        { who: "The superintendent", at: "1:13:45", text: "So it's it's very possible at this point in time the board could consider zero closures, a one school closure uh or a two school closure." },
+        { who: "The superintendent, on the residents' \"Option C\"", at: "1:13:45", text: "So, while we haven't called it option C, it is a zero closure, one closure or two closure model." },
+        { who: "The finance director, on one closure with grades 5-6 kept in the valley", at: "2:11:42", text: "So, we would actually be under the excess spending threshold in fiscal year 28 for one school closure." },
+        { who: "The finance director, on the same plan the year after", at: "2:20:09", text: "Fiscal year 29 we have a major cliff." },
+        { who: "The finance director, on which positions are cut", at: "2:04:23", text: "I want to be very clear in a one school closure positions that are cut change from a from closing one school to two schools because we're trying to maintain equity." },
+        { who: "Langford Davidson (Fayston), asking about one closure", at: "2:00:42", text: "So I just want to confirm that no services would actually be increased." },
+        { who: "The superintendent, on two closures", at: "2:34:41", text: "The staffing is better here, but the the con is it it is a larger change to families and students, the schools they're attending and the travel time." },
+        { who: "The superintendent", at: "2:55:48", text: "if the board would choose a just a one school reduction, educationally, we would recommend having them all three be K to six." },
+        { who: "The finance director, on one closure with every valley 5th and 6th grader in one valley school", at: "2:54:04", text: "I would actually have to add back 3.5 positions, splitting them, which I would only achieve 17.5 positions reduction." },
+        { who: "The superintendent, on the threshold after FY29", at: "2:46:32", text: "excess spending threshold ratchets down past 2029 but that's only if Act 73's foundation formula does not take effect." },
+        { who: "The finance director, on a budget that fails", at: "1:34:49", text: "if that vote keeps failing we can't operate we operate on 87% of the current fiscal year's budget." },
+        { who: "The superintendent, on layoffs", at: "2:52:30", text: "Under our collective bargaining agreement all of our all of our staff is considered one unit" },
+      ],
+    },
+    {
+      id: "valley",
+      title: "Two or three valley schools",
+      items: [
+        { who: "Steve Rosenberg (Moretown)", at: "3:53:37", text: "The advantage to keeping Moretown open is we keep the valley fifth and sixth graders in the valley and we don't necessarily need a bond to build more schools in the valley." },
+        { who: "Steve Rosenberg (Moretown)", at: "3:53:37", text: "So the advantage of keeping three valley schools open is uh easier bond selling. The disadvantage is more budget cuts." },
+        { who: "Langford Davidson (Fayston)", at: "3:58:47", text: "are we comfortable kicking the can down the road and then having to do these same meetings next year" },
+        { who: "Robert Dabrowski (Waterbury)", at: "4:14:36", text: "If we close another school next year, we're adding an additional move." },
+        { who: "Cindy Senning (Duxbury), on grades 5-6 split between Crossett Brook and a valley school", at: "2:59:34", text: "it just seems to me you're maintaining two big buildings for small numbers of students in each building." },
+        { who: "Alexina Cather (Waitsfield)", at: "3:57:57", text: "if we're talking about a third school, and maybe it makes sense, probably does for it to be Moretown, but why is that just decided?" },
+        { who: "Caitlin Lovegrove (Moretown)", at: "4:23:24", text: "there are benefits to smaller schools" },
+      ],
+    },
+    {
+      id: "long-term",
+      title: "Buildings, bonds, and the long term",
+      items: [
+        { who: "Langford Davidson (Fayston)", at: "3:44:06", text: "central to this whole plan of putting 56 at Crossett Brook is that we would renovate Crossett Brook to absorb Brookside." },
+        { who: "JB Weir (Waitsfield)", at: "4:18:53", text: "I think with having going from four schools to two schools, it provides a fallback" },
+        { who: "JB Weir (Waitsfield)", at: "4:18:53", text: "We want our five sixers back in the valley." },
+        { who: "JB Weir (Waitsfield), comparing a new school with renovating the building at 193 Home Farm Way (about $30 million)", at: "4:18:53", text: "approximately $60 million to build a brand new state-of-the-art school" },
+        { who: "JB Weir (Waitsfield)", at: "4:39:25", text: "It's going to guide this whole discussion and it's going to make the community feel better." },
+        { who: "Macon Phillips (Warren)", at: "4:01:08", text: "We need a ship ready for the storm we're going into because there's no one coming to save us." },
+        { who: "Macon Phillips (Warren)", at: "4:01:08", text: "we should have a serious conversation about what an unbonded strategic plan looks like." },
+        { who: "The superintendent, on emptying Crossett Brook now to renovate it", at: "3:02:20", text: "you'd be closing it on hope and and we've said before hope's not a strategy." },
+        { who: "The superintendent", at: "3:05:16", text: "takes anywhere from a year and a half to three years plus." },
+        { who: "The finance director, on readying Crossett Brook for Brookside's children", at: "4:09:33", text: "There is work. It's not a major bond." },
+        { who: "The finance director", at: "4:09:33", text: "I have half of our debt coming off in 29 and in 30." },
+        { who: "The finance director", at: "4:11:03", text: "any new bond still gets the penalty." },
+        { who: "Pam Eaton (Waterbury), on Brookside families", at: "3:39:28", text: "they would prefer programming and educational quality over building." },
+        { who: "Theo Hanna (Waterbury), on Brookside", at: "3:40:43", text: "it is also a beloved old expensive building." },
+        { who: "Theo Hanna (Waterbury)", at: "3:34:56", text: "I could envision down the road a scenario where one of our closed buildings can house like a universal prek hub among other things." },
+        { who: "Emily Dolloff (Duxbury)", at: "4:18:18", text: "I don't think we should continue looking at the Cabot building." },
+        { who: "The chair, Ashley Woods (Warren), closing the discussion", at: "4:38:34", text: "I think we just need to take a breath." },
+      ],
+    },
+  ],
+  publicComment:
+    "About 18 people spoke in about 45 minutes, in person and on Zoom, most from Moretown. Many asked the board to fully model \"Option C\" (close one valley school, keep three valley schools Pre-K to 6) and to slow down, citing the night before's figures showing no FY28 penalty with one closure; several warned the budget may fail without Option C, citing pledges made the night before, and one offered to work to pass a budget that includes it; one said that if two must close, the plan on the table is the right one, and a former board member backed the board's current course and asked for a plan for grades and buildings well before the next budget season. A Moretown select board member, speaking personally and not for the select board, said a state wastewater supervisor agreed with the town that Moretown's wastewater limit was figured wrongly and is about 350, not the 235 on the district's slides, by that speaker's account (the town's own calculation, said to be confirmed informally; not checked by this site). A newly elected state representative from outside the district said several legislators, including that representative, have committed to revisiting Act 169's threshold. Other speakers asked for a 3-, 5-, and 10-year plan, questioned the FY29 growth rates used for one and two closures, described long bus rides from Moretown to Crossett Brook, and suggested other arrangements: Waitsfield as a grades 4-6 school with Moretown and Warren Pre-K to 3, and one Pre-K-4 school at Crossett Brook and one in the valley with Harwood as a grades 5-12 campus (ideas only; not modeled by the district or this site).",
+};
+
 // Asked for at the meeting, for the next steps.
 export const ASKED_1104 = [
   { who: "JB Weir", what: "The cost of what Moretown's kitchen would need to serve the larger school: a new kitchen, or a van to bring meals from Harwood, and everything that entails.", answered: "Answered November 18: $134,033 to make the kitchen functional (a dishwasher installation of $96,463 with electrical, plumbing, and ventilation, plus ovens, tables, and shelving). The same slide adds $41,250 of other Moretown building work (siding, heating controls). Asked for the same view of Waitsfield, the finance director named a boiler due for replacement (about $60,000) and a partial roof (about $400,000 over a couple of years)." },
