@@ -6,6 +6,10 @@ What changed, when, and why, newest first, so any person or AI session can pick 
 
 ## Changelog
 
+## 2026-12-06: December 2-3 work and the long-term page promoted to live
+
+- At the owner's request ("push everything live"), after the working group reviewed staging, PR #56 promoted #52-#55 to live: the December 2 board meeting, the December 3 Fayston hearing, the long-term page (five outcomes plus the outcome 2 variation), the S.220 check, and the note spacing fix. The live deploy passed; `staging:diff` shows nothing.
+
 ## 2026-12-06: S.220 checked; note spacing (staging only)
 
 - Owner's request after reviewing staging: check S.220. It passed the Senate (threshold 118% to 112%, all voter-approved bonds excluded, no penalty if spending is flat, and a good-cause waiver by the Secretary of Education), was referred to House Ways and Means on March 26, 2026, and never left it; no act. Act 169 (H.949), passed instead, has no good-cause waiver; it extends the bond exclusion to bonds approved before July 1, 2026 and phases the threshold from 115.5% (FY28) to 112.5% (FY32). New source key `s220`; `OTHER_IDEAS` on the long-term page and the Dec 3 public comment summary updated.
@@ -262,7 +266,7 @@ Question from parents: "drop Pre-K and close only Fayston". Answer from the mode
 - Cindy Senning's November 4 straw-poll answer is inferred (no open microphone). Check the board's minutes when approved and update `STRAW_POLL` in `data/decision.js`.
 - Cindy Senning's and Robert Dabrowski's November 18 roll-call answers are not clear on the recording; recorded as Yes on both per the owner. Confirm against the approved minutes.
 - The Nov 18 recount covers only two pairs' Pre-K to 4 versions; if the district recounts the other pairs or the K-6 versions, add them to `UPDATED_TABLES`.
-- The long-term page (five outcomes, rebuilt Dec 5) awaits Lynn's review before promotion; after the January 6 votes, drop the outcomes the votes rule out and add what follows. If the district or the Building Use & Visioning Committee adopts a master plan or prices Crossett Brook, a new valley school, or expanding Waitsfield, update `data/longterm.js`.
+- The long-term page (live since Dec 6): after the January 6 votes, drop the outcomes the votes rule out and add what follows. If the district or the Building Use & Visioning Committee adopts a master plan or prices Crossett Brook, a new valley school, or expanding Waitsfield, update `data/longterm.js`.
 - Add the December 2 slides' exact figures if the deck is obtained (the site has only what was said). Moretown's wastewater limit: a select board member says about 350, not 235; check the permit math if the district or state confirms.
 - After the remaining hearing (Dec 14), add what was said; add the Dec 7 committee meeting if a recording comes; Dec 16: record the vote to warn the closure votes; Jan 6: the closure votes. Still open: bus routes (First Student, about a month), early-retirement modeling, the architects' study scope.
 - The grades 5-6 center plan (`center56`) has no district costing; if the district prices it or Crossett Brook's operating cost, replace the estimate.
