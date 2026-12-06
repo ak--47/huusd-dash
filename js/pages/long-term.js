@@ -1,63 +1,138 @@
-// The long-term picture: where next fall's choice could lead over 5 to 10 years (data/longterm.js).
-// Each path shows its steps, the schools at the end, who moves and how often, what has to happen, and the case
-// for and against it from the record. None is a district plan.
+// The long-term picture: five ways the next five years could go (data/longterm.js), with the measures parents ask about
+// side by side, what each means for a child in each town, and each outcome year by year with its case for and against
+// and its risks. Next-fall counts come from the model; budget figures from data/budget.js. None is a district plan.
 
-import { h } from "../ui/dom.js";
+import { h, money, moneyShort, num, pct } from "../ui/dom.js";
 import { cites, fold, note, pageHead, section, tag } from "../ui/kit.js";
-import { OTHER_IDEAS, PATHS, STARTING_POINTS, STEP_KINDS } from "../../data/longterm.js";
+import { DECISION_POINTS, OTHER_IDEAS, OUTCOMES, STARTING_POINTS, STEP_KINDS, TOWN_GROUPS } from "../../data/longterm.js";
+import { BUDGET } from "../../data/budget.js";
 import { MEETING_1202 } from "../../data/decision.js";
+import { PLAN_TODAY, evaluate, makePlan, pathB } from "../model/index.js";
 
 const list = (items, cls = "prose") => h("ul", { class: cls }, items.map((t) => h("li", {}, t)));
 
-function steps(p) {
+// The fall 2027 plan behind each outcome, evaluated with the model's defaults.
+const PLANS = {
+  two: pathB(["WES", "WRN"], 4),
+  one: makePlan({ open: ["MES", "WES", "WRN"], valleyTop: 6, msMerge: true }),
+  none: PLAN_TODAY,
+  merge: makePlan({ msMerge: true }),
+};
+
+function measures() {
+  const e = Object.fromEntries(Object.entries(PLANS).map(([k, p]) => [k, evaluate(p)]));
+  const sc = Object.fromEntries(BUDGET.scenarios.map((s) => [s.id, s]));
+  const [none, one, two] = [sc["level-service"], sc["one-closure"], sc["two-closures"]];
+  const vs = (s) => `${money(Math.abs(s.perPupilVsThreshold), 2)} per pupil ${s.perPupilVsThreshold < 0 ? "under" : "over"}`;
+  const growth = (s) => `${s.growth < 0 ? "−" : "+"}${pct(Math.abs(s.growth), 2)}`;
+  const f29 = BUDGET.fy29;
+  return [
+    { head: "January 6 votes", cells: ["Both close", "Both close", "Fayston closes", "Fayston closes", "Neither closes"] },
+    { head: "Valley schools in fall 2027", cells: ["2", "2", "3", "3", "4"] },
+    { head: "Valley schools in fall 2031", cells: ["2", "2, expanded", "3", "2", "4, unless closures return"] },
+    { head: "Where valley 5th and 6th graders go", cells: ["Crossett Brook", "Crossett Brook, then back to the valley", "Their valley school", "Their valley school for one more year, then Crossett Brook", "Their valley school"] },
+    {
+      head: "K-12 students changing schools in fall 2027",
+      kind: "derived",
+      cells: [num(e.two.moved.total), `${num(e.two.moved.total)}, and more when grades 5-6 return`, num(e.one.moved.total), `${num(e.one.moved.total)}, then more in fall 2028`, `0 (${num(e.merge.moved.total)} if the middle schools merge)`],
+    },
+    {
+      head: "Current students who would attend 5 or more different K-12 schools",
+      kind: "derived",
+      cells: [num(e.two.fivePlus.total), `At least ${num(e.two.fivePlus.total)}`, num(e.one.fivePlus.total), "More than outcome 3 (not counted)", num(e.none.fivePlus.total)],
+    },
+    {
+      head: "Most different K-12 schools for one current student",
+      kind: "derived",
+      cells: [num(e.two.maxYoung.all), `${num(e.two.maxYoung.all)}, with an extra move back to the valley for some`, num(e.one.maxYoung.all), "5: for example Fayston, Waitsfield, Crossett Brook, Harwood Middle, Harwood High", `${num(e.none.maxYoung.all)}, as today (${num(e.merge.maxYoung.all)} if the middle schools merge)`],
+    },
+    { head: "FY28 budget against the state limit", kind: "district", cells: [vs(two), vs(two), vs(one), vs(one), `${vs(none)}: a penalty of about ${moneyShort(none.penalty)}`] },
+    {
+      head: "FY29, by the district's projection",
+      kind: "district",
+      cells: [`${money(-f29.twoClosures.perPupilVsThreshold, 2)} per pupil under`, "Under, before any new bond", `About ${moneyShort(f29.oneClosure.cutsNeeded)} more to cut, or a ${moneyShort(f29.oneClosure.penalty)} penalty`, "Under, once the second school closes", "Not projected: a larger gap than one closure's"],
+    },
+    { head: "FY28 budget compared with this year's", kind: "district", cells: [growth(two), growth(two), growth(one), growth(one), `${growth(none)} (level service)`] },
+    { head: "Positions cut in FY28", kind: "district", cells: [num(two.fte), num(two.fte), num(one.fte), `${num(one.fte)}, more in 2028`, "None, or about 13 if the middle schools merge"] },
+    { head: "School nurses", kind: "district", cells: ["Full-time at each valley school and Crossett Brook", "Full-time at each valley school and Crossett Brook", "Half-time per valley school, as now", "Half-time for a year, then as in outcome 1", "As now"] },
+    { head: "Bonds voters are asked for", cells: ["None required", "One or more: Crossett Brook, valley additions", "None required", "None required", "None required"] },
+    { head: "More closure votes", cells: ["None planned", "Brookside", "None planned", "A second valley school, for fall 2028", "Likely, for later years"] },
+  ];
+}
+
+function glanceTable() {
   return h(
-    "ol",
-    { class: "lt-steps" },
-    p.steps.map((s) =>
+    "div",
+    { class: "table-scroll" },
+    h(
+      "table",
+      { class: "wonk-table lt-glance" },
+      h("caption", { class: "wonk-sr" }, "The five outcomes compared, measure by measure"),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Measure"), ...OUTCOMES.map((o) => h("th", { scope: "col" }, h("a", { href: `#/long-term?at=outcome-${o.n}` }, `${o.n}. ${o.name}`))))),
       h(
-        "li",
-        { class: `lt-step lt-step--${s.kind}` },
-        h("span", { class: "lt-kind" }, STEP_KINDS[s.kind]),
-        h("span", { class: "lt-when" }, s.when),
-        h("p", {}, s.text)
+        "tbody",
+        {},
+        measures().map((m) => h("tr", {}, h("th", { scope: "row" }, m.head, m.kind ? [" ", tag(m.kind)] : null), ...m.cells.map((c) => h("td", {}, c))))
       )
     )
   );
 }
 
-function endTable(p) {
+function townTable() {
+  return h(
+    "div",
+    { class: "table-scroll" },
+    h(
+      "table",
+      { class: "wonk-table lt-towns" },
+      h("caption", { class: "wonk-sr" }, "What each outcome means for a child, by town"),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Your town"), ...OUTCOMES.map((o) => h("th", { scope: "col" }, `${o.n}. ${o.name}`)))),
+      h("tbody", {}, TOWN_GROUPS.map((t) => h("tr", {}, h("th", { scope: "row" }, t.name), ...OUTCOMES.map((o) => h("td", {}, o.towns[t.id])))))
+    )
+  );
+}
+
+function years(o) {
+  return h(
+    "ol",
+    { class: "lt-steps" },
+    o.years.map((s) => h("li", { class: `lt-step lt-step--${s.kind}` }, h("span", { class: "lt-kind" }, STEP_KINDS[s.kind]), h("span", { class: "lt-when" }, s.when), h("p", {}, s.text)))
+  );
+}
+
+function endTable(o) {
   return h(
     "table",
     { class: "wonk-table lt-end" },
-    h("caption", { class: "wonk-sr" }, `Path ${p.n}: the schools at the end`),
+    h("caption", { class: "wonk-sr" }, `Outcome ${o.n}: the schools in fall 2031`),
     h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Building"), h("th", { scope: "col" }, "Grades"))),
-    h("tbody", {}, p.end.map(([b, g]) => h("tr", {}, h("th", { scope: "row" }, b), h("td", {}, g))))
+    h("tbody", {}, o.end.map(([b, g]) => h("tr", {}, h("th", { scope: "row" }, b), h("td", {}, g))))
   );
 }
 
-function card(p) {
+function card(o) {
   return h(
     "article",
-    { class: "wonk-card lt-card", id: `path-${p.n}`, "aria-labelledby": `path-${p.n}-title` },
-    h("p", { class: "wonk-label" }, `Path ${p.n}`),
-    h("h3", { id: `path-${p.n}-title` }, p.name),
-    h("p", { class: "lt-short" }, p.short),
-    h("div", { class: "lt-cols" }, h("div", {}, h("h4", {}, "The steps"), steps(p)), h("div", {}, h("h4", {}, "Where children go at the end"), endTable(p), h("h4", {}, "Who changes schools, and how often"), list(p.moves))),
-    h("h4", {}, "What has to happen"),
-    list(p.needs),
+    { class: "wonk-card lt-card", id: `outcome-${o.n}`, "aria-labelledby": `outcome-${o.n}-title` },
+    h("p", { class: "wonk-label" }, `Outcome ${o.n}`),
+    h("h3", { id: `outcome-${o.n}-title` }, o.name),
+    h("p", { class: "lt-short" }, o.short),
+    h("p", { class: "small lt-why" }, h("strong", {}, "Why it is on this list: "), o.why),
     h(
       "div",
-      { class: "lt-case" },
-      h("div", {}, h("h4", {}, "The case for it, from the record"), list(p.for)),
-      h("div", {}, h("h4", {}, "The case against it, from the record"), list(p.against))
+      { class: "lt-cols" },
+      h("div", {}, h("h4", {}, "Year by year"), years(o)),
+      h("div", {}, h("h4", {}, "Schools in fall 2031"), endTable(o), h("h4", {}, "By town"), h("dl", { class: "lt-town-list" }, TOWN_GROUPS.flatMap((t) => [h("dt", {}, t.name), h("dd", {}, o.towns[t.id])])))
     ),
-    h("h4", {}, "Not yet answered"),
-    list(p.open),
-    h("p", { class: "small" }, "Sources: ", ...cites(p.refs))
+    h("div", { class: "lt-case" }, h("div", {}, h("h4", {}, "The case for it, from the record"), list(o.for)), h("div", {}, h("h4", {}, "The case against it, from the record"), list(o.against))),
+    h("h4", {}, "What could change it"),
+    list(o.risks),
+    h("p", { class: "lt-signs" }, h("strong", {}, "Signs it is happening: "), o.signs),
+    h("p", { class: "small" }, "Sources: ", ...cites(o.refs))
   );
 }
 
-const cell = (v) => h("td", { class: "num" }, String(v));
+const quotes = (id) => h("ul", { class: "quotes" }, MEETING_1202.groups.find((g) => g.id === id).items.map((q) => h("li", {}, h("blockquote", {}, `“${q.text}”`), h("p", { class: "who" }, `${q.who}, ${q.at}`))));
 
 export default {
   title: "The long-term picture",
@@ -65,82 +140,65 @@ export default {
     el.append(
       pageHead({
         kicker: "Long-term planning",
-        title: "Where each choice could lead in 5 to 10 years",
-        lede: "The January 6 votes decide next fall. Each choice also sets up later ones: more closures, renovations, perhaps a new building, and bonds voters would have to approve. This page lays out five paths described at the meetings, what each needs to happen, and how many times some children would change schools along the way. None is a district plan: the board has not adopted a long-term plan.",
+        title: "Five ways the next five years could go",
+        lede: "The January 6 votes decide next fall, and each choice sets up the ones after it: more cuts or more closures, renovations, bonds, and how many times some children change schools. This page lays out five outcomes for fall 2027 through fall 2031 and compares them on what parents ask about most: where children go, how often they move, the budget against the state limit, staff and services, and what voters would be asked to approve.",
       }),
 
       note(
         "info",
-        h("p", {}, "These paths were sketched by a parent who has attended the meetings and checked here against what board members and the administration have said. The years are only those the record gives; \"later\" means after a bond vote and construction, which the superintendent said takes a year and a half to three years or more. Counts of bonds and building projects are this site's estimate of what each path would ask of voters. ", tag("estimate"))
+        h(
+          "p",
+          {},
+          "How these were chosen: this site picked the five outcomes the public record points to most, as of the December 3 hearing, from the board's votes and options, the district's figures, and what board members, the administration, and residents have said. It is not a prediction, the order is not a ranking, and none is a district plan; the board has adopted no long-term plan. Figures marked as the district's are shown as published. Counts of students changing schools are our calculation from the district's tables. The district has projected nothing past FY29, so later years are our reading of the record."
+        )
       ),
 
       section(
-        { id: "start", title: "What every path starts from", intro: "Facts from the district's figures and the December 2 board meeting." },
+        { id: "start", title: "What every outcome starts from", intro: "Facts from the district's figures, the December 2 board meeting, and the December 3 hearing." },
         h("ul", { class: "prose lt-facts" }, STARTING_POINTS.map((f) => h("li", {}, h("strong", {}, `${f.head} `), f.text, " ", ...cites(f.refs))))
       ),
 
       section(
-        { id: "glance", title: "The five paths at a glance", intro: "Where each path ends up, and what it takes to get there." },
+        { id: "decisions", title: "The dates that decide which outcome happens" },
         h(
-          "div",
-          { class: "table-scroll" },
-          h(
-            "table",
-            { class: "wonk-table lt-glance" },
-            h("caption", { class: "wonk-sr" }, "The five long-term paths compared"),
-            h(
-              "thead",
-              {},
-              h(
-                "tr",
-                {},
-                h("th", { scope: "col" }, "Path"),
-                h("th", { scope: "col" }, "Valley schools at the end"),
-                h("th", { scope: "col" }, "Valley grades 5-6"),
-                h("th", { scope: "col", class: "num" }, "Schools at the end"),
-                h("th", { scope: "col", class: "num" }, "Schools closed"),
-                h("th", { scope: "col", class: "num" }, "Bonds (estimate)"),
-                h("th", { scope: "col" }, "Building projects")
-              )
-            ),
-            h(
-              "tbody",
-              {},
-              PATHS.map((p) =>
-                h(
-                  "tr",
-                  {},
-                  h("th", { scope: "row" }, h("a", { href: `#/long-term?at=path-${p.n}` }, `${p.n}. ${p.name}`)),
-                  h("td", {}, p.glance.valley),
-                  h("td", {}, p.glance.grades56),
-                  cell(p.counts.schools),
-                  cell(p.counts.closures),
-                  cell(p.counts.bonds),
-                  h("td", {}, p.counts.projects)
-                )
-              )
-            )
-          )
-        ),
-        h("p", { class: "small muted" }, "Today the district has 8 schools: four valley schools, Brookside, Crossett Brook, and Harwood Middle and Harwood High, which share one building. Schools closed counts valley schools and Brookside. Every path also moves Crossett Brook's 7th and 8th graders to Harwood in fall 2027.")
+          "ol",
+          { class: "lt-decisions" },
+          DECISION_POINTS.map((d) => h("li", {}, h("p", { class: "lt-when" }, d.when), h("p", {}, h("strong", {}, d.what)), h("p", { class: "small" }, d.splits, " ", ...cites(d.refs))))
+        )
       ),
 
       section(
-        { id: "paths", title: "Each path, step by step" },
+        { id: "glance", title: "The five outcomes side by side", intro: "Next fall's counts and budgets use the district's figures for each plan: two closures means Waitsfield and Warren stay open, Pre-K to 4; one closure means Fayston closes and the other three stay K-6. Every outcome except 5 also moves Crossett Brook's 7th and 8th graders to Harwood." },
+        glanceTable(),
+        h(
+          "p",
+          { class: "small muted" },
+          "Changing schools counts this year's K-12 students who would be in a different school next fall than they would be with no change. Five or more schools and most schools count the different K-12 schools a current student attends from kindergarten to graduation, Harwood Middle and Harwood High counted as two; today the most is 3. A Moretown board member said Harwood needs a bond whatever happens; it is left out of the bonds row. The 13 positions for a merger alone are the district's figure for the merger with grades 5-6 kept in the valley, priced alongside one closure."
+        )
+      ),
+
+      section({ id: "your-child", title: "What it means for your child, by town", intro: "Where a child goes in each outcome, and how many times a closure moves them. Families can ask for a different school; this follows the nearest-school rule the district's tables use." }, townTable(), h("p", {}, h("a", { class: "wonk-btn", href: "#/your-child" }, "See your own child's path"))),
+
+      section(
+        { id: "outcomes", title: "Each outcome, year by year" },
         h("div", { class: "lt-legend", "aria-hidden": "true" }, Object.entries(STEP_KINDS).map(([k, label]) => h("span", { class: `lt-kind lt-kind--${k}` }, label))),
-        ...PATHS.map(card)
+        ...OUTCOMES.map(card)
       ),
 
       section(
-        { id: "other-ideas", title: "Other ideas raised in public", intro: "Not drawn as paths here, and not modeled by the district." },
-        h("ul", { class: "prose" }, OTHER_IDEAS.map((i) => h("li", {}, i.text, i.link ? [" ", h("a", { href: i.link }, "Open it")] : null, " ", ...cites(i.refs))))
+        { id: "other-ideas", title: "Other ways it could go, and ideas raised in public", intro: "Not drawn as outcomes here, and not modeled by the district." },
+        h(
+          "ul",
+          { class: "prose" },
+          OTHER_IDEAS.map((i) => h("li", {}, i.text, i.link ? [" ", h("a", { href: i.link }, "Open it")] : null, " ", ...cites(i.refs)))
+        )
       ),
 
       section(
         { id: "said", title: "What board members said on December 2", intro: "The board's first long discussion of buildings and the long term, after the budget update." },
-        h("ul", { class: "quotes" }, MEETING_1202.groups.find((g) => g.id === "long-term").items.map((q) => h("li", {}, h("blockquote", {}, `“${q.text}”`), h("p", { class: "who" }, `${q.who}, ${q.at}`)))),
-        fold("Two or three valley schools: more of the discussion", h("ul", { class: "quotes" }, MEETING_1202.groups.find((g) => g.id === "valley").items.map((q) => h("li", {}, h("blockquote", {}, `“${q.text}”`), h("p", { class: "who" }, `${q.who}, ${q.at}`))))),
-        h("p", {}, h("a", { class: "wonk-btn", href: "#/meetings?at=m-1202" }, "The whole December 2 meeting"), " ", h("a", { class: "wonk-btn", href: "#/your-child" }, "See your child's path"))
+        quotes("long-term"),
+        fold("Two or three valley schools: more of the discussion", quotes("valley")),
+        h("p", {}, h("a", { class: "wonk-btn", href: "#/meetings?at=m-1203" }, "The December 3 hearing"), " ", h("a", { class: "wonk-btn", href: "#/meetings?at=m-1202" }, "The whole December 2 meeting"))
       )
     );
   },

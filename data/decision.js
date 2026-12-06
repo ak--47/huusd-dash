@@ -442,6 +442,38 @@ export const MEETING_1201 = {
     "About 56 people spoke, in person and on Zoom, for 90 seconds to two minutes each; most were from Moretown, with others from Fayston, Warren, Waitsfield, and Duxbury (some of them families whose children attend Moretown by choice), and a Moretown legislator. Nearly every speaker asked the board to keep Moretown open, and many asked it to model \"Option C,\" put forward by a new residents' group, the Harwood Sustainable Schools Alliance: close one valley school instead of two, keep Moretown, Waitsfield, and Warren as Pre-K to 6 schools with grades 5-6 in the valley, and look later at bringing Waterbury's elementary school into Crossett Brook. The group said nearly 500 people had asked to see it modeled and that its own figures, using mixed-grade classes, come in under the threshold (not seen by this site); it said it would campaign against the budget if the board does not put Option C forward and for it if the board does, and several other speakers said they would vote no. Speakers cited Moretown's growing enrollment, its outdoor (ECO) program, lower home prices, long bus rides from the edges of Moretown, after-school child care at the school, children who would change schools four times in five years, research on consolidation, the time needed to set up new classrooms over the summer, and the new figures showing no FY28 penalty with one closure, as a reason to slow down while the Legislature revisits the threshold. Several questioned why members changed their votes on November 18, citing remarks about Waitsfield's economy. A Warren resident read from the principals' letter supporting Pre-K to 4, 5-6, and 7-12 and urged the board to stay its course.",
 };
 
+// The second closure hearing, December 3, 2026, at Fayston Elementary. Quotes from the administration's and the board's
+// parts of the recording (sources/2026-12-03-closure-hearing/hearing-transcript.txt, which leaves out public comment),
+// checked by test/decision.test.mjs. The board member who ran public comment is not named on the recording.
+export const MEETING_1203 = {
+  src: ref("meeting1203", "transcript of the recording"),
+  groups: [
+    {
+      id: "admin",
+      title: "The administration's update",
+      items: [
+        { who: "The superintendent, on the three models", at: "0:00:00", text: "Another model is reducing one school in the valley, so a three-school model in the valley. The third option is a two-school model, so reducing two schools in the valley." },
+        { who: "The superintendent", at: "0:00:00", text: "There's a lot of pieces that could still change and will. This is a normal part of the budget process." },
+        { who: "The finance director", at: "0:18:58", text: "Numbers are always a snapshot in time." },
+        { who: "The finance director, on the debt exclusion", at: "0:18:58", text: "It does not reduce the expense or reduces our budget or our educational spend. It just reduces the penalty." },
+        { who: "The finance director, on one closure", at: "0:18:58", text: "In fiscal year 29, we have a cliff with one school closure." },
+        { who: "The finance director, on FY29", at: "0:18:58", text: "these are assumptions for fiscal year 29 these are all assumptions these numbers of course will change based on what comes out from the state" },
+      ],
+    },
+    {
+      id: "board",
+      title: "The board at the hearing",
+      items: [
+        { who: "The board member who ran public comment", at: "0:29:30", text: "I'm not going to cut you off." },
+        { who: "The same board member, closing, a co-chair of the Building Use & Visioning Committee with JB Weir", at: "3:15:54", text: "We intend to continue that conversation and to talk in more depth on December 7th at a Building and Vision Committee at 430, which will only be on Zoom." },
+        { who: "The same board member", at: "3:15:54", text: "So you can listen to us talk more about our strategic vision, which is a big ask that most of you had for us." },
+      ],
+    },
+  ],
+  publicComment:
+    "Thirty people spoke over about two and three-quarter hours, in person and on Zoom: mostly Fayston parents, residents, and current and former teachers, with some from Warren, Waitsfield, and Moretown, including families who send their children to Fayston by choice. Many described the school's teachers, outdoor and winter programs, and test results, and said Fayston has long been treated as the school that closes; several objected to the slogan \"One Valley, Three Schools\" for assuming it. Speakers said 23 of Fayston's 98 students come by inter-district choice, more than at any other valley school, and that about a quarter of its students had special education plans last year (speakers' figures, not checked). They were divided. Several asked the board to close only one school (\"Option C\"), to keep all four, or to take another year, build a long-term plan with bonds and bus routes first, and press the Legislature; one asked about a good-cause exemption from the penalty under a law the speaker called S.220 (not checked). Others, including Fayston parents, asked the board to close two schools once rather than one now and another later, so children change schools only once, to send Fayston's children to a school likely to stay open, and to put the savings into full-time nurses, language for grades 5-6, and later buses so middle schoolers can get back to the valley for after-school activities. Common questions: bus routes and ride times, especially for 5th and 6th graders riding to Crossett Brook (one parent said 16 miles from home); a map of which school each address would go to; whether Waitsfield would hold about 150 and Warren about 75, and whether nurses and specialists would be shared evenly; whether inter-district choice, paused for now, resumes; after-school programs and child care providers left off bus routes; and part-time positions in a three-school model. Some said they would vote against a budget that closes two schools; others urged passing the budget.",
+};
+
 // The December 2 board meeting: the budget update with the state's newer numbers, and the board's first long
 // discussion of buildings and long-term planning. Every quote is checked against the cached transcript
 // (sources/2026-12-02-board-meeting/meeting-transcript.txt) by test/decision.test.mjs.

@@ -156,6 +156,14 @@ export const SOURCES = {
     url: "https://www.youtube.com/watch?v=jiUGOI-YVLQ",
     note: "About four hours and forty minutes at Harwood, the night after the first closure hearing: 45 minutes of public comment (19 speakers), the finance director's and superintendent's budget update on zero, one, and two closures with the state's newest pupil count and threshold (1:13-3:14), and a discussion of buildings and long-term planning led by Langford Davidson and JB Weir (3:30-4:40). No votes on closures or buildings. The finance director's slides were posted with the agenda; this site uses only the figures said aloud. Quotes come from a transcript made from the automatic captions, with speakers matched by voice; board members are named, staff by role, and residents who spoke are not named.",
   },
+  meeting1203: {
+    title: "HUUSD closure hearing, Fayston, December 3, 2026 (public recording)",
+    by: "HUUSD",
+    date: "2026-12-03",
+    kind: "district",
+    url: "https://www.youtube.com/watch?v=hEZLYTwzQXc",
+    note: "About three hours and fifteen minutes at Fayston Elementary: the second of the three public hearings the Articles require before a closure vote. A 30-minute update from the superintendent and the finance director (the same figures as at the December 2 board meeting), then 30 public comments; board members listened and did not discuss or vote. Quotes come from a transcript made with a local speech-to-text model, because the video had no captions yet, with speakers matched by voice; staff are named by role, and residents who spoke are not named.",
+  },
   deck1201: {
     title: "HUUSD School Closure Hearings, December 1, 3, & 14, 2026",
     by: "HUUSD (superintendent and finance director)",
