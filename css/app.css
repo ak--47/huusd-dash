@@ -91,6 +91,8 @@ body { margin: 0; background: var(--ak-ground); }
 .section-intro, .wonk-section > p { max-width: var(--col-read); }
 .wonk-section h2 { font-size: clamp(1.45rem, 3vw, var(--ak-text-2xl)); }
 .wonk-section h3 { font-size: var(--ak-text-lg); margin-bottom: var(--ak-s2); }
+.wonk .wonk-alert > div > p:last-child { margin-bottom: 0; }
+.wonk-alert + .wonk-section { margin-top: var(--ak-s6); }
 .prose { max-width: var(--col-read); }
 .prose p, .prose li { color: var(--ak-ink-2); }
 .prose li + li { margin-top: var(--ak-s2); }

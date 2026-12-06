@@ -75,6 +75,7 @@ const SHORT_LABEL = {
   agenda: "Agenda",
   boardPage: "huusd.org",
   act169: "Act 169",
+  s220: "S.220",
   act170: "Act 170",
   vsa4001: "State law",
   vsa5401: "State law",

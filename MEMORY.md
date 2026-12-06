@@ -6,6 +6,11 @@ What changed, when, and why, newest first, so any person or AI session can pick 
 
 ## Changelog
 
+## 2026-12-06: S.220 checked; note spacing (staging only)
+
+- Owner's request after reviewing staging: check S.220. It passed the Senate (threshold 118% to 112%, all voter-approved bonds excluded, no penalty if spending is flat, and a good-cause waiver by the Secretary of Education), was referred to House Ways and Means on March 26, 2026, and never left it; no act. Act 169 (H.949), passed instead, has no good-cause waiver; it extends the bond exclusion to bonds approved before July 1, 2026 and phases the threshold from 115.5% (FY28) to 112.5% (FY32). New source key `s220`; `OTHER_IDEAS` on the long-term page and the Dec 3 public comment summary updated.
+- Info notes: no bottom margin on the last paragraph inside a `wonk-alert`, and space between a note and the section after it (`css/app.css`). Affects every page with a note before a section.
+
 ## 2026-12-05: the December 3 Fayston hearing; long-term page rebuilt as five outcomes (staging only, for review)
 
 Input from the owner: a transcript of the December 3 Fayston closure hearing (`~/Desktop/tmp/HUUSD Public Hearing Fayston 2026-12-03 transcript.txt`; YouTube hEZLYTwzQXc; local Whisper transcription with voice diarization, no captions yet), and Lynn's feedback on the long-term page: do not frame it as one parent's view; her drawings were only her way of thinking it through; she wants this site, from the whole record, to map the five most likely outcomes and what they mean for the measures parents care about over five years, with risks, pros, and cons.

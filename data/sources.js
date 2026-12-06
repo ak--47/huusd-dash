@@ -69,6 +69,14 @@ export const SOURCES = {
     url: "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT169/ACT169%20As%20Enacted.pdf",
     note: "Cited by the district in the speaker notes of slide 7.",
   },
+  s220: {
+    title: "S.220 of 2026, \"An act relating to the excess spending threshold\" (as passed by the Senate), and its bill status",
+    by: "Vermont General Assembly",
+    date: "2026",
+    kind: "state",
+    url: "https://legislature.vermont.gov/bill/status/2026/S.220",
+    note: "Passed by the Senate; referred to the House Committee on Ways and Means on March 26, 2026, which did not report it. No act was passed. The text as passed by the Senate is linked from that page.",
+  },
   aoeTransform: {
     title: "Education Transformation",
     by: "Vermont Agency of Education",
