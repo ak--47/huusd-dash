@@ -183,6 +183,22 @@ export const OUTCOMES = [
       "The two-closure risks under outcome 1 apply first.",
       "The order matters: Crossett Brook would be renovated while it holds every 5th and 6th grader.",
     ],
+    variation: {
+      name: "A variation: put part of the savings back into services, and time the bond",
+      short: "The same buildings and moves as above, with two choices added. This site sketched it from the district's figures and Act 169; no board member or the administration has proposed it, and the district has not priced it.",
+      items: [
+        { kind: "derived", head: "Room under the limit.", text: "Two closures leave the FY28 budget $746.39 per pupil under the limit, about $1.95 million, and the FY29 projection $255.71 per pupil under, about $670,000 at this year's pupil count (our arithmetic). With one closure or none there is no such room in FY29." },
+        { kind: "estimate", head: "Spend some of it on services, sized to FY29.", text: "FY29 is the tighter year, and the threshold falls another point in FY30 (about $145 per pupil) unless the state replaces it, so a lasting add-back of about $400,000 to $500,000 a year would stay under the limit with a cushion. Items already raised on the record: activity buses so valley 5th to 8th graders can get home after school ($87,000 a year per added bus, a board member said); world language for grades 5-6; and intervention or specialist staff. Two closures save about $119,000 per position cut, so that is roughly three or four of the 31 positions back. Full-time nurses are already in the two-closure plan." },
+        { kind: "estimate", head: "Closed buildings as Pre-K and child care hubs.", text: "Run with the town, as two board members suggested on December 2, so a closed building keeps serving families without the district paying to operate it." },
+        { kind: "estimate", head: "Time the bond.", text: "Payments on a new bond count against the limit, but Act 169 repeals the threshold on June 30, 2029. A bond whose first payments fall in FY30 or later might never count against it, and about half the district's current debt comes off in FY29 and FY30, so new payments could replace old ones and keep the tax rate roughly level." },
+      ],
+      against: [
+        "The bond timing only helps if the Legislature passes the follow-up laws for Act 73's formula; if not, new payments count against a threshold of 113% to 112.5%.",
+        "The FY29 margin is the district's projection on a 2% budget increase, called an assumption; anything added back may have to be cut again if it shrinks.",
+        "Everything in outcome 1's and outcome 2's case against still applies: two towns lose their schools, and the most students change schools next fall.",
+      ],
+      refs: [M("budget update, 2:11-2:45"), ref("deck1201", "slide 13"), ref("forum1116", "0:49:39"), H("public comment"), M("3:34-3:37"), M("4:05-4:11"), ref("act169", "Secs. 2, 7, 12, 16")],
+    },
     signs: "The Building Use & Visioning Committee sets a study scope, and a bond question goes on a ballot.",
     refs: [M("3:44:06"), M("4:18:53"), M("4:09:33"), M("4:05-4:11"), M("3:39:28"), M("3:06-3:10"), M("3:57:22"), M("4:32-4:34"), ref("deck", "slide 25"), H("public comment")],
   },

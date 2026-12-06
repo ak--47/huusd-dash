@@ -128,7 +128,22 @@ function card(o) {
     h("h4", {}, "What could change it"),
     list(o.risks),
     h("p", { class: "lt-signs" }, h("strong", {}, "Signs it is happening: "), o.signs),
-    h("p", { class: "small" }, "Sources: ", ...cites(o.refs))
+    h("p", { class: "small" }, "Sources: ", ...cites(o.refs)),
+    o.variation ? variation(o) : null
+  );
+}
+
+function variation(o) {
+  const v = o.variation;
+  return h(
+    "section",
+    { class: "lt-variation", id: `outcome-${o.n}-variation`, "aria-labelledby": `outcome-${o.n}-variation-title` },
+    h("h4", { id: `outcome-${o.n}-variation-title` }, v.name),
+    h("p", { class: "lt-short" }, v.short),
+    h("ul", { class: "prose lt-facts" }, v.items.map((i) => h("li", {}, h("strong", {}, `${i.head} `), i.text, " ", tag(i.kind)))),
+    h("h4", {}, "What could go wrong"),
+    list(v.against),
+    h("p", { class: "small" }, "Sources: ", ...cites(v.refs))
   );
 }
 
