@@ -1,28 +1,31 @@
 import { ref } from "./sources.js";
 
-// The long-term picture: where next fall's choice could lead over 5 to 10 years. The five paths follow a sketch by a
-// parent in the working group who has attended the meetings, checked step by step against what the board and the
-// administration have said. None is a district plan: the board has not adopted a long-term plan. Counts of
-// closures, bonds, and building projects are this site's (an estimate of what each path would ask of voters).
+// The long-term picture: five ways the next five years (fall 2027 to fall 2031, FY28 to FY32) could go, chosen by this
+// site from the whole public record as of December 3, 2026: what the board can vote on January 6, what the district
+// projects for FY29, and what board members, the administration, and residents have said about buildings, bonds, and
+// grades. None is a district plan, and the order is not a ranking. The district has projected nothing past FY29, so
+// anything later is this site's reading of the record. Next-fall counts (students changing schools, students attending
+// five or more schools) come from the model in js/pages/long-term.js; budget figures from data/budget.js.
 
 const M = (loc) => ref("meeting1202", loc);
+const H = (loc) => ref("meeting1203", loc);
 
-// Facts every path starts from.
+// Facts every outcome starts from.
 export const STARTING_POINTS = [
   {
-    head: "Next year is covered either way; the year after is not.",
-    text: "By the district's figures, closing one valley school (grades 5-6 kept in the valley) or two (grades 5-6 to Crossett Brook), with Crossett Brook's 7th and 8th graders moving to Harwood, both keep the FY28 budget under the state limit. For FY29 the district projects that one closure would need about $2.84 million more in cuts, or pay a penalty of about $2.68 million; two closures would stay under.",
-    refs: [M("budget update, 2:11-2:45"), ref("deck1201", "slides 10 and 13")],
+    head: "Next year is covered with one closure or two; the year after only with two.",
+    text: "By the district's figures, closing one valley school (grades 5-6 kept in the valley) or two (grades 5-6 to Crossett Brook), with Crossett Brook's 7th and 8th graders moving to Harwood, both keep the FY28 budget under the state limit. For FY29 the district projects that one closure would need about $2.84 million more in cuts, or pay a penalty of about $2.68 million; two closures would stay under. The finance director repeated this at the December 3 hearing and called the FY29 figures assumptions.",
+    refs: [M("budget update, 2:11-2:45"), ref("deck1201", "slides 10 and 13"), H("0:18:58")],
   },
   {
     head: "The state limit keeps tightening, unless the state replaces it.",
-    text: "As a share of the state's spending base, the threshold falls each year through FY32 (115.5% to 112.5%); in dollars the district projects $16,843 for FY29, against $16,746 for FY28. The new statewide funding formula in Act 73 is scheduled for July 1, 2029 (FY30); the superintendent said that if it takes effect, the threshold goes away and budgets would no longer go to a public vote. Two board members said they do not expect the Legislature to change the threshold much; one of them is somewhat hopeful that new bonds will stop counting against it.",
-    refs: [ref("deck", "slides 7 and 38"), M("2:20-2:29"), M("2:46:32"), M("4:01-4:12")],
+    text: "As a share of the state's spending base, the threshold falls each year through FY32 (115.5% to 112.5%). The new statewide funding formula in Act 73 is scheduled for July 1, 2029 (FY30); the superintendent said that if it takes effect, the threshold goes away and budgets would no longer go to a public vote. Two board members said they do not expect the Legislature to change the threshold much; at the December 2 meeting a newly elected state representative from outside the district said several legislators have committed to revisiting it.",
+    refs: [ref("deck", "slides 7 and 38"), M("2:20-2:29"), M("2:46:32"), M("4:01-4:12"), M("public comment")],
   },
   {
     head: "New bonds count against the limit.",
-    text: "Payments on bonds voters approved before July 1, 2026 are left out of the threshold test; payments on any new bond count. The finance director said about half of the district's current debt comes off the books in FY29 and FY30, which frees room in the budget but does not remove the penalty on new borrowing.",
-    refs: [ref("deck1201", "slide 7"), M("4:05-4:11")],
+    text: "Payments on debt taken on through FY26 can reduce a penalty; payments on any new bond count in full. The finance director said about half of the district's current debt comes off the books in FY29 and FY30, which frees room in the budget but does not remove the penalty on new borrowing.",
+    refs: [ref("deck1201", "slide 7"), M("4:05-4:11"), H("0:18:58")],
   },
   {
     head: "Every building plan waits on the buildings themselves.",
@@ -31,240 +34,288 @@ export const STARTING_POINTS = [
   },
   {
     head: "Every closure, including Brookside's, takes the same steps.",
-    text: "Three public hearings, at least one in the school's town, ten days' notice, then two-thirds of the board's weighted vote. The board votes on each school separately. Moving Crossett Brook's 7th and 8th graders to Harwood is a separate board decision.",
-    refs: [ref("aoa", "Article 6(E)"), M("1:19:24"), M("3:44:06")],
+    text: "Three public hearings, at least one in the school's town, ten days' notice, then two-thirds of the board's weighted vote. The board votes on each school separately, and on January 6 it can vote only on Moretown and Fayston, the two schools it advanced on November 18. Moving Crossett Brook's 7th and 8th graders to Harwood is a separate board decision.",
+    refs: [ref("aoa", "Article 6(E)"), ref("meeting1118", "action items, 4:50-4:57"), M("1:19:24"), M("3:44:06")],
   },
   {
     head: "No long-term plan has been adopted.",
-    text: "On December 2 several board members called for a master plan. A Fayston board member proposed that the Building Use & Visioning Committee (tentatively meeting December 7) draft a scope for architects: what it would cost to ready Crossett Brook for Brookside's children (Pre-K to 6), and whether a new valley school or an expanded Waitsfield would cost more. Another member objected to how it was brought forward, a Warren member asked instead for a plan for failure and a plan for success, and the chair made no motion and asked the committee to come back with a clearer proposal.",
+    text: "On December 2 several board members called for a master plan, and a Fayston board member proposed that the Building Use & Visioning Committee draft a scope for architects: what it would cost to ready Crossett Brook for Brookside's children (Pre-K to 6), and whether a new valley school or an expanded Waitsfield would cost more. The chair made no motion and asked the committee to come back with a clearer proposal. At the December 3 hearing the board member running it said the committee would continue the discussion on December 7 (4:30 PM, on Zoom only). Many residents at both hearings asked for a long-term plan before a closure vote.",
+    refs: [M("4:16-4:40"), H("3:15:54"), H("public comment"), ref("meeting1201", "public comment")],
+  },
+];
+
+// The dates that decide which outcome happens, and which outcomes each one separates.
+export const DECISION_POINTS = [
+  {
+    when: "January 6, 2027",
+    what: "Closure votes on Moretown and Fayston, each needing two-thirds of the board's weighted vote.",
+    splits: "Both close: outcome 1 or 2. Fayston only: outcome 3 or 4. Neither: outcome 5. (Moretown alone is possible too; see below the outcomes.)",
+    refs: [ref("meeting1118", "5:09"), ref("aoa", "Article 6(E)")],
+  },
+  {
+    when: "March 2, 2027",
+    what: "Voters decide the FY28 budget. If it fails, the board can warn a new vote in 30 to 40 days; layoff notices are due by March 15; after June 30 the district can spend only up to 87% of this year's budget until a budget passes.",
+    splits: "Any outcome. Some residents at both hearings said they would vote against a budget that closes two schools; others urged passing the budget. What a failed budget would mean for a closure already voted has not been spelled out on the record.",
+    refs: [M("1:28-1:47"), H("public comment"), ref("meeting1201", "public comment")],
+  },
+  {
+    when: "Fall 2027 to March 2028",
+    what: "The FY29 budget is built and goes to Town Meeting.",
+    splits: "With one closure, this is where the board finds about $2.84 million more in cuts (outcome 3), starts a second closure (outcome 4), or accepts a penalty.",
+    refs: [ref("deck1201", "slide 10")],
+  },
+  {
+    when: "Any time after a building study",
+    what: "Bond votes for Crossett Brook, valley additions, or a new valley school.",
+    splits: "A bond that passes and is built separates outcome 2 from outcome 1. None has been scoped or priced.",
     refs: [M("4:16-4:40")],
+  },
+  {
+    when: "July 1, 2029",
+    what: "Act 73's new statewide funding formula is scheduled to take effect.",
+    splits: "Any outcome: if it takes effect, the superintendent said, the threshold goes away; if it does not, the threshold keeps falling.",
+    refs: [M("2:46:32")],
   },
 ];
 
 // Step kinds, shown as a word and a color.
 export const STEP_KINDS = {
-  close: "Closure vote",
+  close: "Closure",
   build: "Bond and construction",
-  law: "State law or budget",
+  law: "Budget or state law",
   move: "Children move",
 };
 
-export const PATHS = [
+// Town groups for the "what it means for your child" table.
+export const TOWN_GROUPS = [
+  { id: "fayston", name: "Fayston" },
+  { id: "moretown", name: "Moretown" },
+  { id: "waitsfield", name: "Waitsfield" },
+  { id: "warren", name: "Warren" },
+  { id: "wd", name: "Waterbury and Duxbury" },
+];
+
+// Each outcome: `plan` names the fall 2027 plan the page evaluates with the model ("two" = Moretown and Fayston close,
+// Waitsfield + Warren Pre-K to 4; "one" = Fayston closes, three valley schools K-6; "none" = no closure).
+export const OUTCOMES = [
   {
-    id: "three-valley",
+    id: "two-hold",
     n: 1,
-    name: "Three valley schools",
-    short: "Close one valley school now; later move Brookside into a renovated Crossett Brook.",
-    steps: [
-      { kind: "close", when: "Fall 2027", text: "Close one valley school. The other three teach Pre-K to 6. Crossett Brook's 7th and 8th graders move to Harwood; Crossett Brook keeps only Waterbury-Duxbury's 5th and 6th graders (about 121 to 130 students)." },
-      { kind: "law", when: "FY29 (fall 2028)", text: "Close the FY29 gap of about $2.84 million: more cuts, a penalty, or a change in state law." },
-      { kind: "build", when: "Later", text: "Renovate Crossett Brook for Pre-K to 6. The finance director said readying it for Brookside's children is work but \"not a major bond\"; a Waterbury board member said a partly empty Crossett Brook may be easier to renovate." },
-      { kind: "close", when: "When Crossett Brook is ready", text: "Close Brookside. Crossett Brook becomes Waterbury-Duxbury's Pre-K to 6 school." },
-      { kind: "build", when: "Later", text: "Renovate Harwood." },
+    name: "Two valley schools, grades 5-6 at Crossett Brook",
+    short: "The board closes Moretown and Fayston on January 6. Waitsfield and Warren teach Pre-K to 4, every 5th and 6th grader goes to Crossett Brook, and every 7th and 8th grader to Harwood. No building project is finished in five years, so that setup holds through fall 2031.",
+    why: "This is the plan the board advanced on November 18 and the administration and every principal recommend. A renovation takes a year and a half to three years or more from planning, no study has been scoped yet, and any new bond counts against the limit, so five years could pass with no new building.",
+    plan: "two",
+    years: [
+      { kind: "close", when: "Fall 2027 (FY28)", text: "Moretown and Fayston close. The district's count by home address puts about 180 children at Waitsfield, 117 at Warren, and 380 at Brookside (some northern Moretown addresses are nearer Brookside). Valley 5th and 6th graders and Crossett Brook's 7th and 8th graders change buildings. 31 positions are cut, and the budget is $746.39 per pupil under the limit." },
+      { kind: "law", when: "Fall 2028 (FY29)", text: "Still under the limit by the district's projection, with a 2% budget increase." },
+      { kind: "law", when: "2029 to 2031 (FY30-FY32)", text: "Act 73's formula is scheduled for July 2029; without it, the threshold keeps falling, and the district has not projected these years. Brookside and Harwood still need work, and any bond for them counts against the limit." },
     ],
     end: [
-      ["Crossett Brook (renovated)", "Pre-K to 6"],
-      ["Three valley schools", "Pre-K to 6"],
-      ["Harwood Middle", "7-8"],
-      ["Harwood High (renovated)", "9-12"],
+      ["Waitsfield and Warren", "Pre-K to 4"],
+      ["Brookside", "Pre-K to 4"],
+      ["Crossett Brook", "5-6 (every 5th and 6th grader in the district)"],
+      ["Harwood Middle and High", "7-8 and 9-12"],
     ],
-    glance: { valley: "3, Pre-K to 6", grades56: "Stay in the valley" },
-    counts: { schools: 6, closures: 2, bonds: 2, projects: "2 renovations" },
-    moves: [
-      "Children at the valley school that closes: move once, in fall 2027.",
-      "Valley 5th and 6th graders: stay in the valley.",
-      "Brookside children: move to Crossett Brook when it is ready (they would go there for grade 5 anyway).",
-    ],
-    needs: [
-      "Two-thirds of the board to close one valley school on January 6.",
-      "About $2.84 million more in FY29 cuts, a penalty, or a change in state law; the FY28 savings alone do not cover FY29.",
-      "A Crossett Brook project, and later Brookside's own hearings and two-thirds vote.",
-    ],
+    towns: {
+      fayston: "Pre-K to 4 at Waitsfield (the nearest open school), 5-6 at Crossett Brook, then Harwood. Changes schools once because of a closure.",
+      moretown: "Pre-K to 4 at Waitsfield, or Brookside for some northern addresses; 5-6 at Crossett Brook, then Harwood. Once.",
+      waitsfield: "Pre-K to 4 at home; 5-6 at Crossett Brook instead of Waitsfield; then Harwood.",
+      warren: "Pre-K to 4 at home; 5-6 at Crossett Brook instead of Warren; then Harwood.",
+      wd: "Brookside, then Crossett Brook for 5-6; 7th and 8th grade at Harwood instead of Crossett Brook.",
+    },
     for: [
-      "The fewest moves and closures, and grades 5-6 stay in the valley; if only one school closes, the superintendent recommended, educationally, that all three stay K-6.",
-      "Fewer building projects than paths 4 and 5, and no valley construction. A Moretown board member called that an advantage: \"easier bond selling.\" (When another member suggested three valley schools means one bond against several, the chair answered, \"No, not exactly.\")",
+      "The only outcome the district shows staying under the limit in both FY28 and FY29.",
+      "Full-time nurses at both valley schools and at Crossett Brook, and every 5th and 6th grader in the district in one school; the administration and every principal recommend Pre-K to 4, 5-6, and 7-12.",
+      "Children whose school closes change schools once. Fayston parents asked for exactly that at the December 3 hearing: close once, and send their children to a school likely to stay open.",
     ],
     against: [
-      "The FY29 gap: the district projects about $2.84 million more to cut. A Fayston board member asked whether the board would be \"kicking the can down the road\" and holding the same meetings next year.",
-      "Services stay as they are: the finance director confirmed one closure keeps shared specialists (a half-time nurse, music teacher, and librarian per school); two closures would give full-time nurses. The superintendent said the board could ask for more sharing of specialists in exchange for smaller savings.",
-      "Crossett Brook runs at about half its size, with its heating and staff costs, until Brookside moves.",
-      "A Moretown board member weighed that against the cost of keeping a closed building if its town does not take it; a Duxbury member answered that Duxbury's old school became apartments and a preschool.",
+      "The most students changing schools next fall, and the most attending five or more different schools (see the table).",
+      "Valley 5th and 6th graders ride to Duxbury on the Harwood buses; routes and ride times are not modeled yet. A Moretown board member said rides from the edge of Moretown could pass an hour, and December 3 speakers raised after-school activities and child care.",
+      "Two towns lose their schools. The superintendent called two closures \"a larger change to families and students, the schools they're attending and the travel time.\"",
+      "Waitsfield's about 180 is over the consultant's classroom capacity (174), though within the district's own classroom count; December 3 speakers asked whether nurses and specialists would be shared evenly between a larger Waitsfield and a smaller Warren.",
     ],
-    open: [
-      "Which school would close? On December 2 a Waitsfield member asked why a third school is assumed to be Moretown; the board advanced Moretown and Fayston on November 18.",
-      "Could Crossett Brook be ready for Brookside by fall 2028, and how much would that save?",
+    risks: [
+      "Each closure needs two-thirds of the weighted vote. On November 18 Moretown was advanced 11 to 2 (80 of 100 weighted points) and Fayston 13 to 0, but advancing took only a majority.",
+      "The March 2 budget vote, if residents who pledged to vote no follow through.",
+      "Enrollment keeps falling (about 500 fewer students since 2009-10); a December 3 speaker asked whether a shrinking Warren would lead to redrawn lines and another move.",
     ],
-    refs: [M("2:11:42"), M("2:00-2:05"), M("2:55:48"), M("3:53:37"), M("3:58:47"), M("4:07:50"), M("4:09:33"), M("4:12-4:14"), ref("deck1201", "slide 10")],
+    signs: "Both closures pass on January 6, the budget passes on March 2, and no building study is set.",
+    refs: [ref("deck1118", "slide 7"), ref("deck1201", "slides 11-14"), ref("meeting1104", "principals' letter"), M("2:34:41"), M("2:00-2:05"), ref("meeting1118", "2:44:52"), ref("forum1116", "1:04:07"), H("0:00:00"), H("public comment")],
+  },
+  {
+    id: "two-rebuild",
+    n: 2,
+    name: "Two valley schools, then Brookside moves and grades 5-6 come back",
+    short: "The same start as outcome 1. Then voters approve bonds: Crossett Brook is renovated for Waterbury and Duxbury's Pre-K to 6, Brookside closes, and valley 5th and 6th graders return to larger Waitsfield and Warren buildings. A single new valley school would come later, if at all.",
+    why: "This is the sequence board members described on December 2 as the reason for putting grades 5-6 at Crossett Brook: renovate it to take Brookside, and, in a Waitsfield member's words, \"We want our five sixers back in the valley.\" It needs a study, bonds, and Brookside's own closure vote, so it fits in five years only if a bond passes by about 2028 (our reading of the superintendent's 18-months-to-three-years estimate).",
+    plan: "two",
+    years: [
+      { kind: "close", when: "Fall 2027 (FY28)", text: "Moretown and Fayston close, as in outcome 1." },
+      { kind: "build", when: "2027 to 2028", text: "A study of the buildings, then bond votes. Readying Crossett Brook for Brookside's children is work but \"not a major bond,\" the finance director said; a wing or floor could be closed off and renovated with 5th and 6th graders in the building. The chair said Warren may have room for its 5th and 6th graders without construction (\"undetermined right now\"); adding on to Waitsfield has not been priced." },
+      { kind: "close", when: "When Crossett Brook is ready", text: "Brookside's hearings and a two-thirds vote. Brookside closes; Crossett Brook teaches Waterbury and Duxbury's Pre-K to 6." },
+      { kind: "move", when: "When the valley schools are ready", text: "Valley 5th and 6th graders come back to Waitsfield and Warren, now Pre-K to 6." },
+      { kind: "build", when: "Beyond five years", text: "Harwood's renovation, and possibly one new valley school (about $60 million, a Waitsfield board member said)." },
+    ],
+    end: [
+      ["Waitsfield and Warren (expanded)", "Pre-K to 6"],
+      ["Crossett Brook (renovated)", "Pre-K to 6"],
+      ["Harwood Middle and High", "7-8 and 9-12"],
+    ],
+    towns: {
+      fayston: "As in outcome 1, then grades 5-6 back at Waitsfield once it is expanded. A child can move to Crossett Brook for 5th grade and back to the valley for 6th.",
+      moretown: "As in outcome 1, then grades 5-6 back in the valley (or at Crossett Brook for addresses that go to Brookside today).",
+      waitsfield: "Grades 5-6 at Crossett Brook for a few years, then back at Waitsfield.",
+      warren: "Grades 5-6 at Crossett Brook for a few years, then back at Warren.",
+      wd: "Brookside children move to Crossett Brook when it is ready (Pre-K to 6 there); 7-8 at Harwood.",
+    },
+    for: [
+      "Ends with every elementary school Pre-K to 6, every 7th to 12th grader at Harwood, and three fewer buildings than today; Brookside's $16.7 million of deferred maintenance leaves service.",
+      "Keeps outcome 1's budget position while the work is planned. A Duxbury board member said two valley schools leave the district better able to afford a bond once older debt is paid off (about half of it comes off in FY29 and FY30).",
+      "A Waitsfield board member said two schools give the district \"a fallback\" if a single new valley school never comes.",
+    ],
+    against: [
+      "Valley 5th and 6th graders move out to Crossett Brook and, a few years later, back. A Warren parent at the December 3 hearing asked why the district would move them out of the valley only to move them back.",
+      "The most construction of any outcome, none of it studied or priced, and every new bond adds to spending per pupil under the limit.",
+      "Brookside families would go through their own closure, hearings, and vote; a Waterbury board member said Brookside families would prefer programming and educational quality over the building.",
+    ],
+    risks: [
+      "If a bond fails or is delayed, this becomes outcome 1 for longer.",
+      "The two-closure risks under outcome 1 apply first.",
+      "The order matters: Crossett Brook would be renovated while it holds every 5th and 6th grader.",
+    ],
+    signs: "The Building Use & Visioning Committee sets a study scope, and a bond question goes on a ballot.",
+    refs: [M("3:44:06"), M("4:18:53"), M("4:09:33"), M("4:05-4:11"), M("3:39:28"), M("3:06-3:10"), M("3:57:22"), M("4:32-4:34"), ref("deck", "slide 25"), H("public comment")],
+  },
+  {
+    id: "three-valley",
+    n: 3,
+    name: "Three valley schools, one closure",
+    short: "The board closes Fayston on January 6 but not Moretown. Moretown, Waitsfield, and Warren teach through grade 6, so grades 5-6 stay in the valley; Crossett Brook's 7th and 8th graders move to Harwood. Each year after, the district finds more cuts to stay under a falling limit, or pays a penalty.",
+    why: "This is the residents' \"Option C,\" which many speakers asked for at both hearings and the December 2 meeting. The district priced it on December 1, and the superintendent said that if only one school closes, educationally all three should stay K-6. Fayston was advanced unanimously; a one-closure outcome needs Moretown to fall short of two-thirds.",
+    plan: "one",
+    years: [
+      { kind: "close", when: "Fall 2027 (FY28)", text: "Fayston closes; its children go to Waitsfield, the nearest open school. 21 positions are cut, and the budget is $148.41 per pupil under the limit. Crossett Brook keeps only Waterbury and Duxbury's 5th and 6th graders (about 121 to 130 students)." },
+      { kind: "law", when: "Fall 2028 (FY29)", text: "The district projects $1,044.06 per pupil over the limit: about $2.84 million more to cut, a penalty of about $2.68 million, or a change in state law. The finance director: \"In fiscal year 29, we have a cliff with one school closure.\"" },
+      { kind: "law", when: "2029 to 2031 (FY30-FY32)", text: "Act 73's formula is scheduled for July 2029; without it, more cuts each year. A partly empty Crossett Brook could be renovated for Brookside's children, a Waterbury board member suggested." },
+    ],
+    end: [
+      ["Moretown, Waitsfield, and Warren", "Pre-K or K to 6"],
+      ["Brookside", "Pre-K to 4"],
+      ["Crossett Brook", "5-6 (Waterbury and Duxbury)"],
+      ["Harwood Middle and High", "7-8 and 9-12"],
+    ],
+    towns: {
+      fayston: "K-6 at Waitsfield (the nearest open school), then Harwood. Changes schools once.",
+      moretown: "No change: Moretown through grade 6, then Harwood.",
+      waitsfield: "No change: Waitsfield through grade 6, then Harwood.",
+      warren: "No change: Warren through grade 6, then Harwood.",
+      wd: "Brookside, Crossett Brook for 5-6, then Harwood from 7th grade instead of Crossett Brook.",
+    },
+    for: [
+      "Of the outcomes that close a school, the fewest children change schools, and no current student would attend five or more schools (our count); valley 5th and 6th graders stay in the valley.",
+      "Under the limit in FY28 with 10 fewer positions cut than two closures (21 against 31), and no valley construction; a Moretown board member called that \"easier bond selling.\"",
+      "Many residents at both hearings said they would back a budget with one closure.",
+    ],
+    against: [
+      "The FY29 gap of about $2.84 million, by the district's projection, and the board dropped Path A's list of program cuts on November 4.",
+      "Specialists stay shared: a half-time nurse, music teacher, and librarian per valley school. A retired teacher at the December 3 hearing pointed to the many quarter- and half-time positions in the three-school staffing charts.",
+      "Crossett Brook runs at about half its size, with its heating and staff costs.",
+      "Fayston parents at the December 3 hearing worried their children could move again if a second school closes later (outcome 4).",
+    ],
+    risks: [
+      "The FY29 gap could turn this into outcome 4.",
+      "The March 2 budget vote.",
+      "On December 2 a Fayston board member asked whether one closure would be \"kicking the can down the road\" and lead to the same meetings next year.",
+    ],
+    signs: "On January 6 Fayston closes and Moretown falls short of two-thirds; in fall 2027 the FY29 budget finds the cuts without another closure.",
+    refs: [ref("deck1201", "slides 8-10"), M("2:55:48"), M("2:00-2:05"), M("3:53:37"), M("3:58:47"), H("0:18:58"), ref("meeting1201", "public comment"), H("public comment"), ref("meeting1104", "Path A straw poll")],
   },
   {
     id: "one-then-two",
-    n: 2,
-    name: "One closure now, another a year later",
-    short: "Close one valley school in 2027; if FY29 forces it, close a second in 2028 and move grades 5-6 to Crossett Brook.",
-    steps: [
-      { kind: "close", when: "Fall 2027", text: "Close one valley school, as in path 1. Crossett Brook's 7th and 8th graders move to Harwood." },
-      { kind: "law", when: "FY29 (fall 2028)", text: "The FY29 gap arrives, and the state limit has not changed." },
-      { kind: "close", when: "Fall 2028", text: "Another round of hearings and a two-thirds vote close a second valley school. Valley 5th and 6th graders move to Crossett Brook." },
-      { kind: "move", when: "After that", text: "The district is now on the two-closure track: paths 3, 4, or 5." },
-    ],
-    end: [["Then as in path 3, 4, or 5", ""]],
-    glance: { valley: "2 or 1, as in path 3, 4, or 5", grades56: "Valley one more year, then Crossett Brook" },
-    counts: { schools: "5 or 4", closures: "3 to 5", bonds: "2 or 3", projects: "As in path 3, 4, or 5" },
-    moves: [
-      "Children at the first school that closes: move in fall 2027; if the school they moved to closes next, they move again in fall 2028.",
-      "Valley 5th and 6th graders: stay in the valley one more year, then move to Crossett Brook in fall 2028, and may move back later (path 4) or to a new building (path 5).",
-      "Every later step of paths 3-5 still applies.",
-    ],
-    needs: [
-      "Two closure processes in two school years, each with three hearings and a two-thirds vote.",
-    ],
-    for: [
-      "One more year to plan, to see what the Legislature does, and to price the buildings.",
-      "If the Legislature eases the threshold for FY29, the second closure may not be needed (path 1).",
-    ],
-    against: [
-      "Some children change schools in two years running. A Waterbury board member said on December 2: \"If we close another school next year, we're adding an additional move.\"",
-      "Another year of hearings, and staff reductions spread over two years.",
-    ],
-    open: [
-      "Would the second school be the one that received the first school's children?",
-    ],
-    refs: [M("4:14:36"), M("3:58:47"), ref("aoa", "Article 6(E)")],
-  },
-  {
-    id: "two-valley-pk5",
-    n: 3,
-    name: "Two valley schools, sixth grade at Harwood",
-    short: "Close two valley schools now; later Brookside moves to Crossett Brook, 5th grade returns to the valley, and 6th grade joins Harwood Middle.",
-    steps: [
-      { kind: "close", when: "Fall 2027", text: "Close two valley schools. The two left teach Pre-K to 4. Every 5th and 6th grader goes to Crossett Brook; Crossett Brook's 7th and 8th graders move to Harwood." },
-      { kind: "build", when: "Later", text: "Renovate Crossett Brook for Pre-K to 5. A Waitsfield board member asked where its students would go during construction with every 5th and 6th grader there; the finance director said a wing or a floor could still be closed off and renovated." },
-      { kind: "build", when: "Later", text: "Renovate Harwood for grades 6-8 and 9-12 (a large project)." },
-      { kind: "close", when: "When both are ready", text: "Close Brookside. Crossett Brook teaches Waterbury-Duxbury's Pre-K to 5; valley 5th graders return to the valley schools; every 6th grader goes to Harwood Middle." },
-    ],
-    end: [
-      ["Crossett Brook (renovated)", "Pre-K to 5"],
-      ["Two valley schools", "Pre-K to 5"],
-      ["Harwood Middle (renovated)", "6-8"],
-      ["Harwood High (renovated)", "9-12"],
-    ],
-    glance: { valley: "2, Pre-K to 5", grades56: "Crossett Brook, then 5th grade back to the valley and 6th to Harwood" },
-    counts: { schools: 5, closures: 3, bonds: 2, projects: "2 renovations, Harwood's large" },
-    moves: [
-      "Children at the two valley schools that close: move once, in fall 2027.",
-      "Valley 5th and 6th graders: to Crossett Brook in fall 2027; later 5th graders stay in the valley and 6th graders go to Harwood.",
-      "Waterbury-Duxbury 6th graders: to Harwood a year earlier than today.",
-    ],
-    needs: [
-      "Two-thirds of the board to close each of two valley schools on January 6.",
-      "Bonds for Crossett Brook and a Harwood renovation large enough for grade 6, then Brookside's hearings and vote.",
-      "Room for Pre-K to 5 in two valley buildings without additions: not yet counted. The district's November 18 counts showed Pre-K to 4 fitting both finalist pairs; its November 4 chart showed every pair short of rooms for Pre-K to 6.",
-    ],
-    for: [
-      "Stays under the limit in FY29 by the district's projection, with full-time nurses at both valley schools and Crossett Brook.",
-      "No valley construction, if Pre-K to 5 fits.",
-      "A Warren board member argued for two valley schools so that, even if no bond ever passes, the savings can go to the schools that remain; a Duxbury member said two valley schools leave the district better able to afford a bond once older debt is paid off.",
-    ],
-    against: [
-      "Valley 5th graders spend a few years in Duxbury, then return; 6th graders end up at Harwood.",
-      "Rests on a large Harwood renovation.",
-      "The superintendent's stated drawback of two closures: \"a larger change to families and students, the schools they're attending and the travel time.\" The district's December 1 slides also list more communities affected and longer rides for some students. This applies to paths 4 and 5 too.",
-      "A closed valley building has to be kept up unless its town takes it.",
-    ],
-    open: [
-      "Does Pre-K to 5 fit in the two valley buildings? Nobody has counted it.",
-    ],
-    refs: [ref("deck1201", "slides 13 and 14"), M("2:34-2:36"), M("3:06-3:10"), M("4:01-4:04"), M("4:32-4:34"), ref("deck1118", "slide 7"), ref("deck1104", "slides 6-9")],
-  },
-  {
-    id: "two-valley-pk6",
     n: 4,
-    name: "Two larger valley schools",
-    short: "Close two valley schools now; later expand them so grades 5-6 come back, and move Brookside to Crossett Brook.",
-    steps: [
-      { kind: "close", when: "Fall 2027", text: "Close two valley schools, as in path 3. Grades 5-6 go to Crossett Brook; 7-8 to Harwood." },
-      { kind: "build", when: "Later", text: "Renovate Crossett Brook for Pre-K to 6, in part while 5th and 6th graders are there (as in path 3)." },
-      { kind: "build", when: "Later", text: "Expand one or both valley schools for grades 5-6. The chair said Warren probably has room without construction (\"undetermined right now\"); a Fayston board member's draft scope for architects (not adopted) would price adding on to Waitsfield." },
-      { kind: "close", when: "When both are ready", text: "Close Brookside. Crossett Brook teaches Waterbury-Duxbury's Pre-K to 6; valley 5th and 6th graders return to the valley." },
-      { kind: "build", when: "Later", text: "Renovate Harwood." },
+    name: "One closure now, a second a year later",
+    short: "Fayston closes in fall 2027, as in outcome 3. Facing the FY29 gap, the board starts a new closure process and closes a second valley school for fall 2028, and grades 5-6 move to Crossett Brook. From there, outcome 1 or 2.",
+    why: "Board members raised this on December 2, and a Fayston parent at the December 3 hearing called a second closure the most likely result of keeping three schools. It follows if the FY29 gap is closed neither by cuts nor by the Legislature.",
+    plan: "one",
+    years: [
+      { kind: "close", when: "Fall 2027 (FY28)", text: "Fayston closes, as in outcome 3." },
+      { kind: "close", when: "Fall 2027 to winter 2028", text: "Three new hearings and a two-thirds vote on a second school. Any valley school could be proposed; so far only Moretown has been advanced besides Fayston." },
+      { kind: "move", when: "Fall 2028 (FY29)", text: "The second school closes, and valley 5th and 6th graders move to Crossett Brook. The FY29 budget would then look like two closures' (under the limit by the district's projection)." },
+      { kind: "law", when: "2029 to 2031", text: "As in outcome 1 or 2." },
     ],
-    end: [
-      ["Crossett Brook (renovated)", "Pre-K to 6"],
-      ["Two valley schools (expanded)", "Pre-K to 6"],
-      ["Harwood Middle", "7-8"],
-      ["Harwood High (renovated)", "9-12"],
-    ],
-    glance: { valley: "2, expanded, Pre-K to 6", grades56: "Crossett Brook, then back to the valley" },
-    counts: { schools: 5, closures: 3, bonds: 3, projects: "Up to 4 renovations or additions" },
-    moves: [
-      "Children at the two valley schools that close: move once, in fall 2027.",
-      "Valley 5th and 6th graders: to Crossett Brook in fall 2027, back to the valley when the schools are expanded.",
-      "Brookside children: move to Crossett Brook when it is ready.",
-    ],
-    needs: [
-      "Two-thirds of the board to close each of two valley schools on January 6.",
-      "Bonds for Crossett Brook, the valley additions, and Harwood, then Brookside's hearings and vote.",
-    ],
+    end: [["Then as in outcome 1 or 2", ""]],
+    towns: {
+      fayston: "Waitsfield in fall 2027; if Waitsfield stays open, no second move, but grades 5-6 go to Crossett Brook from fall 2028. A child entering 5th grade in fall 2027 would attend Waitsfield, Crossett Brook, and Harwood in three straight years.",
+      moretown: "Moretown one more year; if Moretown is the second closure, then Waitsfield or Brookside, and Crossett Brook for 5-6.",
+      waitsfield: "Waitsfield through grade 6 for one more year, then 5-6 at Crossett Brook.",
+      warren: "Warren through grade 6 for one more year, then 5-6 at Crossett Brook.",
+      wd: "As in outcome 3 in fall 2027; as in outcome 1 or 2 after.",
+    },
     for: [
-      "Stays under the limit in FY29 by the district's projection, with full-time nurses at both valley schools and Crossett Brook.",
-      "Ends with every elementary school Pre-K to 6 and every 7th-12th grader at Harwood. A Waitsfield board member said two schools give \"a fallback\" if a single valley school never comes.",
+      "A year to plan bus routes, see what the Legislature does, and price the buildings before the second closure.",
+      "If the threshold is eased for FY29, the second closure may not be needed (outcome 3).",
+      "Under the limit in FY28.",
     ],
     against: [
-      "Valley 5th and 6th graders leave the valley for some years, then return; the two-closure drawbacks under path 3 apply.",
-      "The most building projects of any path.",
+      "Some children change schools two years running. A Waterbury board member: \"If we close another school next year, we're adding an additional move.\"",
+      "Two rounds of hearings and staff reductions, in two school years.",
+      "Several December 3 speakers asked the board not to close their children's school twice.",
     ],
-    open: [
-      "What would expanding Waitsfield cost, and does Warren have room for its 5th and 6th graders? Neither has been studied.",
+    risks: [
+      "A second closure process has to start soon after January 6 to take effect in fall 2028: three hearings, ten days' notice, and a two-thirds vote (our reading of the Articles' steps).",
+      "The FY29 budget is built while the second closure is still undecided.",
     ],
-    refs: [M("3:57:22"), M("4:18:53"), M("4:20:53")],
+    signs: "Fayston alone closes on January 6, and the FY29 budget talks in fall 2027 turn to another closure.",
+    refs: [M("4:14:36"), M("3:58:47"), ref("aoa", "Article 6(E)"), ref("deck1201", "slides 10 and 13"), H("public comment")],
   },
   {
-    id: "one-valley",
+    id: "none",
     n: 5,
-    name: "One new valley school",
-    short: "Close two valley schools now; later build one valley school for every valley child, and move Brookside to Crossett Brook.",
-    steps: [
-      { kind: "close", when: "Fall 2027", text: "Close two valley schools, as in path 3. Grades 5-6 go to Crossett Brook; 7-8 to Harwood." },
-      { kind: "build", when: "Later", text: "Renovate Crossett Brook for Pre-K to 6, in part while 5th and 6th graders are there (as in path 3)." },
-      { kind: "build", when: "Later", text: "Build one new valley school for Pre-K to 6. A Waitsfield board member put a new school at about $60 million. That member and a Duxbury member said the board should stop pursuing the building at 193 Home Farm Way." },
-      { kind: "close", when: "When both are ready", text: "Close Brookside and the last two valley schools. Crossett Brook teaches Waterbury-Duxbury's Pre-K to 6; every valley child attends the new school." },
-      { kind: "build", when: "Later", text: "Renovate Harwood." },
+    name: "No school closes on January 6",
+    short: "Neither Moretown nor Fayston gets two-thirds of the board's weighted vote. All four valley schools stay open in fall 2027, and the board has to close a gap of about $1.24 million with other cuts, pay a penalty, or both. Merging the middle schools is a separate decision and could still go ahead.",
+    why: "Each closure needs two-thirds of the weighted vote, a higher bar than the majority that advanced them. On November 16 the chair said that if the closures do not happen, the board has to \"revert to option A\", the program cuts it dropped on November 4.",
+    plan: "none",
+    years: [
+      { kind: "law", when: "Fall 2027 (FY28)", text: "$475.93 per pupil over the limit: a penalty of about $1.24 million, or cuts of that size from Path A's list (busing, special programming, Pre-K, staff, athletics, electives). By our arithmetic, merging the middle schools alone would save about $1.23 million, about $17,000 short, using the district's merger figure with grades 5-6 in the valley; the district priced that figure alongside one closure, not on its own." },
+      { kind: "law", when: "Fall 2028 (FY29)", text: "Not projected by the district. With one closure the gap is about $2.84 million, so with none it would be larger." },
+      { kind: "close", when: "2028 to 2031", text: "Closures would likely come back to the board; any closure needs new hearings and a two-thirds vote." },
     ],
     end: [
-      ["Crossett Brook (renovated)", "Pre-K to 6"],
-      ["One new valley school", "Pre-K to 6"],
-      ["Harwood Middle", "7-8"],
-      ["Harwood High (renovated)", "9-12"],
+      ["Fayston, Moretown, Waitsfield, and Warren", "Pre-K or K to 6"],
+      ["Brookside", "Pre-K to 4"],
+      ["Crossett Brook", "5-8, or 5-6 if the middle schools merge"],
+      ["Harwood Middle and High", "7-8 and 9-12"],
     ],
-    glance: { valley: "1 new school, Pre-K to 6", grades56: "Crossett Brook, then the new school" },
-    counts: { schools: 4, closures: 5, bonds: 3, projects: "1 new building, 2 renovations" },
-    moves: [
-      "Children at the two valley schools that close in 2027: move in fall 2027, then again to the new school.",
-      "Every other valley child: moves once, to the new school.",
-      "Valley 5th and 6th graders: to Crossett Brook in fall 2027, then to the new school.",
-    ],
-    needs: [
-      "Two-thirds of the board to close each of two valley schools on January 6, and later three more closures (Brookside and the last two valley schools), each with its own hearings and vote.",
-      "A site on town sewer and the largest bond of any path.",
-    ],
+    towns: {
+      fayston: "No change in fall 2027.",
+      moretown: "No change in fall 2027.",
+      waitsfield: "No change in fall 2027.",
+      warren: "No change in fall 2027.",
+      wd: "No change, unless the middle schools merge: then 7th and 8th grade at Harwood.",
+    },
     for: [
-      "The fewest buildings to run. A Waitsfield board member said most of the board backed a single valley school last summer, and that this member still supports it.",
-      "Close to the district's October draft roadmap, which put the valley schools in a new Pre-K to 5 building in FY30, kept grades 5-6 at Crossett Brook, and left the final setup after Brookside's move \"to be determined\" (now out of date).",
+      "No child changes schools because of a closure next fall, and no town loses its school.",
+      "Time for a long-term plan, bus routes, and the Legislature, which many residents at both hearings asked for.",
     ],
     against: [
-      "The most closures, and the most moves for children whose school closes first.",
-      "A Moretown board member said they would not be comfortable with one valley school, citing the benefits of small schools. The two-closure drawbacks under path 3 apply, and every valley child moves at least once.",
+      "A penalty of about $1.24 million or cuts of that size in FY28, and a larger gap in FY29; the board voted unanimously on November 4 not to pursue Path A's cuts.",
+      "The highest spending growth: a level-service budget is 5.86% over this year's.",
+      "Closures would likely return, so children could still change schools a year or two later.",
     ],
-    open: [
-      "Where would it go, and would voters approve it while new bonds count against the limit?",
+    risks: [
+      "Program and staff cuts land in a few months: layoff notices are due by March 15.",
+      "The March 2 budget vote, with a penalty in the tax rate.",
     ],
-    refs: [M("4:18:53"), M("4:18:18"), M("4:23-4:26"), ref("oct14", "Draft Proposal for School Reconfiguration & Consolidation Roadmap")],
+    signs: "Neither closure reaches two-thirds on January 6.",
+    refs: [ref("forum1116", "1:38:11"), ref("meeting1104", "Path A straw poll"), M("budget update, 3:11-3:13"), M("1:28-1:47"), ref("deck1201", "slides 8 and 14")],
   },
 ];
 
-// Other ideas raised in public, not drawn as paths.
+// Other ways things could go, and ideas raised in public, not drawn as outcomes.
 export const OTHER_IDEAS = [
-  { text: "\"Option C\" (Harwood Sustainable Schools Alliance): close one valley school, keep three Pre-K to 6, and look later at bringing Waterbury's elementary school into Crossett Brook. Close to path 1.", refs: [ref("meeting1201", "public comment")] },
+  { text: "Moretown closes and Fayston does not (Fayston, Waitsfield, and Warren K-6). Possible on January 6, but Fayston was advanced unanimously and most one-closure proposals, including Option C, close Fayston. It would look like outcome 3, with more children changing schools.", refs: [ref("meeting1118", "action items, 4:50-4:57")], link: "#/build?o=FWR&t=6&m=1" },
+  { text: "\"Option C\" (Harwood Sustainable Schools Alliance): close one valley school, keep three Pre-K to 6, and look later at bringing Waterbury's elementary school into Crossett Brook. This is outcome 3, with a later Crossett Brook project.", refs: [ref("meeting1201", "public comment")] },
+  { text: "Asking the state for a good-cause exemption from the penalty (a December 3 speaker, citing a law the speaker called S.220; not checked by this site).", refs: [H("public comment")] },
   { text: "Waitsfield as a grades 4-6 school, with the other valley schools Pre-K to 3 (a resident, December 2).", refs: [M("public comment")] },
   { text: "One Pre-K-4 school at Crossett Brook and one in the valley, with Harwood as a grades 5-12 campus (a resident, December 2).", refs: [M("public comment")] },
   { text: "A closed building as a Pre-K and child care hub run with the town, as some other Vermont towns have done (two board members, December 2).", refs: [M("3:34-3:37")] },

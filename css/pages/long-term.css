@@ -1,7 +1,18 @@
 /* The long-term picture (js/pages/long-term.js) */
 .lt-facts li + li { margin-top: var(--ak-s3); }
-.lt-glance th[scope="row"] { min-width: 11rem; }
-.lt-glance td { min-width: 8rem; vertical-align: top; }
+.lt-glance th[scope="row"], .lt-towns th[scope="row"] { min-width: 10rem; vertical-align: top; }
+.lt-glance td, .lt-towns td { min-width: 9rem; vertical-align: top; }
+.lt-glance thead th, .lt-towns thead th { vertical-align: bottom; min-width: 9rem; }
+.lt-glance .prov { display: inline-block; margin-top: var(--ak-s1); }
+.lt-decisions { margin: 0; padding-left: var(--ak-s5); max-width: var(--col-read); }
+.lt-decisions li + li { margin-top: var(--ak-s4); }
+.lt-decisions p { margin: 0 0 var(--ak-s1); }
+.lt-decisions .lt-when { margin-left: 0; }
+.lt-why { max-width: var(--col-read); }
+.lt-signs { margin-top: var(--ak-s3); }
+.lt-town-list { margin: 0; }
+.lt-town-list dt { font-weight: 700; margin-top: var(--ak-s2); }
+.lt-town-list dd { margin: 0; }
 .lt-legend { display: flex; flex-wrap: wrap; gap: var(--ak-s2); margin-bottom: var(--ak-s4); }
 .lt-card { margin-bottom: var(--ak-s6); padding: var(--ak-s4); }
 .wonk .lt-card h3 { margin: 0 0 var(--ak-s2); font-size: var(--ak-text-lg); }

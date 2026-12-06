@@ -56,13 +56,22 @@ export default {
           h(
             "li",
             {},
+            h("strong", {}, "December 3, the second hearing: "),
+            "30 people spoke in Fayston. Some asked the board to close only one school, keep all four, or take another year to plan; others, including Fayston parents, asked it to close two schools at once so children change schools only once. The administration repeated the December 2 figures; there was no vote. ",
+            h("a", { href: "#/meetings?at=m-1203" }, "What was said"),
+            " · ",
+            h("a", { href: "#/long-term" }, "Five ways the next five years could go")
+          ),
+          h(
+            "li",
+            {},
             h("strong", {}, "December 2, the board meeting: "),
             `the administration restated next year's budgets with the state's newest numbers: closing no school would put spending about ${moneyShort(TARGET)} over the limit; one closure (grades 5-6 kept in the valley) or two (grades 5-6 to Crossett Brook) would both be under it. For FY29 one closure would still need about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more in cuts. The superintendent recommended that if only one school closes, all three valley schools stay K-6. The board then talked for an hour about two or three valley schools, Brookside, bonds, and a long-term plan, without votes. `,
             cite(ref("meeting1202", "budget update, 1:13-3:14")),
             " ",
             h("a", { href: "#/meetings?at=m-1202" }, "What was said"),
             " · ",
-            h("a", { href: "#/long-term" }, "Where each choice could lead")
+            h("a", { href: "#/long-term" }, "Five ways the next five years could go")
           ),
           h(
             "li",
@@ -120,10 +129,12 @@ export default {
             "li",
             {},
             h("strong", {}, "Next: "),
-            "the second hearing was Thursday, December 3 in Fayston (not yet on this site); the third is Monday, December 14 at Brookside in Waterbury, 6 PM. The Building Use & Visioning Committee is expected to meet December 7 about a study of the buildings. On December 16, a first line-item budget and a vote to warn the closure votes; on January 6, a closure vote for each school, each needing two-thirds of the board's weighted vote. ",
+            "the third hearing is Monday, December 14 at Brookside in Waterbury, 6 PM. The Building Use & Visioning Committee meets December 7 at 4:30 PM, on Zoom only, to continue the long-term planning discussion. On December 16, a first line-item budget and a vote to warn the closure votes; on January 6, a closure vote for each school, each needing two-thirds of the board's weighted vote. ",
             cite(ref("meeting1201", "chair's opening, 0:08")),
             " ",
-            cite(ref("meeting1202", "1:45-1:46 and 4:36"))
+            cite(ref("meeting1202", "1:45-1:46 and 4:36")),
+            " ",
+            cite(ref("meeting1203", "3:15:54"))
           ),
           h("li", {}, h("strong", {}, "Still open: "), "bus routes and ride times, especially for valley 5th and 6th graders; whether and when grades 5 and 6 return to the valley; Brookside's future; and a long-term plan for the buildings, which several board members asked for on December 2. ", h("a", { href: "#/long-term" }, "The long-term picture"))
         ),
@@ -131,7 +142,7 @@ export default {
           "div",
           { class: "btn-row" },
           h("a", { class: "wonk-btn wonk-btn--primary", href: "#/decision", onclick: opens("Decision Opened") }, "How the board voted"),
-          h("a", { class: "wonk-btn", href: "#/long-term", onclick: opens("Long-Term Opened") }, "Where each choice could lead"),
+          h("a", { class: "wonk-btn", href: "#/long-term", onclick: opens("Long-Term Opened") }, "Five ways the next five years could go"),
           h("a", { class: "wonk-btn", href: "#/options", onclick: opens("Options Opened") }, "See options beyond A and B"),
           h("a", { class: "wonk-btn", href: "#/vote", onclick: opens("Vote Simulator Opened") }, "Try the board vote simulator")
         )
@@ -258,6 +269,7 @@ export default {
         h(
           "ul",
           { class: "prose" },
+          h("li", {}, h("a", { href: "#/meetings?at=m-1203" }, "December 3"), ": second closure hearing, in Fayston"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1202" }, "December 2"), ": board meeting, budget update and the long term"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1201" }, "December 1"), ": first closure hearing, in Moretown, with updated figures"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1118" }, "November 18"), ": board meeting, Moretown and Fayston sent to closure hearings"),

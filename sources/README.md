@@ -17,6 +17,14 @@ Retrieved October 28-29, 2026. Text files (`.txt`) are plain-text exports or ext
 | [superintendents-report.txt](2026-10-28-board-meeting/superintendents-report.txt) | Superintendent's report to the board. | `supt` | [Google Docs](https://docs.google.com/document/d/1nTaq42IK9IvJ8IxNYPqLTzYnLkfn8XuA/edit) |
 | [articles-of-agreement-consolidation-slide-text.txt](2026-10-28-board-meeting/articles-of-agreement-consolidation-slide-text.txt) | Text of the slides on the Articles of Agreement's rules for closing a school. | `aoaDeck` | [Google Slides](https://docs.google.com/presentation/d/1s-DHcTxnXO3LyotmKGnqqf84tGEfEEo5/edit) |
 
+## December 3, 2026 closure hearing (Fayston)
+
+Provided by the site's owner on December 5: a transcript made with a local Whisper transcription (YouTube had no captions yet), with speakers from voice diarization. This copy keeps only the administration's presentation (0:00-0:29), the facilitator's opening, and the closing remarks (3:15-3:17); about two and three-quarter hours of public comment and the calls for each speaker are left out, so no resident is named. The finance director said she used the same slides as at the December 2 board meeting; they are not in this folder.
+
+| File | What it is | Key | Original |
+|---|---|---|---|
+| [hearing-transcript.txt](2026-12-03-closure-hearing/hearing-transcript.txt) | Transcript of the board's and staff's parts of the hearing, with timestamps. Public comment (about 0:29-3:15) is left out. | `meeting1203` | [YouTube](https://www.youtube.com/watch?v=hEZLYTwzQXc) |
+
 ## December 2, 2026 board meeting
 
 Provided by the site's owner on December 4: a transcript made from the YouTube auto-captions, with speakers matched by voice to name calls and self-references. In this copy, public comment (0:05:46-0:54:35, 19 speakers) is left out, and the names of students, teachers, and private people mentioned in passing are replaced in brackets. Board members and staff keep their names. The finance director's slides were posted with the agenda on the district's website; they are not in this folder, so the site uses only the figures said aloud.

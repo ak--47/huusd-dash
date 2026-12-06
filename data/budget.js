@@ -47,7 +47,7 @@ export const BUDGET = {
       plain: "Close one valley school, keep grades 5-6 in the valley, merge the middle schools",
       budget: 52790680,
       growth: 0.01746, // printed with a downward arrow on December 1; the finance director corrected it to an increase
-      perPupil: 16633.66, // as said on December 2: spending divided by the older count (about 2,605), as a board member noted; with 2,610.11 it is about $16,597.59, $148.41 under
+      perPupil: 16597.59, // as said on December 3, with the newer count; December 2's slide gave $16,633.66, dividing by the older count (about 2,605), as a board member noted
       perPupilVsThreshold: -148.41,
       penalty: 0,
       fte: 21,
