@@ -10,6 +10,7 @@
 .lt-decisions .lt-when { margin-left: 0; }
 .lt-why { max-width: var(--col-read); }
 .lt-signs { margin-top: var(--ak-s3); }
+.lt-variation { margin-top: var(--ak-s5); padding-top: var(--ak-s4); border-top: var(--ak-hairline-w) dashed var(--ak-hairline-strong); }
 .lt-town-list { margin: 0; }
 .lt-town-list dt { font-weight: 700; margin-top: var(--ak-s2); }
 .lt-town-list dd { margin: 0; }
