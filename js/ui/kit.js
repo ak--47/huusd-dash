@@ -59,6 +59,7 @@ const SHORT_LABEL = {
   deck1201: "Dec 1 deck",
   meeting1202: "Dec 2 meeting",
   meeting1203: "Dec 3 hearing",
+  meeting1207: "Dec 7 committee",
   deck1118: "Nov 18 deck",
   forum1112: "Nov 12 forum",
   forum1116: "Nov 16 forum",

@@ -51,6 +51,7 @@ const ROUTES = [
   ["meetings-1118", "#/meetings?at=m-1118"],
   ["meetings-1201", "#/meetings?at=m-1201"],
   ["meetings-1202", "#/meetings?at=m-1202"],
+  ["meetings-1207", "#/meetings?at=m-1207"],
   ["meetings-1203", "#/meetings?at=m-1203"],
   ["long-term", "#/long-term"],
   ["long-term-at", "#/long-term?at=outcome-2"],
