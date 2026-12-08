@@ -1,14 +1,25 @@
 // Meetings: what was said at each public meeting and forum, newest first. Quotes live in data/meeting.js
-// (October 28, November 2) and data/decision.js (November 4, 12, 16, 18, December 1, 2, 3); summaries reuse the timeline's entries.
+// (October 28, November 2) and data/decision.js (November 4, 12, 16, 18, December 1, 2, 3, 7); summaries reuse the timeline's entries.
 
 import { h, dateLong } from "../ui/dom.js";
 import { cite, fold, pageHead, section } from "../ui/kit.js";
 import { MEETING, MEETING_1102 } from "../../data/meeting.js";
-import { MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, MEETING_1201, MEETING_1202, MEETING_1203 } from "../../data/decision.js";
+import { MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, MEETING_1201, MEETING_1202, MEETING_1203, MEETING_1207 } from "../../data/decision.js";
 import { TIMELINE } from "../../data/timeline.js";
 import { ref } from "../../data/sources.js";
 
 const MEETINGS = [
+  {
+    id: "m-1207",
+    date: "2026-12-07",
+    title: "Building Use & Visioning Committee: the long term",
+    kind: "Committee meeting on Zoom, about three hours, with 11 public comments. Two votes, both on the committee's own next steps; no votes on closures.",
+    who: "Committee members Langford Davidson (chair), JB Weir, Cindy Senning, Theo Hanna, Macon Phillips, Pam Eaton, and Ashley Woods (the board chair); other board members; the finance director, two district administrators, and the district's buildings and grounds representative.",
+    data: MEETING_1207,
+    timeline: "Building Use & Visioning Committee: the long term",
+    note: "The committee voted, with no one against, to recommend that the full board not go ahead with the feasibility study of the Cabot building at 193 Home Farm Way, thank the five firms that answered the request for proposals, and rule out no site for the future. A motion to send architects a revised scope (Crossett Brook as a Pre-K to 6 school for Waterbury and Duxbury; expanding an existing valley school against one new valley school; space at Harwood priced separately) was narrowed after several members said nothing about valley schools should go out before the January 6 votes. The committee then voted to have Langford Davidson and JB Weir draft a scope for Crossett Brook only, for the committee's next meeting, and to bring it to the full board later (not on December 16); the chair suggested asking the same five firms to reprice. Meanwhile the district's buildings and grounds representative is to ask TruexCullins, which has studied Crossett Brook before, for a ballpark figure. Without a vote, members agreed that Crossett Brook would in the end be the Pre-K to 6 school for Waterbury, Duxbury, and, depending on January 6, northern Moretown; closing Brookside would need its own hearings and vote. The chair put that school at about 535 students, about 605 with staff, against a wastewater limit of 621 (his own figures; the buildings and grounds representative could not confirm them, and an administrator said enrollment will be lower in five years). Grades 7-8: the Harwood and Crossett Brook principals are planning the merged middle school and say all of about 256 7th and 8th graders fit, in three teams of four teachers instead of two, with slightly larger classes and a schedule kept separate from the high school's. Grades 5-6: the administration hopes every 5th and 6th grader in the district will have a common schedule; members weighed moving valley 5th and 6th graders to Crossett Brook and back to the valley later, which the board chair described as \"two years possibly.\" Macon Phillips described his own plan (grades 5-6 at Crossett Brook and Warren, Brookside closing within two years without a bond, seven buildings down to four) and Steve Rosenberg one that closes Fayston next fall and Moretown a year later, if the district prices it; neither was discussed further. Pre-K: Brookside had no Pre-K wait list this year, the first time in 20 years; the local child care providers have met and say they are ready to adjust; the administration is to report on where Moretown's Pre-K children could go and on how many high school students ride the buses. The meeting began at 5:32 PM (announced at the December 3 hearing as 4:30) and was cut into twice by power and internet outages. The chair said the next public meetings are Wednesday, December 9, which he described as split between Fayston and Moretown, and Monday, December 14.",
+    more: { href: "#/long-term", label: "Five ways the next five years could go" },
+  },
   {
     id: "m-1203",
     date: "2026-12-03",
@@ -17,7 +28,7 @@ const MEETINGS = [
     who: "The board (one member ran public comment), the superintendent, and the finance director.",
     data: MEETING_1203,
     timeline: "Closure hearing in Fayston",
-    note: "The finance director said she used the same figures as at the December 2 board meeting: one closure (grades 5-6 kept in the valley) is $148.41 per pupil under the FY28 threshold of $16,746, at $16,597.59 per pupil (now using the newer pupil count; December 2's slide used the older one); two closures $746.39 under; no closures about $1.2 million over. She described the two-closure budget, $51.2 million, as a 1.26% increase; by the December 1 slides it is 1.26% below this year's budget (our arithmetic). For FY29 she gave a penalty of about $2.3 million with one closure unless about $2.8 million more is cut, and two closures $294.46 per pupil under; the December 1 slides said $2,681,125 and $255.71. These were said aloud and called assumptions; this site keeps the December 1 slide figures until newer slides are available. She added that payments on debt taken on through FY26 can reduce a penalty (Act 169 extended the date), and that some of that debt comes off in FY28 and FY29. The board member who ran public comment said the Building Use & Visioning Committee would continue the board's long-term planning discussion on December 7 at 4:30 PM, on Zoom only.",
+    note: "The finance director said she used the same figures as at the December 2 board meeting: one closure (grades 5-6 kept in the valley) is $148.41 per pupil under the FY28 threshold of $16,746, at $16,597.59 per pupil (now using the newer pupil count; December 2's slide used the older one); two closures $746.39 under; no closures about $1.2 million over. She described the two-closure budget, $51.2 million, as a 1.26% increase; by the December 1 slides it is 1.26% below this year's budget (our arithmetic). For FY29 she gave a penalty of about $2.3 million with one closure unless about $2.8 million more is cut, and two closures $294.46 per pupil under; the December 1 slides said $2,681,125 and $255.71. These were said aloud and called assumptions; this site keeps the December 1 slide figures until newer slides are available. She added that payments on debt taken on through FY26 can reduce a penalty (Act 169 extended the date), and that some of that debt comes off in FY28 and FY29. The board member who ran public comment said the Building Use & Visioning Committee would continue the board's long-term planning discussion on December 7 at 4:30 PM, on Zoom only (it began at 5:32 PM).",
     more: { href: "#/long-term", label: "Five ways the next five years could go" },
   },
   {

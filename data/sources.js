@@ -164,6 +164,14 @@ export const SOURCES = {
     url: "https://www.youtube.com/watch?v=jiUGOI-YVLQ",
     note: "About four hours and forty minutes at Harwood, the night after the first closure hearing: 45 minutes of public comment (19 speakers), the finance director's and superintendent's budget update on zero, one, and two closures with the state's newest pupil count and threshold (1:13-3:14), and a discussion of buildings and long-term planning led by Langford Davidson and JB Weir (3:30-4:40). No votes on closures or buildings. The finance director's slides were posted with the agenda; this site uses only the figures said aloud. Quotes come from a transcript made from the automatic captions, with speakers matched by voice; board members are named, staff by role, and residents who spoke are not named.",
   },
+  meeting1207: {
+    title: "HUUSD Building Use & Visioning Committee, December 7, 2026 (public recording)",
+    by: "HUUSD",
+    date: "2026-12-07",
+    kind: "district",
+    url: "https://www.youtube.com/watch?v=n4pwmtgK8ec",
+    note: "About three hours on Zoom, chaired by Langford Davidson, with other board members, the finance director, two district administrators, and the district's buildings and grounds representative: a vote on the Cabot building, a scope for architects, grades 7-8 at Harwood, grades 5-6, Crossett Brook, and Pre-K (0:00-2:13), then 11 public comments. Power and internet outages interrupted it twice. Quotes come from a transcript made with a local speech-to-text model, because the video had no captions yet, with speakers matched by voice; board members are named, staff by role, and residents who spoke are not named.",
+  },
   meeting1203: {
     title: "HUUSD closure hearing, Fayston, December 3, 2026 (public recording)",
     by: "HUUSD",
@@ -225,7 +233,7 @@ export const SOURCES = {
     date: "2026-10-30",
     kind: "district",
     url: "https://drive.google.com/drive/folders/1kbyn-otsGNQwtlcOErfvSZ2CCgns0UyG",
-    note: "Linked from the November 2 committee agenda. Four of the five give end dates between April and June 2027 (one says October 2027 may be needed); the fifth says 4 to 9 months. None gives a year a new school could open; a bond vote, design, and permits would come after the study.",
+    note: "Linked from the November 2 committee agenda. Four of the five give end dates between April and June 2027 (one says October 2027 may be needed); the fifth says 4 to 9 months. None gives a year a new school could open; a bond vote, design, and permits would come after the study. On December 7 the Building Use & Visioning Committee voted to recommend that the board not go ahead with the study and thank the five firms; its chair suggested asking the same firms to reprice a new scope for Crossett Brook.",
   },
   sep23: {
     title: "FY28 Budget Development & Early Projections",
@@ -256,7 +264,7 @@ export const SOURCES = {
     date: "2026-09-17",
     kind: "district",
     url: "https://docs.google.com/document/d/1FYPSMr9oWSv-nol1rTo5CtaPnTgG7Tua/edit",
-    note: "Study of consolidating Fayston, Moretown, Waitsfield, and Warren into one PK-6 school at 193 Home Farm Way, Waitsfield. Proposals due October 30, 2026.",
+    note: "Study of consolidating Fayston, Moretown, Waitsfield, and Warren into one PK-6 school at 193 Home Farm Way, Waitsfield. Proposals due October 30, 2026. On December 7 the Building Use & Visioning Committee voted to recommend not going ahead with it.",
   },
   busRoutes: {
     title: "HUUSD bus routes, effective 09/28/2026",

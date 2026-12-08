@@ -442,6 +442,63 @@ export const MEETING_1201 = {
     "About 56 people spoke, in person and on Zoom, for 90 seconds to two minutes each; most were from Moretown, with others from Fayston, Warren, Waitsfield, and Duxbury (some of them families whose children attend Moretown by choice), and a Moretown legislator. Nearly every speaker asked the board to keep Moretown open, and many asked it to model \"Option C,\" put forward by a new residents' group, the Harwood Sustainable Schools Alliance: close one valley school instead of two, keep Moretown, Waitsfield, and Warren as Pre-K to 6 schools with grades 5-6 in the valley, and look later at bringing Waterbury's elementary school into Crossett Brook. The group said nearly 500 people had asked to see it modeled and that its own figures, using mixed-grade classes, come in under the threshold (not seen by this site); it said it would campaign against the budget if the board does not put Option C forward and for it if the board does, and several other speakers said they would vote no. Speakers cited Moretown's growing enrollment, its outdoor (ECO) program, lower home prices, long bus rides from the edges of Moretown, after-school child care at the school, children who would change schools four times in five years, research on consolidation, the time needed to set up new classrooms over the summer, and the new figures showing no FY28 penalty with one closure, as a reason to slow down while the Legislature revisits the threshold. Several questioned why members changed their votes on November 18, citing remarks about Waitsfield's economy. A Warren resident read from the principals' letter supporting Pre-K to 4, 5-6, and 7-12 and urged the board to stay its course.",
 };
 
+// The Building Use & Visioning Committee, December 7, 2026, on Zoom. Quotes from the committee's discussion
+// (sources/2026-12-07-committee-meeting/meeting-transcript.txt, which leaves out public comment), checked by
+// test/decision.test.mjs. Board members are named with their town; staff by role.
+export const MEETING_1207 = {
+  src: ref("meeting1207", "transcript of the recording"),
+  groups: [
+    {
+      id: "scope",
+      title: "The Cabot building, and a scope for architects",
+      items: [
+        { who: "Langford Davidson (Fayston), the committee chair, opening", at: "0:01:41", text: "here's what we're not doing tonight we are not deciding which schools close that belongs to the full board on December 16th and January 6th" },
+        { who: "Pam Eaton (Waterbury), moving the motion the committee passed", at: "0:06:41", text: "I would like to move that this committee recommend to the full board that the district not proceed with the feasibility study of the ... building at 193 home farm way" },
+        { who: "Theo Hanna (Waterbury)", at: "0:07:39", text: "i think we are not ready yet to fall on one valley elementary site versus multiple valley elementary sites" },
+        { who: "Caitlin Lovegrove (Moretown)", at: "0:19:34", text: "I don't think we can ask for a scope beyond ... Crossett Brook before we make a decision on the long-term plan and to do that we need to vote in January 6th" },
+        { who: "Caitlin Lovegrove (Moretown), on the Crossett Brook scope", at: "0:25:07", text: "in that scope, can we ask for a phased approach?" },
+        { who: "The finance director", at: "0:27:59", text: "reaching out to Truex Collins see what work has been done and what would need to be done in the future just kind of get a ballpark estimate" },
+        { who: "Langford Davidson (Fayston), on why an architect is needed", at: "0:30:49", text: "So Truex did tell us how much space we needed but they didn't tell us actually how to do it or where to do it" },
+      ],
+    },
+    {
+      id: "grades",
+      title: "Grades 7-8 at Harwood, grades 5-6, and Crossett Brook",
+      items: [
+        { who: "A district administrator, on the merged middle school at Harwood", at: "0:42:01", text: "they have said they can make it work with 250 some odd middle schoolers with their schedule and with their space." },
+        { who: "The same administrator", at: "0:45:06", text: "instead of having two middle school teams, there would be three. And it would be slightly bigger classes is how it works out." },
+        { who: "Langford Davidson (Fayston)", at: "1:09:38", text: "I think it's safe to agree that Crossett Brook will be the pre-K, pre-K through six for Waterbury, Duxbury, and depending on the vote on January 6th, North Moretown" },
+        { who: "Langford Davidson (Fayston), his own figures", at: "1:17:38", text: "it'd be about 535 students. ... when you include staff it comes up to closer to 605 and the wastewater is ranked at 621" },
+        { who: "A district administrator", at: "1:22:49", text: "any modeling that we do for five years in the future, we have to make sure that we're not using the number of kids that we have now." },
+        { who: "Macon Phillips (Warren), on his own plan", at: "1:00:15", text: "my plan does put Valley five and six in two locations. The first would be Crossett and the other would be Warren." },
+        { who: "Macon Phillips (Warren)", at: "1:00:15", text: "this would mean in two years we go from seven buildings in our district to four." },
+        { who: "Steve Rosenberg (Moretown), on another plan", at: "1:11:31", text: "the plan is to close Fayston for the next school year and close Moretown for the year after that." },
+        { who: "Steve Rosenberg (Moretown)", at: "1:12:15", text: "I like the idea because it literally buys us time to make more informed decisions." },
+        { who: "A district administrator", at: "1:29:58", text: "Our hope, Pam, is to have five, six students in our district have a common schedule and experience." },
+        { who: "Caitlin Lovegrove (Moretown)", at: "1:31:00", text: "We're gonna go to all to five, six, and then we're gonna go back to K through six in a couple of years. That just feels maybe not the best pedagogy." },
+        { who: "Ashley Woods (Warren), the board chair", at: "1:31:57", text: "I think that is the goal, to switch gears for some years, two years possibly, to then switch back." },
+        { who: "Cindy Senning (Duxbury), on grades 5-6 back in the valley", at: "1:49:30", text: "I wouldn't see them going back to a straight elementary school style schedule." },
+        { who: "A district administrator, on buses", at: "1:16:02", text: "So I'd say there's actually a narrower band of age groups in the secondary buses than there are on the elementary buses currently." },
+        { who: "A district administrator", at: "1:45:22", text: "we're waiting for you all to tell us what the plan is to be honest with you" },
+      ],
+    },
+    {
+      id: "prek",
+      title: "Pre-K",
+      items: [
+        { who: "Langford Davidson (Fayston)", at: "1:51:26", text: "if we lose our pre-k hub at Moretown what does the landscape look like for pre-k in the district" },
+        { who: "A district administrator", at: "1:53:00", text: "there was not a wait list for Brookside's preschool this year. It was the first time since I've worked there in 20 years that they did not have to run a lottery at Brookside for preschool." },
+        { who: "JB Weir (Waitsfield), on the local child care providers", at: "1:53:42", text: "all of them are prepared to collaborate and pivot as decisions are finalized" },
+        { who: "Pam Eaton (Waterbury)", at: "2:01:43", text: "this is one that we just need to put a pin in until we can actually come up with more and see what our options are" },
+        { who: "Steve Rosenberg (Moretown)", at: "2:05:47", text: "with pre-K we're looking at possible loss of seats and I think that's very concerning." },
+        { who: "Emily Dolloff (Duxbury)", at: "2:03:54", text: "we can't really make further decisions or recommendations until January 6th, when we have an idea of buildings that may or may not be in use." },
+      ],
+    },
+  ],
+  publicComment:
+    "Eleven people spoke in about 50 minutes, on Zoom; three more did not get a turn, and a board member offered them the first turns next time. Several asked the board to slow down, hold the community input sessions it had planned in June, and finish a five-year plan before voting on closures; one said no five-year plan could be found in the minutes, and a board member answered that the committee is trying to form one. Others raised: long bus rides (up to an hour and a half each way from the far ends of the valley, one said) and being honest with parents that younger and older students cannot be kept fully apart on them; research cited against a standalone grades 5-6 school and against larger schools (speakers' citations, not checked); keeping three valley schools with grades 5-6 in the valley (\"Option C\"), with a speaker's figure that births in Moretown doubled from 2009 to 2024 (not checked); Pre-K wraparound care, which private providers run in school buildings, including Moretown's, and long child care wait lists; a Harwood teacher's plea to put Harwood's bond first and not tie it to expanding a valley school after closures; moving Crossett Brook's 5th and 6th graders to Brookside next year so Crossett Brook can be renovated empty, or moving Brookside into Crossett Brook for FY29 with only one valley closure; the order of the steps (one speaker said putting every 5th and 6th grader at Crossett Brook makes the Brookside move harder); Warren as Pre-K to 3 and Waitsfield as grades 4-6 with Pre-K (raised on December 2 too; the chair asked for it by email); hiring a consultant experienced in school consolidation; and a report, from legislators' emails, that S.220 is being discussed again and that a state senator plans to introduce a bill when the session opens on January 6 (not on the record).",
+};
+
 // The second closure hearing, December 3, 2026, at Fayston Elementary. Quotes from the administration's and the board's
 // parts of the recording (sources/2026-12-03-closure-hearing/hearing-transcript.txt, which leaves out public comment),
 // checked by test/decision.test.mjs. The board member who ran public comment is not named on the recording.

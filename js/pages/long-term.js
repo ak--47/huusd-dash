@@ -213,7 +213,7 @@ export default {
         { id: "said", title: "What board members said on December 2", intro: "The board's first long discussion of buildings and the long term, after the budget update." },
         quotes("long-term"),
         fold("Two or three valley schools: more of the discussion", quotes("valley")),
-        h("p", {}, h("a", { class: "wonk-btn", href: "#/meetings?at=m-1203" }, "The December 3 hearing"), " ", h("a", { class: "wonk-btn", href: "#/meetings?at=m-1202" }, "The whole December 2 meeting"))
+        h("p", {}, h("a", { class: "wonk-btn", href: "#/meetings?at=m-1207" }, "The December 7 committee meeting"), " ", h("a", { class: "wonk-btn", href: "#/meetings?at=m-1203" }, "The December 3 hearing"), " ", h("a", { class: "wonk-btn", href: "#/meetings?at=m-1202" }, "The whole December 2 meeting"))
       )
     );
   },
