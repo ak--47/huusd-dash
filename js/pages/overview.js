@@ -56,6 +56,15 @@ export default {
           h(
             "li",
             {},
+            h("strong", {}, "December 7, the buildings committee: "),
+            "the Building Use & Visioning Committee voted to recommend dropping the study of the Cabot building in Waitsfield as a single valley school, and to draft a scope for architects on readying Crossett Brook as a Pre-K to 6 school for Waterbury and Duxbury; anything about valley buildings waits until after January 6. Members agreed, without a vote, that Crossett Brook would in the end take Brookside's children. The administration says all of Crossett Brook's and Harwood's 7th and 8th graders fit at Harwood, and is to report on where Moretown's Pre-K children could go. No votes on closures. ",
+            cite(ref("meeting1207", "0:06-0:39, 1:09-1:19")),
+            " ",
+            h("a", { href: "#/meetings?at=m-1207" }, "What was said")
+          ),
+          h(
+            "li",
+            {},
             h("strong", {}, "December 3, the second hearing: "),
             "30 people spoke in Fayston. Some asked the board to close only one school, keep all four, or take another year to plan; others, including Fayston parents, asked it to close two schools at once so children change schools only once. The administration repeated the December 2 figures; there was no vote. ",
             h("a", { href: "#/meetings?at=m-1203" }, "What was said"),
@@ -129,14 +138,14 @@ export default {
             "li",
             {},
             h("strong", {}, "Next: "),
-            "the third hearing is Monday, December 14 at Brookside in Waterbury, 6 PM. The Building Use & Visioning Committee meets December 7 at 4:30 PM, on Zoom only, to continue the long-term planning discussion. On December 16, a first line-item budget and a vote to warn the closure votes; on January 6, a closure vote for each school, each needing two-thirds of the board's weighted vote. ",
+            "the committee chair said on December 7 that a public meeting split between Fayston and Moretown is set for Wednesday, December 9. The third hearing is Monday, December 14 at Brookside in Waterbury, 6 PM. On December 16, a first line-item budget and a vote to warn the closure votes; on January 6, a closure vote for each school, each needing two-thirds of the board's weighted vote. ",
             cite(ref("meeting1201", "chair's opening, 0:08")),
             " ",
             cite(ref("meeting1202", "1:45-1:46 and 4:36")),
             " ",
-            cite(ref("meeting1203", "3:15:54"))
+            cite(ref("meeting1207", "3:02:01"))
           ),
-          h("li", {}, h("strong", {}, "Still open: "), "bus routes and ride times, especially for valley 5th and 6th graders; whether and when grades 5 and 6 return to the valley; Brookside's future; and a long-term plan for the buildings, which several board members asked for on December 2. ", h("a", { href: "#/long-term" }, "The long-term picture"))
+          h("li", {}, h("strong", {}, "Still open: "), "bus routes and ride times, especially for valley 5th and 6th graders; whether and when grades 5 and 6 return to the valley; Pre-K for Moretown's children if Moretown closes; what readying Crossett Brook for Brookside's children would cost; and a long-term plan for the buildings, which the committee began on December 7 and has not finished. ", h("a", { href: "#/long-term" }, "The long-term picture"))
         ),
         h(
           "div",
@@ -269,6 +278,7 @@ export default {
         h(
           "ul",
           { class: "prose" },
+          h("li", {}, h("a", { href: "#/meetings?at=m-1207" }, "December 7"), ": Building Use & Visioning Committee, the long term"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1203" }, "December 3"), ": second closure hearing, in Fayston"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1202" }, "December 2"), ": board meeting, budget update and the long term"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1201" }, "December 1"), ": first closure hearing, in Moretown, with updated figures"),

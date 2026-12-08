@@ -11,7 +11,7 @@ export const LOCATIONS = {
     WES: { lat: 44.19438, lon: -72.819349, address: "3951 Main Street, Waitsfield" },
     FES: { lat: 44.179191, lon: -72.884179, address: "782 German Flats Road, Fayston" },
     WRN: { lat: 44.116433, lon: -72.852699, address: "293 School Road, Warren" },
-    NEW: { lat: 44.2271003, lon: -72.7903531, address: "193 Home Farm Way, Waitsfield (Cabot Creamery building; feasibility study site)" },
+    NEW: { lat: 44.2271003, lon: -72.7903531, address: "193 Home Farm Way, Waitsfield (Cabot Creamery building; site of a feasibility study a board committee recommended dropping on December 7)" },
   },
   // Village centers (USGS GNIS); Fayston has no village center, so its town office is used.
   towns: {
