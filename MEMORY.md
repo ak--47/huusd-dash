@@ -6,6 +6,10 @@ What changed, when, and why, newest first, so any person or AI session can pick 
 
 ## Changelog
 
+## 2026-12-08: December 7 committee promoted to live
+
+- At the owner's request ("does not need a staging round"), #58 was merged into staging and PR #59 promoted it (with #57) to live after the staging deploy passed. The live deploy passed; `staging:diff` shows nothing.
+
 ## 2026-12-08: the December 7 Building Use & Visioning Committee (to live without a staging round, at the owner's call)
 
 Input from the owner: a transcript of the committee's Zoom meeting (`~/tmp/HUUSD Building Use & Visioning Committee 2026-12-07 transcript.txt`; YouTube n4pwmtgK8ec; local Whisper with voice diarization). Owner's call: update the site, fix stale references, no staging review round.
