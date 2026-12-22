@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import { DISTRICT_TABLES, RECEIVING, PAIRS } from "../data/district-scenarios.js";
 import { ATTENDING, RESIDENTS_2026, PREK_2026, ENROLLMENT_FACTS } from "../data/enrollment.js";
-import { BUDGET, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS } from "../data/budget.js";
+import { BUDGET, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS, TAX_1216 } from "../data/budget.js";
 import { BOARD } from "../data/schools.js";
 import * as M from "../js/model/index.js";
 import * as V from "../js/model/vote.js";
@@ -69,28 +69,41 @@ test("Path A cuts and Path B savings add up to the printed totals", () => {
   assert.equal(ONE_CLOSURE.valley.amount + ONE_CLOSURE.middle.amount, ONE_CLOSURE.amount);
   assert.equal(ONE_CLOSURE.valley.fte + ONE_CLOSURE.middle.fte, ONE_CLOSURE.fte);
   const ls = BUDGET.scenarios.find((s) => s.id === "level-service").budget;
-  // two closures: slide 12's budget is level service less the savings, to the dollar (slide 14 prints $3,694,237)
+  // December 16 budgets are the level-service budget less the savings, to the dollar
   assert.equal(ls - PATH_B_SAVINGS.total - 1, BUDGET.scenarios.find((s) => s.id === "two-closures").budget);
-  // one closure: slide 9's budget is $80,000 higher than slide 8's savings imply
-  assert.equal(ls - ONE_CLOSURE.amount + 80000, BUDGET.scenarios.find((s) => s.id === "one-closure").budget);
+  assert.equal(ls - ONE_CLOSURE.amount, BUDGET.scenarios.find((s) => s.id === "one-closure").budget);
   assert.equal(BUDGET.october[0].budget - BUDGET.firstCut, BUDGET.fy27);
 });
 
-test("per-pupil line reproduces the district's December 2 figures", () => {
-  // level service: $475.93 over and a $1,242,230 penalty ("$1.2 million"), with the debt exclusion
+test("per-pupil line reproduces the district's December 16 figures", () => {
+  // level service: $581.75 over and a $1,513,923 penalty, with the debt exclusion (slide 7)
   const none = M.budget(M.PLAN_TODAY);
-  assert.ok(Math.abs(none.vsThreshold - 475.93) < 0.01, `no change ${none.vsThreshold}`);
-  assert.ok(Math.abs(none.penalty - 1242230) < 1);
-  assert.equal(M.TARGET, 1242230);
-  assert.ok(Math.abs(M.PUPILS - BUDGET.scenarios[0].penalty / BUDGET.scenarios[0].perPupilVsThreshold) < 0.01, "pupil count matches the penalty");
-  // two closures without the exclusion: $746.39 under
+  assert.ok(Math.abs(none.vsThreshold - 581.75) < 0.01, `no change ${none.vsThreshold}`);
+  assert.ok(Math.abs(none.penalty - 1513923) < 1);
+  assert.equal(M.TARGET, 1513923);
+  assert.ok(Math.abs(M.PUPILS - BUDGET.scenarios[0].penalty / BUDGET.scenarios[0].perPupilVsThreshold) < 0.02, "pupil count matches the penalty");
+  // two closures without the exclusion: $651.49 under (slide 9)
   const b = M.budget(M.pathB(["WES", "WRN"], 4), { basis: "strict" });
-  assert.ok(Math.abs(b.perPupil - (16746 - 746.39)) < 1, `Path B ${b.perPupil}`);
+  assert.ok(Math.abs(b.vsThreshold - -651.49) < 0.01, `Path B ${b.vsThreshold}`);
   assert.equal(b.penalty, 0);
-  // one closure without the exclusion: $148.41 under, less the $80,000 its budget adds ($30.65 a pupil)
+  // one closure without the exclusion: $82.47 under (slide 13)
   const one = M.budget(M.makePlan({ open: ["MES", "WES", "WRN"], msMerge: true }), { basis: "strict" });
-  assert.ok(Math.abs(one.vsThreshold + 80000 / M.PUPILS - -148.41) < 1, `one closure ${one.vsThreshold}`);
+  assert.ok(Math.abs(one.vsThreshold - -82.47) < 0.01, `one closure ${one.vsThreshold}`);
   assert.equal(one.penalty, 0);
+});
+
+test("tax rates by town: each change on a $250,000 home follows from the printed rates", () => {
+  for (const t of TAX_1216.towns)
+    for (const k of ["none", "one", "two"]) assert.ok(Math.abs((t[k] - t.fy27) * 2500 - t.per250[k]) <= 1.5, `${t.town} ${k}`);
+});
+
+test("margins written into the Options notes match the model", () => {
+  for (const o of M.OPTIONS)
+    for (const v of o.versions ?? [o])
+      for (const n of v.notes ?? []) {
+        const m = n.match(/That is \$([\d,]+) over the target on paper/);
+        if (m) assert.equal(Number(m[1].replaceAll(",", "")), -M.budget(v.plan ?? o.plan).gap, v.id);
+      }
 });
 
 test("valley savings: the district's one- and two-closure figures, estimates otherwise", () => {
@@ -247,13 +260,13 @@ test("draft roadmap: a new valley school in fall 2029 makes six schools for some
   assert.deepEqual(M.planAt(r, 2029).open, ["NEW"]);
 });
 
-test("strict basis: counting older bond payments raises the target by about $500,000", () => {
-  assert.equal(M.TARGET_STRICT, 1745981);
+test("strict basis: counting older bond payments raises the target by $484,908", () => {
+  assert.equal(M.TARGET_STRICT, 1998831);
   assert.equal(M.targetFor(), M.TARGET);
   assert.equal(M.targetFor({ basis: "strict" }), M.TARGET_STRICT);
   const none = M.budget(M.PLAN_TODAY, { basis: "strict" });
-  assert.ok(Math.abs(none.vsThreshold - (475.93 + 193)) < 0.01, `no change ${none.vsThreshold}`);
-  // since December 2, one closure with grades 5-6 in the valley meets both
+  assert.ok(Math.abs(none.vsThreshold - (581.75 + 186.33)) < 0.01, `no change ${none.vsThreshold}`);
+  // one closure with grades 5-6 in the valley meets both
   const k6 = M.makePlan({ msMerge: true, open: ["FES", "MES", "WRN"] });
   assert.ok(M.budget(k6).gap < 0);
   assert.ok(M.budget(k6, { basis: "strict" }).gap < 0);
@@ -267,7 +280,7 @@ test("strict basis: counting older bond payments raises the target by about $500
 test("FY29: the district's projections for its one- and two-closure plans only", () => {
   assert.equal(M.budget(M.pathB(["WES", "WRN"], 4)).fy29.id, "two");
   assert.equal(M.budget(M.makePlan({ msMerge: true, open: ["FES", "WES", "WRN"] })).fy29.id, "one");
-  assert.equal(M.budget(M.makePlan({ msMerge: true, open: ["FES", "WES", "WRN"] })).fy29.cutsNeeded, 2840139);
+  assert.equal(M.budget(M.makePlan({ msMerge: true, open: ["FES", "WES", "WRN"] })).fy29.cutsNeeded, 2030000);
   assert.equal(M.budget(M.pathB(["WES", "WRN"], 6)).fy29, null);
   assert.equal(M.budget(M.PLAN_TODAY).fy29, null);
   assert.equal(M.budget(M.makePlan({ msMerge: true, open: ["FES", "WES", "WRN"], valleyTop: 4 })).fy29, null);
@@ -370,8 +383,8 @@ test("option: one closure with Path B's grades, every version", () => {
     const w = want[v.id];
     assert.deepEqual(r.closed, [w.closed], v.id);
     assert.equal(r.budget.savings, 1939361 + 988158, v.id);
-    assert.equal(r.budget.gap, -1685289, v.id);
-    assert.equal(M.evaluate(v.plan ?? o.plan, { basis: "strict" }).budget.gap, -1181538, v.id);
+    assert.equal(r.budget.gap, -1413596, v.id);
+    assert.equal(M.evaluate(v.plan ?? o.plan, { basis: "strict" }).budget.gap, -928688, v.id);
     assert.equal(r.budget.upperBound, false, v.id);
     assert.equal(r.buildingsOpen, 6, v.id);
     assert.equal(r.moved.k12, w.moved, v.id);
@@ -389,7 +402,7 @@ test("merger with three smaller cuts: meets the target with no closure", () => {
   const o = M.OPTIONS.find((x) => x.id === "MS+cuts");
   const b = M.budget(o.plan);
   assert.equal(b.savings, 2638555);
-  assert.equal(b.gap, -1396325);
+  assert.equal(b.gap, -1124632);
   assert.equal(b.upperBound, false, "the district's December 1 merger figure with grades 5-6 kept in the valley");
   assert.equal(M.evaluate(o.plan).moved.k12, 130);
 });
@@ -533,8 +546,8 @@ test("option: three valley K-6 schools and a Pre-K center, every building kept",
   // the district's December 1 figures for one closure with grades 5-6 in the valley, less the center's building costs
   assert.equal(r.budget.savings, 2213440 - 196038);
   assert.equal(r.budget.upperBound, false);
-  assert.equal(Math.round(r.budget.gap), -775172);
-  assert.equal(Math.round(M.evaluate(o.plan, { basis: "strict" }).budget.gap), -271421);
+  assert.equal(Math.round(r.budget.gap), -503479);
+  assert.equal(Math.round(M.evaluate(o.plan, { basis: "strict" }).budget.gap), -18571);
   assert.equal(r.capacity.schools.find((s) => s.id === "FES").total, 190);
   assert.deepEqual(r.capacity.overConsultant, ["FES"]);
   assert.equal(r.moved.k12, 213);

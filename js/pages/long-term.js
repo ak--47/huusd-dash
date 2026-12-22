@@ -27,7 +27,7 @@ function measures() {
   const growth = (s) => `${s.growth < 0 ? "−" : "+"}${pct(Math.abs(s.growth), 2)}`;
   const f29 = BUDGET.fy29;
   return [
-    { head: "January 6 votes", cells: ["Both close", "Both close", "Fayston closes", "Fayston closes", "Neither closes"] },
+    { head: "January 6 votes", cells: ["Both close for fall 2027", "Both close for fall 2027", "Fayston closes", "Fayston closes; Moretown for fall 2028 passes, or comes back later", "None passes"] },
     { head: "Valley schools in fall 2027", cells: ["2", "2", "3", "3", "4"] },
     { head: "Valley schools in fall 2031", cells: ["2", "2, expanded", "3", "2", "4, unless closures return"] },
     { head: "Where valley 5th and 6th graders go", cells: ["Crossett Brook", "Crossett Brook, then back to the valley", "Their valley school", "Their valley school for one more year, then Crossett Brook", "Their valley school"] },
@@ -50,7 +50,7 @@ function measures() {
     {
       head: "FY29, by the district's projection",
       kind: "district",
-      cells: [`${money(-f29.twoClosures.perPupilVsThreshold, 2)} per pupil under`, "Under, before any new bond", `About ${moneyShort(f29.oneClosure.cutsNeeded)} more to cut, or a ${moneyShort(f29.oneClosure.penalty)} penalty`, "Under, once the second school closes", "Not projected: a larger gap than one closure's"],
+      cells: [`${money(-f29.twoClosures.perPupilVsThreshold, 2)} per pupil under`, "Under, before any new bond", `About ${moneyShort(f29.oneClosure.cutsNeeded)} more to cut, or a ${moneyShort(f29.oneClosure.penalty)} penalty`, "Not published: close to two closures', plus the cost of the extra year", "Not projected: a larger gap than one closure's"],
     },
     { head: "FY28 budget compared with this year's", kind: "district", cells: [growth(two), growth(two), growth(one), growth(one), `${growth(none)} (level service)`] },
     { head: "Positions cut in FY28", kind: "district", cells: [num(two.fte), num(two.fte), num(one.fte), `${num(one.fte)}, more in 2028`, "None, or about 13 if the middle schools merge"] },
@@ -164,12 +164,12 @@ export default {
         h(
           "p",
           {},
-          "How these were chosen: this site picked the five outcomes the public record points to most, as of the December 3 hearing, from the board's votes and options, the district's figures, and what board members, the administration, and residents have said. It is not a prediction, the order is not a ranking, and none is a district plan; the board has adopted no long-term plan. Figures marked as the district's are shown as published. Counts of students changing schools are our calculation from the district's tables. The district has projected nothing past FY29, so later years are our reading of the record."
+          "How these were chosen: this site picked the five outcomes the public record points to most, as of the December 16 board meeting, from the board's votes and options, the district's figures, and what board members, the administration, and residents have said. It is not a prediction, the order is not a ranking, and none is a district plan; the board has adopted no long-term plan. Figures marked as the district's are shown as published. Counts of students changing schools are our calculation from the district's tables. The district has projected nothing past FY29, so later years are our reading of the record."
         )
       ),
 
       section(
-        { id: "start", title: "What every outcome starts from", intro: "Facts from the district's figures, the December 2 board meeting, and the December 3 hearing." },
+        { id: "start", title: "What every outcome starts from", intro: "Facts from the district's figures and the meetings through December 16." },
         h("ul", { class: "prose lt-facts" }, STARTING_POINTS.map((f) => h("li", {}, h("strong", {}, `${f.head} `), f.text, " ", ...cites(f.refs))))
       ),
 
@@ -213,7 +213,7 @@ export default {
         { id: "said", title: "What board members said on December 2", intro: "The board's first long discussion of buildings and the long term, after the budget update." },
         quotes("long-term"),
         fold("Two or three valley schools: more of the discussion", quotes("valley")),
-        h("p", {}, h("a", { class: "wonk-btn", href: "#/meetings?at=m-1207" }, "The December 7 committee meeting"), " ", h("a", { class: "wonk-btn", href: "#/meetings?at=m-1203" }, "The December 3 hearing"), " ", h("a", { class: "wonk-btn", href: "#/meetings?at=m-1202" }, "The whole December 2 meeting"))
+        h("p", {}, h("a", { class: "wonk-btn", href: "#/meetings?at=m-1216" }, "The December 16 board meeting"), " ", h("a", { class: "wonk-btn", href: "#/meetings?at=m-1207" }, "The December 7 committee meeting"), " ", h("a", { class: "wonk-btn", href: "#/meetings?at=m-1203" }, "The December 3 hearing"), " ", h("a", { class: "wonk-btn", href: "#/meetings?at=m-1202" }, "The whole December 2 meeting"))
       )
     );
   },

@@ -751,8 +751,8 @@ export function buildControls({ state, onPlan, onPreset, onUndo, onClassSize, on
         h(
           "p",
           { class: "hint" },
-          "Both come from the district's figures as of December 2, which include the lower health insurance rates and the state's newer threshold. ",
-          cite(ref("meeting1202", "budget update, 3:11-3:13"))
+          "Both come from the district's figures as of December 16, which include the lower health insurance rates and the state's newer threshold. ",
+          cite(ref("deck1216", "slide 7"))
         )
       ),
       h(

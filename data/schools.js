@@ -21,7 +21,7 @@ export const BUILDINGS = {
   WES: "Waitsfield building",
   WRN: "Warren building",
   HU: "Harwood Union campus (Route 100)",
-  NEW: "Possible central valley building (the draft roadmap names no site; the feasibility study site was 193 Home Farm Way, Waitsfield; on December 7 a board committee recommended dropping that study)",
+  NEW: "Possible central valley building (the draft roadmap names no site; the feasibility study site was 193 Home Farm Way, Waitsfield; the board dropped that study on December 16)",
 };
 
 export const SCHOOLS = {
