@@ -6,6 +6,10 @@ What changed, when, and why, newest first, so any person or AI session can pick 
 
 ## Changelog
 
+## 2026-12-22: December 16 meeting promoted to live
+
+- At the owner's request, PR #62 promoted #61 (the December 16 board meeting) and #60 to live after the staging deploy passed.
+
 ## 2026-12-22: the December 16 board meeting (staging, then live at the owner's request)
 
 Input from the owner: a transcript (`~/Desktop/HUUSD Board Meeting 2026-12-16 transcript.txt`; YouTube 2HcWtG8iNu8; captions with voice matching). The owner asked for it to go from staging to live. No link to the slides was found (huusd.org blocks scripts), so the slides and the vote tally were read from video frames of the shared screen; typed copy in `sources/2026-12-16-board-meeting/`.
