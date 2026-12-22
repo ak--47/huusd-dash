@@ -136,13 +136,13 @@ test("November 18 roll calls: every member but the chair, weighted totals, and b
   const names = Object.values(BOARD.members).flat().filter((n) => n !== VOTES_1118.chair).sort();
   for (const m of VOTES_1118.motions) assert.deepEqual(Object.keys(m.votes).sort(), names, m.id);
   const mes = D.rollCall("MES");
-  assert.deepEqual(mes.count, { yes: 11, no: 2, notHeard: 0 });
+  assert.deepEqual(mes.count, { yes: 11, no: 2, notHeard: 0, abstain: 0 });
   assert.deepEqual([mes.yes, mes.no, mes.notHeard, mes.chair], [8000, 1280, 0, 720]);
   assert.equal(mes.yes + mes.no + mes.notHeard + mes.chair, 10000);
   assert.ok(mes.passes);
   assert.ok(mes.twoThirdsBoard, "80.00 is over two-thirds of the whole board");
   const fes = D.rollCall("FES");
-  assert.deepEqual(fes.count, { yes: 13, no: 0, notHeard: 0 });
+  assert.deepEqual(fes.count, { yes: 13, no: 0, notHeard: 0, abstain: 0 });
   assert.equal(fes.yes, 9280);
   assert.ok(fes.passes && fes.twoThirdsBoard);
 });
@@ -169,6 +169,27 @@ test("every December 3 hearing quote appears in the cached transcript, piece by 
       }
     }
   }
+});
+
+test("every December 16 quote and motion appears in the cached transcript, piece by piece", async () => {
+  const { MEETING_1216, VOTES_1216 } = await import("../data/decision.js");
+  const transcript = norm(readFileSync(new URL("../sources/2026-12-16-board-meeting/meeting-transcript.txt", import.meta.url), "utf8"));
+  for (const g of MEETING_1216.groups) {
+    for (const q of g.items) {
+      for (const piece of q.text.split("...").map((x) => norm(x)).filter(Boolean)) {
+        assert.ok(transcript.includes(piece), `not in the transcript (${q.who}): "${piece}"`);
+      }
+    }
+  }
+  for (const m of VOTES_1216.motions) assert.ok(transcript.includes(norm(m.text)), m.id);
+});
+
+test("December 16 roll calls match the tally sheet's weighted totals", async () => {
+  const { VOTES_1216 } = await import("../data/decision.js");
+  const names = Object.values(BOARD.members).flat().filter((n) => n !== VOTES_1216.chair).sort();
+  for (const m of VOTES_1216.motions) assert.deepEqual(Object.keys(m.votes).sort(), names, m.id);
+  const got = VOTES_1216.motions.map((m) => D.rollCall(m.id)).map((c) => [c.yes, c.no, c.abstain, c.chair, c.passes]);
+  assert.deepEqual(got, [[8000, 0, 1280, 720, true], [8000, 1280, 0, 720, true], [9280, 0, 0, 720, true]]);
 });
 
 test("every December 7 committee quote appears in the cached transcript, piece by piece", async () => {

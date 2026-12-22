@@ -442,6 +442,137 @@ export const MEETING_1201 = {
     "About 56 people spoke, in person and on Zoom, for 90 seconds to two minutes each; most were from Moretown, with others from Fayston, Warren, Waitsfield, and Duxbury (some of them families whose children attend Moretown by choice), and a Moretown legislator. Nearly every speaker asked the board to keep Moretown open, and many asked it to model \"Option C,\" put forward by a new residents' group, the Harwood Sustainable Schools Alliance: close one valley school instead of two, keep Moretown, Waitsfield, and Warren as Pre-K to 6 schools with grades 5-6 in the valley, and look later at bringing Waterbury's elementary school into Crossett Brook. The group said nearly 500 people had asked to see it modeled and that its own figures, using mixed-grade classes, come in under the threshold (not seen by this site); it said it would campaign against the budget if the board does not put Option C forward and for it if the board does, and several other speakers said they would vote no. Speakers cited Moretown's growing enrollment, its outdoor (ECO) program, lower home prices, long bus rides from the edges of Moretown, after-school child care at the school, children who would change schools four times in five years, research on consolidation, the time needed to set up new classrooms over the summer, and the new figures showing no FY28 penalty with one closure, as a reason to slow down while the Legislature revisits the threshold. Several questioned why members changed their votes on November 18, citing remarks about Waitsfield's economy. A Warren resident read from the principals' letter supporting Pre-K to 4, 5-6, and 7-12 and urged the board to stay its course.",
 };
 
+// December 16, 2026: three votes to give the formal public notice Article 6(E) requires, so the board can vote on the
+// closures on January 6. Each member's answer is from the tally sheet the chair showed on screen (5:07, 5:12, 5:24);
+// the chair is on the sheet and did not vote. Notice takes a majority of the weighted votes cast (the sheet's rule).
+export const VOTES_1216 = {
+  src: ref("meeting1216", "action items, 5:00-5:25"),
+  chair: "Ashley Woods",
+  motions: [
+    {
+      id: "FES-FY28",
+      school: "FES",
+      name: "Close Fayston in fall 2027",
+      at: "5:01:27",
+      by: "Langford Davidson",
+      second: "Karl Naden",
+      text: "I move the board authorizes the issuance of the formal public notice required",
+      votes: {
+        "Alexina Cather": "yes", "JB Weir": "yes", "Cindy Senning": "yes", "Macon Phillips": "yes",
+        "Pam Eaton": "yes", "Caitlin Lovegrove": "abstain", "Jillan Cantor-Sackett": "yes", "Emily Dolloff": "yes",
+        "Theo Hanna": "yes", "Langford Davidson": "yes", "Karl Naden": "yes", "Robert Dabrowski": "yes",
+        "Steve Rosenberg": "abstain",
+      },
+    },
+    {
+      id: "MES-FY28",
+      school: "MES",
+      name: "Close Moretown in fall 2027",
+      at: "5:09:05",
+      by: "Macon Phillips",
+      second: "Pam Eaton",
+      text: "schedule a vote on the proposed closure of Moretown Elementary School at the board's",
+      votes: {
+        "Alexina Cather": "yes", "JB Weir": "yes", "Cindy Senning": "yes", "Macon Phillips": "yes",
+        "Pam Eaton": "yes", "Caitlin Lovegrove": "no", "Jillan Cantor-Sackett": "yes", "Emily Dolloff": "yes",
+        "Theo Hanna": "yes", "Langford Davidson": "yes", "Karl Naden": "yes", "Robert Dabrowski": "yes",
+        "Steve Rosenberg": "no",
+      },
+    },
+    {
+      id: "MES-FY29",
+      school: "MES",
+      name: "Close Moretown in fall 2028 (the fallback)",
+      at: "5:12:08",
+      by: "Theo Hanna",
+      second: "Pam Eaton",
+      text: "schedule a vote on the proposed closure of Moretown Elementary School for FY29",
+      votes: {
+        "Alexina Cather": "yes", "JB Weir": "yes", "Cindy Senning": "yes", "Macon Phillips": "yes",
+        "Pam Eaton": "yes", "Caitlin Lovegrove": "yes", "Jillan Cantor-Sackett": "yes", "Emily Dolloff": "yes",
+        "Theo Hanna": "yes", "Langford Davidson": "yes", "Karl Naden": "yes", "Robert Dabrowski": "yes",
+        "Steve Rosenberg": "yes",
+      },
+    },
+  ],
+  announcedNote: "The chair announced the third vote as 86%; the tally sheet on screen shows every member called voting Yes, 92.80%.",
+};
+
+// The December 16, 2026 board meeting. Quotes from the board's part of the recording
+// (sources/2026-12-16-board-meeting/meeting-transcript.txt, which leaves out public comment), checked by
+// test/decision.test.mjs. Board members are named with their town; staff by role.
+export const MEETING_1216 = {
+  src: ref("meeting1216", "transcript of the recording"),
+  groups: [
+    {
+      id: "moretown",
+      title: "Where each member stood on Moretown",
+      items: [
+        { who: "Emily Dolloff (Duxbury)", at: "3:37:49", text: "My views on Moretown have not changed since the meeting on 1118." },
+        { who: "Karl Naden (Fayston)", at: "3:39:44", text: "By delaying, we may reduce churn in trauma this year, but we may also cause more drastic and wrenching changes down the line that cause more trauma." },
+        { who: "Steve Rosenberg (Moretown)", at: "3:42:38", text: "I'll be voting against closing Moretown for the coming year." },
+        { who: "Caitlin Lovegrove (Moretown)", at: "3:45:42", text: "the parents have said that they will support us if we provide a detailed plan and bring them along with us." },
+        { who: "Theo Hanna (Waterbury), who proposed the fallback", at: "3:48:07", text: "I am in favor of moving forward with a vote on Moretown for FY 29." },
+        { who: "Jillan Cantor-Sackett (Waterbury)", at: "3:52:18", text: "So I hope it's okay for me to say I am not decided." },
+        { who: "Pam Eaton (Waterbury)", at: "3:54:03", text: "Closing schools will not guarantee lower taxes, but closing schools still remains an important piece to rightsize our district" },
+        { who: "Robert Dabrowski (Waterbury)", at: "3:57:11", text: "My mind is open. I plan to reach out to Waterbury residents again" },
+        { who: "JB Weir (Waitsfield)", at: "3:59:43", text: "I came into this meeting hoping that we could only close one school this year because I want that time to plan and to do this right. ... the close to $4 million that we would be out of ... if we do a staggered closing, that really resonated with me." },
+        { who: "Langford Davidson (Fayston)", at: "4:03:24", text: "I'm ready to move Moretown forward and I'm not going to pretend that's easy, but I want everything I just said about prek young families in our buildings to come with it." },
+        { who: "Cindy Senning (Duxbury)", at: "4:07:18", text: "I see Moretown as one of the first two steps to moving towards this amazing district that I can envision." },
+        { who: "Macon Phillips (Warren)", at: "4:11:14", text: "Still, surviving next year is not the same as dealing with this reality head on." },
+        { who: "Alexina Cather (Waitsfield)", at: "4:14:59", text: "I remain open to continuing to learn more information" },
+      ],
+    },
+    {
+      id: "fayston",
+      title: "Where each member stood on Fayston",
+      items: [
+        { who: "Pam Eaton (Waterbury), on closing only Fayston this year", at: "4:16:57", text: "there's a level of unfairness in our school closure process" },
+        { who: "Robert Dabrowski (Waterbury)", at: "4:21:01", text: "no school comes out unscathed, including Brookside Primary in a town that I represent." },
+        { who: "Alexina Cather (Waitsfield), on Fayston and Moretown", at: "4:22:47", text: "I think any three school model should evaluate both those schools equally." },
+        { who: "JB Weir (Waitsfield), who apologized that the board did not tour Fayston", at: "4:24:03", text: "I think this board has a duty to the entire district based on the numbers that we've seen, the budget crisis that we face." },
+        { who: "Langford Davidson (Fayston), one of four requests", at: "4:26:31", text: "give Fayston families a real choice between Waitsfield and Warren based on actual road distance, not a straight line on a map." },
+        { who: "Cindy Senning (Duxbury)", at: "4:31:01", text: "We'll have two amazing amazing um uh elementary schools in the valley." },
+        { who: "Macon Phillips (Warren)", at: "4:33:59", text: "We're making this call without complete information and asking our neighbors to accept assumptions while we work flat out to answer open questions as fast as we can." },
+        { who: "Emily Dolloff (Duxbury)", at: "4:37:44", text: "there unfortunately is not a building configuration scenario where we could accommodate the number of students projected to need to be educated in that school." },
+        { who: "Karl Naden (Fayston)", at: "4:39:24", text: "The time has come to stop fighting that vision, stop prolonging the uncertainty for our amazing staff" },
+        { who: "Steve Rosenberg (Moretown)", at: "4:41:32", text: "But I can't in good conscience vote to close Fayston. So I'm stuck." },
+        { who: "Caitlin Lovegrove (Moretown)", at: "4:44:12", text: "there needs to be a reason for it. There needs to be something we're cutting for, not just to save money." },
+        { who: "Theo Hanna (Waterbury)", at: "4:46:40", text: "I really think it's in the best interest of the district to do a phased transition." },
+        { who: "Jillan Cantor-Sackett (Waterbury), on what she heard from Fayston parents", at: "4:52:34", text: "if you're going to do this, don't make it phased." },
+      ],
+    },
+    {
+      id: "money",
+      title: "The budget, taxes, and the cost of waiting",
+      items: [
+        { who: "The finance director, on the bus company's proposal", at: "1:20:57", text: "there would be no additional expenses whether we close one or two schools." },
+        { who: "The finance director, on closing one school now and one later", at: "1:20:57", text: "we're not going to achieve as much savings in that first year as to closing both schools." },
+        { who: "The finance director, on the same plan", at: "2:41:29", text: "if you roll it up it'll be over the $3 million. It's three almost close to $4 million." },
+        { who: "Steve Rosenberg (Moretown)", at: "1:49:21", text: "that extra cost is to me the cost of buying a year of time." },
+        { who: "Caitlin Lovegrove (Moretown)", at: "2:14:40", text: "regardless of whether we close one school or two schools next year ... our taxes will either go down or be pretty much flat." },
+        { who: "Robert Dabrowski (Waterbury)", at: "2:15:45", text: "Duxbury, even with a one uh school closure, their taxes potentially can go up" },
+        { who: "Langford Davidson (Fayston)", at: "2:47:57", text: "We've raised taxes every year for four years. It'd be great if we could level them" },
+        { who: "The finance director, on using this year's $10,613 yield again for FY29", at: "2:00:07", text: "I'm honestly going to be very surprised if it's 10,613 next year." },
+      ],
+    },
+    {
+      id: "next",
+      title: "The fallback vote, grades 5-6, and bonds",
+      items: [
+        { who: "Pam Eaton (Waterbury), on the fallback", at: "5:13:50", text: "this would give them the year but also force the closure." },
+        { who: "Macon Phillips (Warren), on the fallback, which he then supported", at: "5:12:58", text: "I am increasingly worried about the cost of an extra year" },
+        { who: "Macon Phillips (Warren), on a vote to send every 5th and 6th grader to Crossett Brook", at: "5:21:33", text: "I don't want to come into January 6 and be like, \"Hey, by the way, everybody cool with that?\" Cuz I'm not cool with it." },
+        { who: "The superintendent, on two valley schools with grades 5-6 elsewhere", at: "5:19:02", text: "unless the board moves forward, just to restate it with a one school valley option, construction would not be necessary." },
+        { who: "Alexina Cather (Waitsfield)", at: "5:22:29", text: "please stop saying that option B requires multiple bonds because we have not determined that yet." },
+        { who: "Steve Rosenberg (Moretown)", at: "4:41:32", text: "Are we going to know which option is cheaper by January 6? Maybe. Maybe not." },
+      ],
+    },
+  ],
+  publicComment:
+    "About 45 people spoke in 70 minutes, most for 90 seconds, in the room and on Zoom. Most asked the board to slow down, close only one school, or keep Moretown open; many said the new figures, with no FY28 penalty after one closure, give the board a year to make a long-term plan with residents. Four members of the Moretown select board presented a petition they said had more than 500 signatures from Moretown residents against closing the school. They said the town has \"no current interest\" in taking over the building, asked the district to keep about $185,000 a year for an empty school in its budget, and said the town would pursue \"every possible legal pathway\" if the board closes the school without community support. A Waterbury parent and former board member supported closing two schools now, citing class sizes that stay under 20 and the cost of drawn-out uncertainty; another Waterbury parent urged people to pass the budget. A Crossett Brook teacher said staff there would prefer grades 5-8 schools at both Crossett Brook and Harwood, or, second, a district-wide grades 5-6 school at Crossett Brook. Representatives of the teachers' union took no position on closures and asked the board to limit layoffs. Others raised Pre-K and after-school care, bus rides of an hour or more, the effect of several school changes on vulnerable children, whether a Crossett Brook that holds every 5th and 6th grader could still take Brookside, and Fayston's enrollment growth. One speaker announced a rally in Montpelier on January 6, 2 to 5 PM.",
+};
+
 // The Building Use & Visioning Committee, December 7, 2026, on Zoom. Quotes from the committee's discussion
 // (sources/2026-12-07-committee-meeting/meeting-transcript.txt, which leaves out public comment), checked by
 // test/decision.test.mjs. Board members are named with their town; staff by role.

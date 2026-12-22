@@ -1,7 +1,7 @@
 import { ref } from "./sources.js";
 
 // The long-term picture: five ways the next five years (fall 2027 to fall 2031, FY28 to FY32) could go, chosen by this
-// site from the whole public record as of December 7, 2026: what the board can vote on January 6, what the district
+// site from the whole public record as of December 16, 2026: what the board can vote on January 6, what the district
 // projects for FY29, and what board members, the administration, and residents have said about buildings, bonds, and
 // grades. None is a district plan, and the order is not a ranking. The district has projected nothing past FY29, so
 // anything later is this site's reading of the record. Next-fall counts (students changing schools, students attending
@@ -10,13 +10,15 @@ import { ref } from "./sources.js";
 const M = (loc) => ref("meeting1202", loc);
 const H = (loc) => ref("meeting1203", loc);
 const C = (loc) => ref("meeting1207", loc);
+const D = (loc) => ref("meeting1216", loc);
+const S = (loc) => ref("deck1216", loc);
 
 // Facts every outcome starts from.
 export const STARTING_POINTS = [
   {
     head: "Next year is covered with one closure or two; the year after only with two.",
-    text: "By the district's figures, closing one valley school (grades 5-6 kept in the valley) or two (grades 5-6 to Crossett Brook), with Crossett Brook's 7th and 8th graders moving to Harwood, both keep the FY28 budget under the state limit. For FY29 the district projects that one closure would need about $2.84 million more in cuts, or pay a penalty of about $2.68 million; two closures would stay under. The finance director repeated this at the December 3 hearing and called the FY29 figures assumptions.",
-    refs: [M("budget update, 2:11-2:45"), ref("deck1201", "slides 10 and 13"), H("0:18:58")],
+    text: "By the district's figures, closing one valley school (grades 5-6 kept in the valley) or two (grades 5-6 to Crossett Brook), with Crossett Brook's 7th and 8th graders moving to Harwood, both keep the FY28 budget under the state limit. For FY29 the district projected on December 16 that one closure would need about $2.03 million more in cuts, or pay a penalty of about $1.84 million; two closures would stay under by $56.77 per pupil, about $146,000. The finance director calls the figures a snapshot in time.",
+    refs: [S("slides 7-9, 13, and 14")],
   },
   {
     head: "The state limit keeps tightening, unless the state replaces it.",
@@ -25,8 +27,8 @@ export const STARTING_POINTS = [
   },
   {
     head: "New bonds count against the limit.",
-    text: "Payments on debt taken on through FY26 can reduce a penalty; payments on any new bond count in full. The finance director said about half of the district's current debt comes off the books in FY29 and FY30, which frees room in the budget but does not remove the penalty on new borrowing.",
-    refs: [ref("deck1201", "slide 7"), M("4:05-4:11"), H("0:18:58")],
+    text: "Payments on debt taken on through FY26 can reduce a penalty; payments on any new bond count in full. The district's debt payments fall from about $485,000 in FY28 to about $185,000 in FY29, which frees room in the budget but does not remove the penalty on new borrowing.",
+    refs: [ref("deck1201", "slide 7"), M("4:05-4:11"), D("2:09-2:10")],
   },
   {
     head: "Every building plan waits on the buildings themselves.",
@@ -35,13 +37,13 @@ export const STARTING_POINTS = [
   },
   {
     head: "Every closure, including Brookside's, takes the same steps.",
-    text: "Three public hearings, at least one in the school's town, ten days' notice, then two-thirds of the board's weighted vote. The board votes on each school separately, and on January 6 it can vote only on Moretown and Fayston, the two schools it advanced on November 18. Moving Crossett Brook's 7th and 8th graders to Harwood is a separate board decision.",
-    refs: [ref("aoa", "Article 6(E)"), ref("meeting1118", "action items, 4:50-4:57"), M("1:19:24"), M("3:44:06")],
+    text: "Three public hearings, at least one in the school's town, ten days' notice, then two-thirds of the board's weighted vote. The board votes on each school separately, and on January 6 it can vote only on Moretown and Fayston. Moving Crossett Brook's 7th and 8th graders to Harwood, and valley 5th and 6th graders to Crossett Brook, are separate board decisions.",
+    refs: [ref("aoa", "Article 6(E)"), ref("meeting1118", "action items, 4:50-4:57"), M("1:19:24"), M("3:44:06"), D("5:20:16")],
   },
   {
     head: "No long-term plan has been adopted.",
-    text: "On December 2 several board members called for a master plan, and the chair asked the Building Use & Visioning Committee for a clearer proposal. On December 7 the committee voted to recommend dropping the study of the Cabot building in Waitsfield as a single valley school, and to draft a scope for architects on readying Crossett Brook as a Pre-K to 6 school for Waterbury and Duxbury, for its next meeting; several members said nothing about valley buildings, one school or more, should be scoped before the January 6 votes. Members agreed without a vote that Crossett Brook would in the end take Brookside's children. A resident asked whether the board had voted on a five-year plan; none has been adopted. Many residents at both hearings and on December 7 asked for a long-term plan before a closure vote.",
-    refs: [M("4:16-4:40"), C("0:06-0:39"), C("1:09-1:19"), C("public comment"), H("public comment"), ref("meeting1201", "public comment")],
+    text: "On December 2 several board members called for a master plan, and the chair asked the Building Use & Visioning Committee for a clearer proposal. On December 7 the committee voted to recommend dropping the study of the Cabot building in Waitsfield as a single valley school, and to draft a scope for architects on readying Crossett Brook as a Pre-K to 6 school for Waterbury and Duxbury, for its next meeting; several members said nothing about valley buildings, one school or more, should be scoped before the January 6 votes. Members agreed without a vote that Crossett Brook would in the end take Brookside's children. On December 16 the board dropped the Cabot study, and the committee chair said the committee is outlining a five-year plan two ways, with and without a bond; none has been adopted. Many residents at both hearings and on December 7 asked for a long-term plan before a closure vote.",
+    refs: [M("4:16-4:40"), C("0:06-0:39"), C("1:09-1:19"), D("1:16:33"), C("public comment"), H("public comment"), ref("meeting1201", "public comment")],
   },
 ];
 
@@ -49,9 +51,9 @@ export const STARTING_POINTS = [
 export const DECISION_POINTS = [
   {
     when: "January 6, 2027",
-    what: "Closure votes on Moretown and Fayston, each needing two-thirds of the board's weighted vote.",
-    splits: "Both close: outcome 1 or 2. Fayston only: outcome 3 or 4. Neither: outcome 5. (Moretown alone is possible too; see below the outcomes.)",
-    refs: [ref("meeting1118", "5:09"), ref("aoa", "Article 6(E)")],
+    what: "Closure votes on Fayston for fall 2027, Moretown for fall 2027, and, as a fallback, Moretown for fall 2028, each needing two-thirds of the board's weighted vote.",
+    splits: "Both close in fall 2027: outcome 1 or 2. Fayston in 2027 and Moretown in 2028: outcome 4. Fayston only: outcome 3, or 4 later. Neither: outcome 5. (Moretown alone is possible too; see below the outcomes.)",
+    refs: [D("5:00-5:25"), ref("aoa", "Article 6(E)")],
   },
   {
     when: "March 2, 2027",
@@ -62,14 +64,14 @@ export const DECISION_POINTS = [
   {
     when: "Fall 2027 to March 2028",
     what: "The FY29 budget is built and goes to Town Meeting.",
-    splits: "With one closure, this is where the board finds about $2.84 million more in cuts (outcome 3), starts a second closure (outcome 4), or accepts a penalty.",
-    refs: [ref("deck1201", "slide 10")],
+    splits: "With one closure, this is where the board finds about $2.03 million more in cuts (outcome 3), starts a second closure (outcome 4), or accepts a penalty.",
+    refs: [S("slide 13")],
   },
   {
     when: "Any time after a building study",
     what: "Bond votes for Crossett Brook, valley additions, or a new valley school.",
-    splits: "A bond that passes and is built separates outcome 2 from outcome 1. None has been priced. On December 7 the Building Use & Visioning Committee began drafting a scope for Crossett Brook (for its next meeting, then the full board); a scope for the valley buildings waits until after January 6.",
-    refs: [M("4:16-4:40"), C("0:11-0:39")],
+    splits: "A bond that passes and is built separates outcome 2 from outcome 1. None has been priced. On December 7 the Building Use & Visioning Committee began drafting a scope for Crossett Brook (for its next meeting, then the full board); the valley buildings come next, and Harwood in a later round. On December 16 several members said a bond for Harwood should come first and that they want to avoid one in the valley.",
+    refs: [M("4:16-4:40"), C("0:11-0:39"), D("1:16:33 and 2:52-2:56")],
   },
   {
     when: "July 1, 2029",
@@ -107,8 +109,8 @@ export const OUTCOMES = [
     why: "This is the plan the board advanced on November 18 and the administration and every principal recommend. A renovation takes a year and a half to three years or more from planning, no study has been scoped yet, and any new bond counts against the limit, so five years could pass with no new building.",
     plan: "two",
     years: [
-      { kind: "close", when: "Fall 2027 (FY28)", text: "Moretown and Fayston close. The district's count by home address puts about 180 children at Waitsfield, 117 at Warren, and 380 at Brookside (some northern Moretown addresses are nearer Brookside). Valley 5th and 6th graders and Crossett Brook's 7th and 8th graders change buildings. 31 positions are cut, and the budget is $746.39 per pupil under the limit." },
-      { kind: "law", when: "Fall 2028 (FY29)", text: "Still under the limit by the district's projection, with a 2% budget increase." },
+      { kind: "close", when: "Fall 2027 (FY28)", text: "Moretown and Fayston close. The district's count by home address puts about 180 children at Waitsfield, 117 at Warren, and 380 at Brookside (some northern Moretown addresses are nearer Brookside). Valley 5th and 6th graders and Crossett Brook's 7th and 8th graders change buildings. 31 positions are cut, and the budget is $651.49 per pupil under the limit." },
+      { kind: "law", when: "Fall 2028 (FY29)", text: "Under the limit by $56.77 per pupil in the district's projection, about $146,000, once the cost of running the closed buildings ends." },
       { kind: "law", when: "2029 to 2031 (FY30-FY32)", text: "Act 73's formula is scheduled for July 2029; without it, the threshold keeps falling, and the district has not projected these years. Brookside and Harwood still need work, and any bond for them counts against the limit." },
     ],
     end: [
@@ -125,24 +127,27 @@ export const OUTCOMES = [
       wd: "Brookside, then Crossett Brook for 5-6; 7th and 8th grade at Harwood instead of Crossett Brook.",
     },
     for: [
-      "The only outcome the district shows staying under the limit in both FY28 and FY29.",
+      "The only outcome the district shows staying under the limit in both FY28 and FY29, though FY29 by $56.77 per pupil.",
       "Full-time nurses at both valley schools and at Crossett Brook, and every 5th and 6th grader in the district in one school; the administration and every principal recommend Pre-K to 4, 5-6, and 7-12.",
       "Children whose school closes change schools once. Fayston parents asked for exactly that at the December 3 hearing: close once, and send their children to a school likely to stay open.",
     ],
     against: [
       "The most students changing schools next fall, and the most attending five or more different schools (see the table).",
-      "Valley 5th and 6th graders ride to Duxbury on the Harwood buses; routes and ride times are not modeled yet. A Moretown board member said rides from the edge of Moretown could pass an hour, and December 3 speakers raised after-school activities and child care.",
+      "Valley 5th and 6th graders ride to Duxbury on the Harwood buses; routes and ride times are still to come, though the bus company said next year would cost no more. A Moretown board member said rides from the edge of Moretown could pass an hour, and December 3 speakers raised after-school activities and child care.",
       "Two towns lose their schools. The superintendent called two closures \"a larger change to families and students, the schools they're attending and the travel time.\"",
       "Waitsfield's about 180 is over the consultant's classroom capacity (174), though within the district's own classroom count; December 3 speakers asked whether nurses and specialists would be shared evenly between a larger Waitsfield and a smaller Warren.",
       "Moretown is one of the district's Pre-K sites, and a private provider runs wraparound child care in the building. On December 7 the committee had no plan yet for Moretown's Pre-K children; an administrator said Brookside had no Pre-K wait list this year, for the first time in 20 years, and the local providers say they are ready to adjust.",
     ],
     risks: [
-      "Each closure needs two-thirds of the weighted vote. On November 18 Moretown was advanced 11 to 2 (80 of 100 weighted points) and Fayston 13 to 0, but advancing took only a majority.",
+      "Each closure needs two-thirds of the weighted vote. On December 16 notice of the votes passed 11 to 2 for Moretown and 11 to 0 for Fayston with 2 abstaining (80 of 100 weighted points each), but notice took only a majority, and two members who voted for it said they were undecided or open on Moretown.",
+      "The Moretown select board said the town would pursue every legal path to stop a closure made without community support, and has no current interest in taking over the building.",
       "The March 2 budget vote, if residents who pledged to vote no follow through.",
+      "The FY29 margin is thin: a lower pupil count or a cost increase of about $146,000 would erase it.",
+      "Every 5th and 6th grader at Crossett Brook takes its own board vote, and a Warren member said on December 16 he does not support it.",
       "Enrollment keeps falling (about 500 fewer students since 2009-10); a December 3 speaker asked whether a shrinking Warren would lead to redrawn lines and another move.",
     ],
     signs: "Both closures pass on January 6, the budget passes on March 2, and no building study is set.",
-    refs: [ref("deck1118", "slide 7"), ref("deck1201", "slides 11-14"), ref("meeting1104", "principals' letter"), M("2:34:41"), M("2:00-2:05"), ref("meeting1118", "2:44:52"), ref("forum1116", "1:04:07"), H("0:00:00"), H("public comment"), C("1:51-2:06"), C("public comment")],
+    refs: [ref("deck1118", "slide 7"), S("slides 3, 9, and 14"), D("1:20:57"), D("5:00-5:25"), D("public comment"), ref("meeting1104", "principals' letter"), M("2:34:41"), M("2:00-2:05"), ref("meeting1118", "2:44:52"), ref("forum1116", "1:04:07"), H("0:00:00"), H("public comment"), C("1:51-2:06"), C("public comment")],
   },
   {
     id: "two-rebuild",
@@ -181,7 +186,7 @@ export const OUTCOMES = [
       "Brookside families would go through their own closure, hearings, and vote; a Waterbury board member said Brookside families would prefer programming and educational quality over the building.",
     ],
     risks: [
-      "If a bond fails or is delayed, this becomes outcome 1 for longer.",
+      "If a bond fails or is delayed, this becomes outcome 1 for longer. On December 16 several members said they want no valley bond; without construction, how grades 5-6 come back is open.",
       "The two-closure risks under outcome 1 apply first.",
       "The order matters: Crossett Brook would be renovated while it holds every 5th and 6th grader.",
     ],
@@ -189,17 +194,17 @@ export const OUTCOMES = [
       name: "A variation: put part of the savings back into services, and time the bond",
       short: "The same buildings and moves as above, with two choices added. This site sketched it from the district's figures and Act 169; no board member or the administration has proposed it, and the district has not priced it.",
       items: [
-        { kind: "derived", head: "Room under the limit.", text: "Two closures leave the FY28 budget $746.39 per pupil under the limit, about $1.95 million, and the FY29 projection $255.71 per pupil under, about $670,000 at this year's pupil count (our arithmetic). With one closure or none there is no such room in FY29." },
-        { kind: "estimate", head: "Spend some of it on services, sized to FY29.", text: "FY29 is the tighter year, and the threshold falls another point in FY30 (about $145 per pupil) unless the state replaces it, so a lasting add-back of about $400,000 to $500,000 a year would stay under the limit with a cushion. Items already raised on the record: activity buses so valley 5th to 8th graders can get home after school ($87,000 a year per added bus, a board member said); world language for grades 5-6; and intervention or specialist staff. Two closures save about $119,000 per position cut, so that is roughly three or four of the 31 positions back. Full-time nurses are already in the two-closure plan." },
+        { kind: "derived", head: "Room under the limit.", text: "Two closures leave the FY28 budget $651.49 per pupil under the limit, about $1.70 million, and the FY29 projection $56.77 per pupil under, about $146,000, or about $332,000 with older debt left out as state law allows (our arithmetic). With one closure or none there is no such room in FY29." },
+        { kind: "estimate", head: "Spend some of it on services, sized to FY29.", text: "FY29 is the tighter year, and the threshold falls another point in FY30 (about $145 per pupil) unless the state replaces it, so a lasting add-back could be only about $100,000 to $150,000 a year. (Before the December 16 projections this site put it at $400,000 to $500,000.) FY28's larger room could be used once instead: the finance director said savings could go into a reserve for buildings or programs. Items already raised on the record: activity buses so valley 5th to 8th graders can get home after school ($87,000 a year per added bus, a board member said); world language for grades 5-6; and intervention or specialist staff. Two closures save about $119,000 per position cut, so that is roughly one of the 31 positions back, or one bus. Full-time nurses are already in the two-closure plan." },
         { kind: "estimate", head: "Closed buildings as Pre-K and child care hubs.", text: "Run with the town, as two board members suggested on December 2, so a closed building keeps serving families without the district paying to operate it." },
         { kind: "estimate", head: "Time the bond.", text: "Payments on a new bond count against the limit, but Act 169 repeals the threshold on June 30, 2029. A bond whose first payments fall in FY30 or later might never count against it, and about half the district's current debt comes off in FY29 and FY30, so new payments could replace old ones and keep the tax rate roughly level." },
       ],
       against: [
         "The bond timing only helps if the Legislature passes the follow-up laws for Act 73's formula; if not, new payments count against a threshold of 113% to 112.5%.",
-        "The FY29 margin is the district's projection on a 2% budget increase, called an assumption; anything added back may have to be cut again if it shrinks.",
+        "The FY29 margin is a projection and has already shrunk once, from $255.71 to $56.77 per pupil; anything added back may have to be cut again if it shrinks further.",
         "Everything in outcome 1's and outcome 2's case against still applies: two towns lose their schools, and the most students change schools next fall.",
       ],
-      refs: [M("budget update, 2:11-2:45"), ref("deck1201", "slide 13"), ref("forum1116", "0:49:39"), H("public comment"), M("3:34-3:37"), M("4:05-4:11"), ref("act169", "Secs. 2, 7, 12, 16")],
+      refs: [S("slides 9 and 14"), D("2:42-2:43"), ref("forum1116", "0:49:39"), H("public comment"), M("3:34-3:37"), M("4:05-4:11"), ref("act169", "Secs. 2, 7, 12, 16")],
     },
     signs: "The Crossett Brook scope the committee began drafting on December 7 goes to architects, and a bond question goes on a ballot.",
     refs: [C("0:25:07"), C("1:17:38"), C("1:22:49"), C("1:31:00"), C("1:31:57"), M("3:44:06"), M("4:18:53"), M("4:09:33"), M("4:05-4:11"), M("3:39:28"), M("3:06-3:10"), M("3:57:22"), M("4:32-4:34"), ref("deck", "slide 25"), H("public comment")],
@@ -212,8 +217,8 @@ export const OUTCOMES = [
     why: "This is the residents' \"Option C,\" which many speakers asked for at both hearings and the December 2 meeting. The district priced it on December 1, and the superintendent said that if only one school closes, educationally all three should stay K-6. Fayston was advanced unanimously; a one-closure outcome needs Moretown to fall short of two-thirds.",
     plan: "one",
     years: [
-      { kind: "close", when: "Fall 2027 (FY28)", text: "Fayston closes; its children go to Waitsfield, the nearest open school. 21 positions are cut, and the budget is $148.41 per pupil under the limit. Crossett Brook keeps only Waterbury and Duxbury's 5th and 6th graders (about 121 to 130 students)." },
-      { kind: "law", when: "Fall 2028 (FY29)", text: "The district projects $1,044.06 per pupil over the limit: about $2.84 million more to cut, a penalty of about $2.68 million, or a change in state law. The finance director: \"In fiscal year 29, we have a cliff with one school closure.\"" },
+      { kind: "close", when: "Fall 2027 (FY28)", text: "Fayston closes; its children go to Waitsfield, the nearest open school. 21 positions are cut, and the budget is $82.47 per pupil under the limit ($245.96 with older debt left out, by the district's slide). Crossett Brook keeps only Waterbury and Duxbury's 5th and 6th graders (about 121 to 130 students)." },
+      { kind: "law", when: "Fall 2028 (FY29)", text: "The district projects $715.13 per pupil over the limit: about $2.03 million more to cut, a penalty of about $1.84 million, or a change in state law. The finance director on December 2: \"In fiscal year 29, we have a cliff with one school closure.\"" },
       { kind: "law", when: "2029 to 2031 (FY30-FY32)", text: "Act 73's formula is scheduled for July 2029; without it, more cuts each year. A partly empty Crossett Brook could be renovated for Brookside's children, a Waterbury board member suggested." },
     ],
     end: [
@@ -232,10 +237,10 @@ export const OUTCOMES = [
     for: [
       "Of the outcomes that close a school, the fewest children change schools, and no current student would attend five or more schools (our count); valley 5th and 6th graders stay in the valley.",
       "Under the limit in FY28 with 10 fewer positions cut than two closures (21 against 31), and no valley construction; a Moretown board member called that \"easier bond selling.\"",
-      "Many residents at both hearings said they would back a budget with one closure.",
+      "Many residents at the hearings and on December 16 said they would back a budget with one closure.",
     ],
     against: [
-      "The FY29 gap of about $2.84 million, by the district's projection, and the board dropped Path A's list of program cuts on November 4.",
+      "The FY29 gap of about $2.03 million, by the district's projection, and the board dropped Path A's list of program cuts on November 4.",
       "Specialists stay shared: a half-time nurse, music teacher, and librarian per valley school. A retired teacher at the December 3 hearing pointed to the many quarter- and half-time positions in the three-school staffing charts.",
       "Crossett Brook runs at about half its size, with its heating and staff costs.",
       "Fayston parents at the December 3 hearing worried their children could move again if a second school closes later (outcome 4).",
@@ -246,19 +251,19 @@ export const OUTCOMES = [
       "On December 2 a Fayston board member asked whether one closure would be \"kicking the can down the road\" and lead to the same meetings next year.",
     ],
     signs: "On January 6 Fayston closes and Moretown falls short of two-thirds; in fall 2027 the FY29 budget finds the cuts without another closure.",
-    refs: [ref("deck1201", "slides 8-10"), M("2:55:48"), M("2:00-2:05"), M("3:53:37"), M("3:58:47"), H("0:18:58"), ref("meeting1201", "public comment"), H("public comment"), ref("meeting1104", "Path A straw poll")],
+    refs: [ref("deck1201", "slides 8-10"), S("slides 8 and 13"), D("public comment"), M("2:55:48"), M("2:00-2:05"), M("3:53:37"), M("3:58:47"), H("0:18:58"), ref("meeting1201", "public comment"), H("public comment"), ref("meeting1104", "Path A straw poll")],
   },
   {
     id: "one-then-two",
     n: 4,
     name: "One closure now, a second a year later",
-    short: "Fayston closes in fall 2027, as in outcome 3. Facing the FY29 gap, the board starts a new closure process and closes a second valley school for fall 2028, and grades 5-6 move to Crossett Brook. From there, outcome 1 or 2.",
-    why: "Board members raised this on December 2, and a Fayston parent at the December 3 hearing called a second closure the most likely result of keeping three schools. On December 7 a Moretown board member described it as a plan of its own, closing Fayston next fall and Moretown the year after, to buy time; he asked for the cost of going from three valley schools to two a year later and said he would back it only if the numbers come in well. It also follows if the FY29 gap is closed neither by cuts nor by the Legislature.",
+    short: "Fayston closes in fall 2027, as in outcome 3, and a second valley school in fall 2028, when grades 5-6 move to Crossett Brook. The board can decide both on January 6: if closing Moretown in fall 2027 falls short, a fallback vote would close it a year later. Or it could start a new closure process next year. From there, outcome 1 or 2.",
+    why: "Board members raised this on December 2, and a Fayston parent at the December 3 hearing called a second closure the most likely result of keeping three schools. On December 7 a Moretown board member described it as a plan of its own, closing Fayston next fall and Moretown the year after, to buy time; he asked for the cost of going from three valley schools to two a year later and said he would back it only if the numbers come in well. On December 16 a Waterbury board member moved the fallback vote on Moretown for fall 2028, and all 13 members called agreed to put it on the January 6 agenda; several said they worry about its cost. It also follows if the FY29 gap is closed neither by cuts nor by the Legislature.",
     plan: "one",
     years: [
       { kind: "close", when: "Fall 2027 (FY28)", text: "Fayston closes, as in outcome 3." },
-      { kind: "close", when: "Fall 2027 to winter 2028", text: "Three new hearings and a two-thirds vote on a second school. Any valley school could be proposed; so far only Moretown has been advanced besides Fayston." },
-      { kind: "move", when: "Fall 2028 (FY29)", text: "The second school closes, and valley 5th and 6th graders move to Crossett Brook. The FY29 budget would then look like two closures' (under the limit by the district's projection)." },
+      { kind: "close", when: "January 6, or fall 2027 to winter 2028", text: "If the fallback vote passes on January 6, Moretown's closure for fall 2028 is already decided. If not: three new hearings and a two-thirds vote on a second school. Any valley school could be proposed then." },
+      { kind: "move", when: "Fall 2028 (FY29)", text: "The second school closes, and valley 5th and 6th graders move to Crossett Brook. The FY29 budget would then look more like two closures', plus moving costs and another year of running the building; the district has not published a figure." },
       { kind: "law", when: "2029 to 2031", text: "As in outcome 1 or 2." },
     ],
     end: [["Then as in outcome 1 or 2", ""]],
@@ -273,29 +278,32 @@ export const OUTCOMES = [
       "A year to plan bus routes, see what the Legislature does, and price the buildings before the second closure.",
       "If the threshold is eased for FY29, the second closure may not be needed (outcome 3).",
       "Under the limit in FY28.",
+      "With the fallback vote, families would know the second closure 18 months ahead, and the board would have a year to plan it.",
     ],
     against: [
+      "It costs more than closing two at once. The finance director said about $1.4 million less is saved in FY28 and put the full cost, with the FY29 gap and moving costs, at almost $4 million; members asked for it on paper on January 6.",
       "Some children change schools two years running. A Waterbury board member: \"If we close another school next year, we're adding an additional move.\"",
       "Two rounds of hearings and staff reductions, in two school years.",
       "Several December 3 speakers asked the board not to close their children's school twice.",
     ],
     risks: [
-      "A second closure process has to start soon after January 6 to take effect in fall 2028: three hearings, ten days' notice, and a two-thirds vote (our reading of the Articles' steps).",
-      "The FY29 budget is built while the second closure is still undecided.",
+      "Without the fallback vote, a second closure process has to start soon after January 6 to take effect in fall 2028: three hearings, ten days' notice, and a two-thirds vote (our reading of the Articles' steps).",
+      "Without the fallback vote, the FY29 budget is built while the second closure is still undecided.",
+      "With it, a member said, there will be a concerted effort to reverse it during the extra year.",
     ],
-    signs: "Fayston alone closes on January 6, and the FY29 budget talks in fall 2027 turn to another closure.",
-    refs: [C("1:11:31"), C("1:12:15"), M("4:14:36"), M("3:58:47"), ref("aoa", "Article 6(E)"), ref("deck1201", "slides 10 and 13"), H("public comment")],
+    signs: "On January 6 Fayston closes for fall 2027 and the fallback vote on Moretown passes; or Fayston alone closes, and the FY29 budget talks in fall 2027 turn to another closure.",
+    refs: [D("5:12-5:25"), D("2:39-2:41"), D("5:18:16"), S("slides 4 and 13-15"), C("1:11:31"), C("1:12:15"), M("4:14:36"), M("3:58:47"), ref("aoa", "Article 6(E)"), H("public comment")],
   },
   {
     id: "none",
     n: 5,
     name: "No school closes on January 6",
-    short: "Neither Moretown nor Fayston gets two-thirds of the board's weighted vote. All four valley schools stay open in fall 2027, and the board has to close a gap of about $1.24 million with other cuts, pay a penalty, or both. Merging the middle schools is a separate decision and could still go ahead.",
+    short: "Neither Moretown nor Fayston gets two-thirds of the board's weighted vote. All four valley schools stay open in fall 2027, and the board has to close a gap of about $1.51 million with other cuts, pay a penalty, or both. Merging the middle schools is a separate decision and could still go ahead.",
     why: "Each closure needs two-thirds of the weighted vote, a higher bar than the majority that advanced them. On November 16 the chair said that if the closures do not happen, the board has to \"revert to option A\", the program cuts it dropped on November 4.",
     plan: "none",
     years: [
-      { kind: "law", when: "Fall 2027 (FY28)", text: "$475.93 per pupil over the limit: a penalty of about $1.24 million, or cuts of that size from Path A's list (busing, special programming, Pre-K, staff, athletics, electives). By our arithmetic, merging the middle schools alone would save about $1.23 million, about $17,000 short, using the district's merger figure with grades 5-6 in the valley; the district priced that figure alongside one closure, not on its own." },
-      { kind: "law", when: "Fall 2028 (FY29)", text: "Not projected by the district. With one closure the gap is about $2.84 million, so with none it would be larger." },
+      { kind: "law", when: "Fall 2027 (FY28)", text: "$581.75 per pupil over the limit: a penalty of about $1.51 million, or cuts of that size from Path A's list (busing, special programming, Pre-K, staff, athletics, electives). By our arithmetic, merging the middle schools alone would save about $1.23 million, about $289,000 short, using the district's merger figure with grades 5-6 in the valley; the district priced that figure alongside one closure, not on its own." },
+      { kind: "law", when: "Fall 2028 (FY29)", text: "Not projected by the district. With one closure the gap is about $2.03 million, so with none it would be larger." },
       { kind: "close", when: "2028 to 2031", text: "Closures would likely come back to the board; any closure needs new hearings and a two-thirds vote." },
     ],
     end: [
@@ -316,16 +324,16 @@ export const OUTCOMES = [
       "Time for a long-term plan, bus routes, and the Legislature, which many residents at both hearings asked for.",
     ],
     against: [
-      "A penalty of about $1.24 million or cuts of that size in FY28, and a larger gap in FY29; the board voted unanimously on November 4 not to pursue Path A's cuts.",
-      "The highest spending growth: a level-service budget is 5.86% over this year's.",
+      "A penalty of about $1.51 million or cuts of that size in FY28, and a larger gap in FY29; the board voted unanimously on November 4 not to pursue Path A's cuts.",
+      "The highest spending growth: a level-service budget is 6.10% over this year's.",
       "Closures would likely return, so children could still change schools a year or two later.",
     ],
     risks: [
       "Program and staff cuts land in a few months: layoff notices are due by March 15.",
-      "The March 2 budget vote, with a penalty in the tax rate.",
+      "The March 2 budget vote, with a penalty in the tax rate: the district estimates $90 to $638 more a year on a $250,000 home, depending on the town.",
     ],
-    signs: "Neither closure reaches two-thirds on January 6.",
-    refs: [ref("forum1116", "1:38:11"), ref("meeting1104", "Path A straw poll"), M("budget update, 3:11-3:13"), M("1:28-1:47"), ref("deck1201", "slides 8 and 14")],
+    signs: "No closure vote reaches two-thirds on January 6.",
+    refs: [ref("forum1116", "1:38:11"), ref("meeting1104", "Path A straw poll"), S("slides 5, 7, and 10"), M("1:28-1:47"), ref("deck1201", "slide 8")],
   },
 ];
 

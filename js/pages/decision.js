@@ -1,4 +1,4 @@
-// The board's decision. First November 18: the roll-call votes that sent Moretown and Fayston to closure hearings,
+// The board's decision. First December 16: the three votes to give notice of the January 6 closure votes. Then November 18: the roll-call votes that sent Moretown and Fayston to closure hearings,
 // weighted by town, the hearing dates, and where each member stood. Then November 4: the board's own scores of the
 // six pairs of valley schools, the straw poll that followed, how each member's answer compares with their own score
 // sheet, the reasons given on the record, the two finalists side by side, and what happens next. Board members are
@@ -6,7 +6,7 @@
 
 import { h, money, num, dateLong } from "../ui/dom.js";
 import { cite, cites, fold, note, pageHead, schoolShort, section, status, tag } from "../ui/kit.js";
-import { CLASSROOM_1118, CLASSROOM_CHART, CRITERIA, FINALIST_FACTS, HEARINGS_1118, MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, ASKED_1104, SCORES, STRAW_POLL, VOTES_1118 } from "../../data/decision.js";
+import { CLASSROOM_1118, CLASSROOM_CHART, CRITERIA, FINALIST_FACTS, HEARINGS_1118, MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, ASKED_1104, MEETING_1216, SCORES, STRAW_POLL, VOTES_1118, VOTES_1216 } from "../../data/decision.js";
 import { FACILITIES } from "../../data/schools.js";
 import { TIMELINE, CLOSURE_PROCESS } from "../../data/timeline.js";
 import { ref } from "../../data/sources.js";
@@ -191,7 +191,7 @@ export default {
           {},
           finRow("Board members' scores", `${num(top.published)} points (${avg(top.total, membersN)} a member)`, `${num(second.published)} points (${avg(second.total, membersN)} a member)`, tag("district")),
           finRow("Schools that close", "Fayston and Moretown", "Fayston and Waitsfield"),
-          finRow("Savings", "$3.69M (December 1; the district's figure is the same for every pair)", "$3.69M", tag("district")),
+          finRow("Savings", "$3.69M (December 1 and 16; the district's figure is the same for every pair)", "$3.69M", tag("district")),
           finRow("Classrooms, fall 2027 by home address (November 18)", fall27(TOP, "rooms"), fall27(SECOND, "rooms"), cite(CLASSROOM_1118.src)),
           finRow("Classrooms, the administration's November 4 chart (Pre-K to 4, this year's students)", rooms(A, "pk4"), rooms(B, "pk4"), cite(CLASSROOM_CHART.src)),
           finRow("Classrooms, the administration's chart (Pre-K to 6)", rooms(A, "pk6"), rooms(B, "pk6"), cite(CLASSROOM_CHART.src)),
@@ -208,17 +208,18 @@ export default {
     // ---- November 18: the roll calls ----
     const calls = VOTES_1118.motions.map((m) => rollCall(m.id));
     const [mesCall, fesCall] = calls;
-    const word = { yes: "Yes", no: "No" };
+    const notices = VOTES_1216.motions.map((m) => rollCall(m.id));
+    const word = { yes: "Yes", no: "No", abstain: "Abstained" };
     const answer = (v) =>
       v === "chair" ? h("span", { class: "muted" }, "Not called (chair)") : v == null ? h("span", { class: "muted" }, "Not heard") : h("span", { class: `dc-vote dc-vote--${v}` }, word[v]);
     const flag = (name) => (VOTES_1118.unclear.includes(name) ? h("span", { class: "dc-flag", title: VOTES_1118.unclearNote }, " *") : null);
-    const rollTable = h(
+    const rollTableFor = (calls, caption, heading, flag) => h(
       "div",
       { class: "table-scroll" },
       h(
         "table",
         { class: "wonk-table dc-members dc-roll" },
-        h("caption", {}, "Each member's answer in the two roll calls, November 18"),
+        h("caption", {}, caption),
         h(
           "thead",
           {},
@@ -227,13 +228,13 @@ export default {
             {},
             h("th", { scope: "col" }, "Member"),
             h("th", { scope: "col", class: "num" }, "Vote weight"),
-            calls.map((c) => h("th", { scope: "col" }, `Send ${schoolShort(c.motion.school)} to hearings`))
+            calls.map((c) => h("th", { scope: "col" }, heading(c)))
           )
         ),
         h(
           "tbody",
           {},
-          mesCall.rows.map((r, i) =>
+          calls[0].rows.map((r, i) =>
             h(
               "tr",
               {},
@@ -245,6 +246,8 @@ export default {
         )
       )
     );
+    const rollTable = rollTableFor(calls, "Each member's answer in the two roll calls, November 18", (c) => `Send ${schoolShort(c.motion.school)} to hearings`, flag);
+    const noticeTable = rollTableFor(notices, "Each member's answer in the three roll calls, December 16", (c) => c.motion.name, () => null);
     const bar = (c) => {
       const seg = (cls, n, label) => (n ? h("span", { class: `dc-seg dc-seg--${cls}`, style: { width: `${(n / TOTAL) * 100}%` }, title: `${label}: ${pts(n)}` }) : null);
       return h(
@@ -253,20 +256,21 @@ export default {
         seg("yes", c.yes, "Yes"),
         seg("no", c.no, "No"),
         seg("unheard", c.notHeard, "Not heard"),
-        seg("chair", c.chair, "Chair, not called"),
+        seg("unheard", c.abstain, "Abstained"),
+        seg("chair", c.chair, "Chair, did not vote"),
         h("span", { class: "dc-mark", style: { left: "50%" } }),
         h("span", { class: "dc-mark dc-mark--dash", style: { left: `${(200 / 3).toFixed(2)}%` } })
       );
     };
-    const callCard = (c) =>
+    const callCard = (c, title = `Send ${schoolShort(c.motion.school)} to closure hearings`, src = VOTES_1118.src) =>
       h(
         "div",
         { class: "wonk-card dc-card" },
-        h("h3", {}, `Send ${schoolShort(c.motion.school)} to closure hearings`),
+        h("h3", {}, title),
         h("p", { class: "dc-big" }, `${c.count.yes} to ${c.count.no}`),
-        h("p", {}, `Passed. Weighted: ${pts(c.yes)} points Yes, ${pts(c.no)} No${c.notHeard ? `, ${pts(c.notHeard)} not heard` : ""}, ${pts(c.chair)} the chair's, not cast. Yes is ${share(c.yes, c.yes + c.no)} of the points cast. `, tag("derived")),
+        h("p", {}, `Passed. Weighted: ${pts(c.yes)} points Yes, ${pts(c.no)} No${c.abstain ? `, ${pts(c.abstain)} abstaining (${c.count.abstain} members)` : ""}${c.notHeard ? `, ${pts(c.notHeard)} not heard` : ""}, ${pts(c.chair)} the chair's, not cast. Yes is ${share(c.yes, c.yes + c.no)} of the points cast. `, tag("derived")),
         bar(c),
-        h("p", { class: "small muted" }, `Moved by ${c.motion.by}, seconded by ${c.motion.second}, ${c.motion.at}. `, cite(VOTES_1118.src))
+        h("p", { class: "small muted" }, `Moved by ${c.motion.by}, seconded by ${c.motion.second}, ${c.motion.at}. `, cite(src))
       );
     // the nine who chose Moretown + Warren in the November 4 straw poll, and how they voted on sending Moretown to hearings
     const pollMES = STRAW_POLL.votes.filter((v) => v.vote === SECOND).map((v) => ({ name: v.name, now: VOTES_1118.motions[0].votes[v.name] }));
@@ -276,29 +280,55 @@ export default {
     const names = (list) => list.map((n, i) => [i ? (i === list.length - 1 ? " and " : ", ") : "", n]);
 
     // ---- next steps ----
-    const upcoming = TIMELINE.filter((x) => x.date >= "2026-11-19" && x.date <= "2027-03-02");
+    const upcoming = TIMELINE.filter((x) => x.date >= "2026-12-17" && x.date <= "2027-03-02");
 
     el.append(
       pageHead({
-        kicker: "November 18, 2026 board meeting",
-        title: "The board sent Moretown and Fayston to closure hearings",
+        kicker: "December 16, 2026 board meeting",
+        title: "The board set January 6 votes on closing Fayston and Moretown",
         lede: [
-          `In two roll-call votes, the board advanced Moretown (${mesCall.count.yes} to ${mesCall.count.no}) and Fayston (${fesCall.count.yes} to ${fesCall.count.no}, unanimous) for possible closure. No other school was proposed, so Waitsfield and Warren are the valley schools that would stay open. This was not a vote to close: three public hearings come first, and the closure votes, a separate vote for each school and each needing two-thirds of the board's weighted vote, are set for January 6. `,
-          cite(VOTES_1118.src),
+          `After three public hearings, the board voted to give formal notice of three closure votes on January 6: Fayston for fall 2027, Moretown for fall 2027, and, as a fallback if that one fails, Moretown for fall 2028. No school has been closed. Each closure needs two-thirds of the board's weighted vote. `,
+          cite(VOTES_1216.src),
         ],
       }),
       note(
         "info",
         h("strong", {}, "Not a vote to close a school. "),
-        `The board's attorney advised that advancing a school to hearings takes a majority of the weighted votes cast. Closing it takes the hearings, ten days' notice of the vote, and two-thirds of the board. Only Moretown and Fayston can be voted on January 6. `,
-        cite(ref("meeting1118", "action items, 4:50-4:57")),
+        `Giving notice took a majority of the weighted votes cast. Closing a school takes the hearings, now held, ten days' notice of the vote, and two-thirds of the board. Only Moretown and Fayston can be voted on January 6. `,
+        cite(VOTES_1216.src),
         " ",
         cite(CLOSURE_PROCESS.src)
       ),
 
       section(
+        { id: "dec16", title: "How each member voted on December 16", intro: "Three roll calls, each on giving notice of a January 6 vote. Votes are weighted by town (2021 weights)." },
+        h("div", { class: "dc-findings" }, notices.map((c) => callCard(c, `Notice of a vote: ${c.motion.name[0].toLowerCase()}${c.motion.name.slice(1)}`, VOTES_1216.src))),
+        h("p", { class: "small muted" }, "Bars: green Yes, red No, gray abstaining or the chair's, not cast. The solid line marks half of the whole board's 100 points and the dashed line two-thirds."),
+        noticeTable,
+        h("p", { class: "small muted" }, "Read from the tally sheet shown on screen during the meeting. ", VOTES_1216.announcedNote, " ", cite(VOTES_1216.src)),
+        h(
+          "ul",
+          { class: "prose" },
+          h("li", {}, "The fallback: Theo Hanna moved it so that the board can still vote on closing Moretown a year later if the fall 2027 closure falls short. Several members who voted for it said they worry about the cost of an extra year, and asked the finance director to price it for January 6. ", cite(ref("meeting1216", "5:12-5:25"))),
+          h("li", {}, "The board can take the January 6 votes in any order; Macon Phillips asked to vote on Moretown first. ", cite(ref("meeting1216", "5:05:03"))),
+          h("li", {}, `A vote for notice is not a vote to close. Jillan Cantor-Sackett said she was undecided on Moretown and Robert Dabrowski said his mind is open; both voted for notice. For comparison only: the Yes votes on Moretown for fall 2027 were ${pts(notices[1].yes)} points, and two-thirds of the whole board is ${pts(need)}. `, tag("derived"), " ", h("a", { href: "#/vote" }, "Try the board vote simulator")),
+          h("li", {}, "Moving valley 5th and 6th graders to Crossett Brook, and 7th and 8th graders to Harwood, would take separate board votes, which do not need notice or hearings. Macon Phillips said he does not support sending every 5th and 6th grader to Crossett Brook. ", cite(ref("meeting1216", "5:19-5:22")))
+        )
+      ),
+
+      section(
+        { id: "said-1216", title: "Where each member stood on December 16", intro: "Each member spoke about the hearings, then Moretown, then Fayston. The chair did not take a position. In their own words:" },
+        h(
+          "div",
+          { class: "meeting" },
+          MEETING_1216.groups.slice(0, 2).map((g) => fold(g.title, h("ul", { class: "quotes" }, g.items.map((q) => h("li", {}, h("blockquote", {}, `“${q.text}”`), h("p", { class: "who" }, `${q.who}, ${q.at}`)))))),
+          h("p", { class: "small" }, cite(MEETING_1216.src), " ", h("a", { href: "#/meetings?at=m-1216" }, "More from December 16: the budget, taxes, and the fallback vote"))
+        )
+      ),
+
+      section(
         { id: "nov18", title: "How each member voted on November 18", intro: "Each member answered aloud in a roll call. Votes are weighted by town (2021 weights)." },
-        h("div", { class: "dc-findings" }, calls.map(callCard)),
+        h("div", { class: "dc-findings" }, calls.map((c) => callCard(c))),
         h("p", { class: "small muted" }, "Bars: green Yes, red No, gray the chair's, not cast. The solid line marks half of the whole board's 100 points and the dashed line two-thirds; the motions needed a majority of the points cast, which the cards give."),
         rollTable,
         h("p", { class: "small muted" }, "* ", VOTES_1118.unclearNote, " ", cite(VOTES_1118.src)),
@@ -311,7 +341,7 @@ export default {
       ),
 
       section(
-        { id: "hearings", title: "The three hearings", intro: "Set by voice vote after the closure motions. Each starts at 6:00 PM." },
+        { id: "hearings", title: "The three hearings", intro: "Held on December 1, 3, and 14." },
         h(
           "ol",
           { class: "timeline" },
@@ -325,11 +355,11 @@ export default {
           )
         ),
         h("p", { class: "small" }, HEARINGS_1118.note, " ", cite(HEARINGS_1118.src)),
-        h("p", {}, "After the hearings, on December 16, the board would vote to warn the closure votes for January 6. ", cite(ref("meeting1118", "5:05-5:07")))
+        h("p", {}, "At the Waterbury hearing, Robert Dabrowski counted 29 speakers for closing one school (Option C), 24 for closing two, and 2 against closing any; he said most were from outside Waterbury. About 30 people from Waterbury wrote to him, he said, about three quarters of them for closing two. These are his counts, not checked by this site. ", cite(ref("meeting1216", "3:57:11")))
       ),
 
       section(
-        { id: "said-1118", title: "Where each member stood", intro: "Before the votes, each member spoke in three rounds: what the evidence shows, the trade-offs, and where to go from here. From the third round, in their own words:" },
+        { id: "said-1118", title: "Where each member stood on November 18", intro: "Before the votes, each member spoke in three rounds: what the evidence shows, the trade-offs, and where to go from here. From the third round, in their own words:" },
         h(
           "div",
           { class: "meeting" },

@@ -6,6 +6,16 @@ What changed, when, and why, newest first, so any person or AI session can pick 
 
 ## Changelog
 
+## 2026-12-22: the December 16 board meeting (staging, then live at the owner's request)
+
+Input from the owner: a transcript (`~/Desktop/HUUSD Board Meeting 2026-12-16 transcript.txt`; YouTube 2HcWtG8iNu8; captions with voice matching). The owner asked for it to go from staging to live. No link to the slides was found (huusd.org blocks scripts), so the slides and the vote tally were read from video frames of the shared screen; typed copy in `sources/2026-12-16-board-meeting/`.
+
+- **Votes:** notice of three January 6 votes: Fayston FY28 (11 yes, Lovegrove and Rosenberg abstaining), Moretown FY28 (11 to 2, same two no), and Hanna's fallback, Moretown FY29 (13 to 0; the chair said 86%, the sheet shows 92.80%). Cabot study dropped. Teachers' contract extended through June 30, 2029. Cantor-Sackett undecided and Dabrowski open on Moretown; Phillips opposes sending all 5th-6th graders to Crossett Brook, which needs its own vote.
+- **Figures:** level service $55,049,348 (+6.10%), 2,602.35 pupils, $581.75 over, penalty $1,513,923; one closure $52,835,908 ($82.47 under on slide 13, $245.96 on slide 8, which takes off debt); two $51,355,111 ($651.49 under). Savings unchanged. FY29 threshold $17,053: one closure $715.13 over, $1,842,171 penalty, about $2.03M to cut; two $56.77 under. Tax rates by town (`TAX_1216`). First Student: no added cost in FY28 with one or two closures.
+- **Model:** target $1,513,923, strict $1,998,831. The $80,000 one-closure gap is gone. Options margins recomputed; fixed the Moretown Pre-K center card, stale since December 1, and `two-only`'s text. New tests check the written margins and the tax table.
+- **On the site:** decision page opens with December 16 (`?at=dec16`, `said-1216`); Meetings `m-1216`; Budget page (tables, FY29, new `?at=taxes`); Start here's status card shortened; long-term page (outcome 4 now includes the fallback vote; the outcome 2 variation's add-back cut from $400K-$500K to $100K-$150K because FY29 room shrank); timeline; Cabot notes.
+- **Not on the site:** a draft master plan in the owner's files (a draft, not public).
+
 ## 2026-12-08: December 7 committee promoted to live
 
 - At the owner's request ("does not need a staging round"), #58 was merged into staging and PR #59 promoted it (with #57) to live after the staging deploy passed. The live deploy passed; `staging:diff` shows nothing.
@@ -279,15 +289,14 @@ Question from parents: "drop Pre-K and close only Fayston". Answer from the mode
 - The Nov 18 recount covers only two pairs' Pre-K to 4 versions; if the district recounts the other pairs or the K-6 versions, add them to `UPDATED_TABLES`.
 - The long-term page (live since Dec 6): after the January 6 votes, drop the outcomes the votes rule out and add what follows. If the district or the Building Use & Visioning Committee adopts a master plan or prices Crossett Brook, a new valley school, or expanding Waitsfield, update `data/longterm.js`.
 - Add the December 2 slides' exact figures if the deck is obtained (the site has only what was said). Moretown's wastewater limit: a select board member says about 350, not 235; check the permit math if the district or state confirms.
-- Dec 9 public meeting (Fayston and Moretown, per the committee chair; details unknown) and the Dec 14 hearing: add what was said. The committee's Crossett Brook scope draft and the administration's Pre-K and bus-ridership reports, when they come. Dec 16: record the vote to warn the closure votes; Jan 6: the closure votes. Still open: bus routes (First Student, about a month), early-retirement modeling, the architects' study scope.
+- Dec 9 public meeting, the Dec 14 hearing, and the Dec 21 Moretown select board meeting: no transcripts; add what was said if they turn up. The committee's Crossett Brook scope draft and the administration's Pre-K and bus-ridership reports, when they come. Jan 6: the closure votes (three), the cost of a staggered closure (requested by members), and the budget by category; also the board's answers document. If a link to the December 16 slides turns up, point `deck1216` at it and check for corrected percentages. Still open: bus routes and ride times (First Student), early-retirement modeling, the architects' study scope.
 - The grades 5-6 center plan (`center56`) has no district costing; if the district prices it or Crossett Brook's operating cost, replace the estimate.
 - Analytics: after the first deploy, check in Mixpanel that page views, the named events, and session replays arrive through the proxy. The browser checks only see the localhost stub (`window.__mpEvents`).
 - Before sharing widely (owner's call): consider a corrections channel residents will use (a form or a dedicated address, not the work email); GitHub issues is a barrier for most.
 - Owner decision: the `ak--47.github.io` host reads like "AK-47" in link previews. Moving to a GitHub organization or a custom domain means updating `og:url`, `og:image`, README links, and the GitHub links on the site.
 - Owner decision: whether to say the AI-assisted fact-check was "reviewed by the author" (only if true).
 - If the district costs one closure with grades 5-6 at Crossett Brook, replace the `K4x3` estimate.
-- The Dec 1 one-closure budget (slide 9) is $80,000 above what its savings imply; if the district explains it, update `ONE_CLOSURE` and the note in `js/ui/build-results.js`.
-- The Dec 1 figures are "a snapshot in time": final student weights come in January, and the threshold may be updated from the Dec 1 tax letter. Update `BUDGET` when they change. Add a direct link for `deck1201` when one is posted.
+- The Dec 16 figures are "a snapshot in time": final student weights come in January and the final yield after Town Meeting. Update `BUDGET` when they change. Add a direct link for `deck1201` when one is posted.
 - "Option C" (Harwood Sustainable Schools Alliance): its own figures were not in the packet. If the board or the district models it, consider an Options card.
 - Ask the district: what one closure saves with valley 5th and 6th graders at Crossett Brook (decides `K4x3`) (the merger with only Crossett Brook's own 5th and 6th graders is now priced: $1,225,282 on Dec 1); bus routes and ride times by pairing.
 - Attendee notes from the Nov 2 and Nov 4 meetings: add to `data/meeting.js`, labeled "reported by attendees".

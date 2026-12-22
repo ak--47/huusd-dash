@@ -296,12 +296,12 @@ function mapFigure() {
     h(
       "figcaption",
       { class: "small muted" },
-      "School locations from NCES. The square is 193 Home Farm Way in Waitsfield (the Cabot Creamery building), the site in the district's feasibility study for one valley school; the draft roadmap does not name a site. On December 7 the Building Use & Visioning Committee voted to recommend that the board not go ahead with that study, without ruling out any site later. ",
+      "School locations from NCES. The square is 193 Home Farm Way in Waitsfield (the Cabot Creamery building), the site in the district's feasibility study for one valley school; the draft roadmap does not name a site. On December 16 the board dropped that study, as its Building Use & Visioning Committee had recommended. ",
       cite(LOCATIONS.src, "NCES"),
       " ",
       cite(ref("rfp", "scope")),
       " ",
-      cite(ref("meeting1207", "0:06:41"))
+      cite(ref("meeting1216", "5:25:10"))
     )
   );
 }

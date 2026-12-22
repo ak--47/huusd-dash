@@ -1,4 +1,4 @@
-import { h, moneyShort, num, store } from "../ui/dom.js";
+import { h, money, moneyShort, num, store } from "../ui/dom.js";
 import { cite, cites, fold, note, pageHead, schoolShort, section, status, tag, unsure } from "../ui/kit.js";
 import { track } from "../ui/track.js";
 import { OPTIONS, TARGET, TARGET_STRICT, basisFromParam, basisParam, encodePlan, evaluate } from "../model/index.js";
@@ -16,9 +16,9 @@ const fiveSixNote = (which, it) =>
 const fiveSixCite = () => cite(ref("deck1201", "slides 8 and 11"));
 
 // The year after (FY29), where the district projected it: one closure with grades 5-6 kept in the valley, and two
-// closures with them at Crossett Brook (December 1).
+// closures with them at Crossett Brook (December 16).
 const fy29Text = (f) =>
-  !f ? "Not projected by the district" : f.id === "one" ? `About ${moneyShort(f.cutsNeeded)} more to cut, the district projects` : `Still under the limit, the district projects`;
+  !f ? "Not projected by the district" : f.id === "one" ? `About ${moneyShort(f.cutsNeeded)} more to cut, the district projects` : `Under the limit by ${money(-f.perPupilVsThreshold, 2)} per pupil, the district projects`;
 
 function score(plan, basis, reading) {
   const r = evaluate(plan, { basis, reading });
@@ -92,7 +92,7 @@ export default {
           radio("exclusion", `${moneyShort(TARGET)}: older bond payments left out`, "As state law provides and as the district's no-closure figure counts it. This is the cut that brings next year's budget to the state limit."),
           radio("strict", `${moneyShort(TARGET_STRICT)}: older bond payments counted`, "Stricter: payments on bonds voters approved before July 1, 2026 counted in the FY28 test.")
         ),
-        h("p", { class: "hint" }, "Both come from the district's figures as of December 2, which include the lower health insurance rates and the state's newer threshold. On December 1 the target was $1,816,235; until November 18, $3,339,273. ", cite(ref("meeting1202", "budget update, 3:11-3:13"))),
+        h("p", { class: "hint" }, "Both come from the district's figures as of December 16, which include its line-by-line budget and the state's newer pupil count. The target was $1,242,230 on December 2, $1,816,235 on December 1, and $3,339,273 until November 18. ", cite(ref("deck1216", "slide 7"))),
         h("p", { class: "hint" }, "Why there are two targets: ", h("a", { href: "#/budget?at=options" }, "The budget"), ". ", cite(ref("vsa4001", "§ 4001(6)(B)"), "State law"))
       ),
       h(
@@ -149,7 +149,7 @@ export default {
               h("strong", {}, "Against the target"),
               ": what would still have to come from cuts, or be paid as an excess spending penalty of roughly the same amount, in FY28. \"May fall short\" and \"or more\" mark plans whose savings are an upper limit."
             ),
-            h("li", {}, h("strong", {}, "The year after (FY29)"), `: the threshold falls again. The district projected two plans: one closure with grades 5-6 kept in the valley would need about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more in cuts, and two closures with grades 5-6 at Crossett Brook would stay under the limit. `, cite(ref("deck1201", "slides 10 and 13"))),
+            h("li", {}, h("strong", {}, "The year after (FY29)"), `: the threshold falls again. The district projected two plans: one closure with grades 5-6 kept in the valley would need about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more in cuts, and two closures with grades 5-6 at Crossett Brook would stay just under the limit, by ${money(-BUDGET.fy29.twoClosures.perPupilVsThreshold, 2)} per pupil. `, cite(ref("deck1216", "slides 13 and 14"))),
             h("li", {}, h("strong", {}, "Grades 5-6"), ": whether valley 5th and 6th graders stay in a valley school or go to Crossett Brook Middle School in Duxbury."),
             h(
               "li",
@@ -206,13 +206,13 @@ export default {
           rows.push({ o, s: score(o.plan, basis, reading) });
         }
       }
-      const against = basis === "strict" ? `the stricter target, ${moneyShort(TARGET_STRICT)} (older bond payments counted)` : `the ${moneyShort(TARGET)} target (the district's figures as of December 2)`;
+      const against = basis === "strict" ? `the stricter target, ${moneyShort(TARGET_STRICT)} (older bond payments counted)` : `the ${moneyShort(TARGET)} target (the district's figures as of December 16)`;
       scored.textContent = `Scored against ${against}, with wastewater limits ${reading === "permits" ? "as the state permits read" : "as on the slides"}.`;
       host.replaceChildren(
         note(
           "info",
           h("p", {}, h("strong", {}, "Where things stand. "),
-          "On November 4 the board dropped Path A. On November 18 it sent Moretown and Fayston to closure hearings, so Path B with Waitsfield and Warren open is the plan before it. The administration said temporary classrooms to keep grades 5-6 in the valley would push the budget over the threshold. These options are not before the board; they show what the same building blocks do in other combinations. ",
+          "On November 4 the board dropped Path A. On January 6 it votes on closing Fayston next fall and Moretown next fall or a year later, so Path B with Waitsfield and Warren open is the plan before it. The administration said temporary classrooms to keep grades 5-6 in the valley would push the budget over the threshold. These options are not before the board; they show what the same building blocks do in other combinations. ",
           cite(ref("meeting1118", "action items, 4:50-4:57"))),
           h("p", {}, h("a", { href: "#/decision" }, "How the board decided"))
         ),
