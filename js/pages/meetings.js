@@ -1,14 +1,25 @@
 // Meetings: what was said at each public meeting and forum, newest first. Quotes live in data/meeting.js
-// (October 28, November 2) and data/decision.js (November 4, 12, 16, 18, December 1, 2, 3, 7); summaries reuse the timeline's entries.
+// (October 28, November 2) and data/decision.js (November 4, 12, 16, 18, December 1, 2, 3, 7, 16); summaries reuse the timeline's entries.
 
 import { h, dateLong } from "../ui/dom.js";
 import { cite, fold, pageHead, section } from "../ui/kit.js";
 import { MEETING, MEETING_1102 } from "../../data/meeting.js";
-import { MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, MEETING_1201, MEETING_1202, MEETING_1203, MEETING_1207 } from "../../data/decision.js";
+import { MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, MEETING_1201, MEETING_1202, MEETING_1203, MEETING_1207, MEETING_1216 } from "../../data/decision.js";
 import { TIMELINE } from "../../data/timeline.js";
 import { ref } from "../../data/sources.js";
 
 const MEETINGS = [
+  {
+    id: "m-1216",
+    date: "2026-12-16",
+    title: "Board meeting: notice of the closure votes, and a new budget",
+    kind: "Board meeting at Harwood, about five and a half hours, with about 70 minutes of public comment. Three roll calls gave notice of the January 6 closure votes.",
+    who: "The full board, the superintendent, the finance director, and a student representative.",
+    data: MEETING_1216,
+    timeline: "Board meeting: notice of the closure votes, and a new budget",
+    note: "Budget: keeping everything as it is would cost $55,049,348, up 6.10%, and $125,228 more than the earlier estimate; the finance director named special education (up 22.7%, over $1 million), Pre-K and technical school tuition, transportation (up $223,000), and utilities. That is $581.75 per pupil over the $16,746 limit, a $1,513,923 penalty. One closure is $245.96 per pupil under on one slide and $82.47 on another; the difference is whether older debt is taken off. Two closures are $651.49 under. For FY29 the threshold is now put at $17,053: one closure would be $715.13 over, with about $2.03 million to cut, and two closures $56.77 under. She used the state's $10,613 yield for both years and said she would be surprised if next year's is as high. Closing one school now and one later: she said it saves about $1.4 million less in FY28 and put the full cost at \"over the $3 million... almost close to $4 million\", adding that to FY29's $2.03 million gap and moving costs; members asked for it on paper on January 6. Buses: First Student said there would be no added cost next year with one closure or two; routes and ride times are to come. Buildings: Langford Davidson reported that the committee will scope Crossett Brook first, then the valley schools, then Harwood, and is outlining a master plan both with and without a bond. The board accepted dropping the Cabot building study. The superintendent said two valley schools need no construction as long as grades 5-6 move out, unless the board later wants a single valley school; Steve Rosenberg asked for the long-run cost of each path, including any valley bond. Members said a document answering residents' questions is being prepared. Langford Davidson asked for four things for Fayston families: a choice of Waitsfield or Warren by road distance, a transition plan before January 6, limits on ride times, and a bus back to the valley after school for 5th and 6th graders. Teachers: the board approved a two-year extension of the contract, through June 30, 2029.",
+    more: { href: "#/decision?at=dec16", label: "How each member voted" },
+  },
   {
     id: "m-1207",
     date: "2026-12-07",
@@ -28,7 +39,7 @@ const MEETINGS = [
     who: "The board (one member ran public comment), the superintendent, and the finance director.",
     data: MEETING_1203,
     timeline: "Closure hearing in Fayston",
-    note: "The finance director said she used the same figures as at the December 2 board meeting: one closure (grades 5-6 kept in the valley) is $148.41 per pupil under the FY28 threshold of $16,746, at $16,597.59 per pupil (now using the newer pupil count; December 2's slide used the older one); two closures $746.39 under; no closures about $1.2 million over. She described the two-closure budget, $51.2 million, as a 1.26% increase; by the December 1 slides it is 1.26% below this year's budget (our arithmetic). For FY29 she gave a penalty of about $2.3 million with one closure unless about $2.8 million more is cut, and two closures $294.46 per pupil under; the December 1 slides said $2,681,125 and $255.71. These were said aloud and called assumptions; this site keeps the December 1 slide figures until newer slides are available. She added that payments on debt taken on through FY26 can reduce a penalty (Act 169 extended the date), and that some of that debt comes off in FY28 and FY29. The board member who ran public comment said the Building Use & Visioning Committee would continue the board's long-term planning discussion on December 7 at 4:30 PM, on Zoom only (it began at 5:32 PM).",
+    note: "The finance director said she used the same figures as at the December 2 board meeting: one closure (grades 5-6 kept in the valley) is $148.41 per pupil under the FY28 threshold of $16,746, at $16,597.59 per pupil (now using the newer pupil count; December 2's slide used the older one); two closures $746.39 under; no closures about $1.2 million over. She described the two-closure budget, $51.2 million, as a 1.26% increase; by the December 1 slides it is 1.26% below this year's budget (our arithmetic). For FY29 she gave a penalty of about $2.3 million with one closure unless about $2.8 million more is cut, and two closures $294.46 per pupil under; the December 1 slides said $2,681,125 and $255.71. These were said aloud and called assumptions; the December 16 slides have since replaced both. She added that payments on debt taken on through FY26 can reduce a penalty (Act 169 extended the date), and that some of that debt comes off in FY28 and FY29. The board member who ran public comment said the Building Use & Visioning Committee would continue the board's long-term planning discussion on December 7 at 4:30 PM, on Zoom only (it began at 5:32 PM).",
     more: { href: "#/long-term", label: "Five ways the next five years could go" },
   },
   {

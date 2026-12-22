@@ -1,12 +1,11 @@
 // What a plan saves against what next year's budget must cut, and what that means per pupil.
 //
-// The district's figures as of December 2 (data/budget.js): the December 1 budgets and savings, measured against the
-// newer state numbers. Spending per pupil is the budget divided by 2,610.11 weighted pupils, so each $2,610.11 saved
-// lowers it by $1. With nothing closed (level service), spending is $475.93 per pupil over the $16,746 threshold,
-// counting the debt exclusion ($193 per pupil, December 1 slide 9): $475.93 x 2,610.11 = $1,242,230, the "$1.2 million"
-// penalty the finance director gave. Saving that much brings spending to the threshold, so it is the cut needed.
-// Without the debt exclusion it is $193 x 2,610.11 = $503,751 more. Check: two closures save $3,694,236, which by this
-// rule is $746.42 per pupil under without the exclusion; the finance director said $746.39.
+// The district's figures as of December 16 (data/budget.js), with its December 1 savings. Spending per pupil is
+// education spending divided by 2,602.35 weighted pupils, so each $2,602.35 saved lowers it by $1. With nothing closed
+// (level service), spending is $581.75 per pupil over the $16,746 threshold with the debt exclusion taken off, a
+// $1,513,923 penalty (slide 7). Saving that much brings spending to the threshold, so it is the cut needed. Without
+// the exclusion it is $484,908 more. Check, without the exclusion: two closures save $3,694,236, $651.49 per pupil
+// under by this rule and on slide 9; one closure saves $2,213,440, $82.47 under by this rule and on slide 13.
 
 import { BUDGET, MODULAR, ONE_CLOSURE, PATH_A_CUTS, PATH_B_SAVINGS } from "../../data/budget.js";
 import { closedSchools } from "./plans.js";
@@ -17,9 +16,9 @@ export const EXCLUSION_PER_PUPIL = BUDGET.exclusionPerPupil;
 const LEVEL_SERVICE = BUDGET.scenarios.find((s) => s.id === "level-service");
 // basis "exclusion" (the default): payments on bonds voters approved before July 1, 2026 are left out of the FY28
 // test, as state law provides (16 V.S.A. 4001(6)(B)) and as the district's no-closure figure counts them.
-export const TARGET = LEVEL_SERVICE.penalty; // $1,242,230
+export const TARGET = LEVEL_SERVICE.penalty; // $1,513,923
 // basis "strict": the same test with those payments counted.
-export const TARGET_STRICT = Math.round(TARGET + EXCLUSION_PER_PUPIL * PUPILS); // $1,745,981
+export const TARGET_STRICT = TARGET + BUDGET.exclusionTotal; // $1,998,831
 export const targetFor = ({ basis = "exclusion" } = {}) => (basis === "strict" ? TARGET_STRICT : TARGET);
 // Old links: x=1 meant the exclusion (now the default); x=0 asks for the strict reading.
 export const basisFromParam = (v) => (v === "0" ? "strict" : "exclusion");
@@ -47,7 +46,7 @@ export function middleSavings(plan) {
   return { amount: ONE_CLOSURE.middle.amount, fte: ONE_CLOSURE.middle.fte, kind: plan.bpsTop === 6 ? "estimate" : "district", src: ONE_CLOSURE.src };
 }
 
-// The two shapes the district projected into FY29 on December 1.
+// The two shapes the district projected into FY29.
 export function fy29Shape(plan) {
   if (!plan.msMerge || plan.prekCenter || plan.center56 || plan.bpsTop === 6 || plan.cuts.length) return null;
   const closed = closedSchools(plan).length;
@@ -56,7 +55,7 @@ export function fy29Shape(plan) {
   return null;
 }
 
-// Spending per pupil with the bond payments counted (the strict reading); the exclusion takes $193 off.
+// Spending per pupil with the bond payments counted (the strict reading); the exclusion takes $186 off.
 export function perPupil(savings) {
   return BUDGET.threshold + (TARGET_STRICT - savings) / PUPILS;
 }

@@ -17,6 +17,15 @@ Retrieved October 28-29, 2026. Text files (`.txt`) are plain-text exports or ext
 | [superintendents-report.txt](2026-10-28-board-meeting/superintendents-report.txt) | Superintendent's report to the board. | `supt` | [Google Docs](https://docs.google.com/document/d/1nTaq42IK9IvJ8IxNYPqLTzYnLkfn8XuA/edit) |
 | [articles-of-agreement-consolidation-slide-text.txt](2026-10-28-board-meeting/articles-of-agreement-consolidation-slide-text.txt) | Text of the slides on the Articles of Agreement's rules for closing a school. | `aoaDeck` | [Google Slides](https://docs.google.com/presentation/d/1s-DHcTxnXO3LyotmKGnqqf84tGEfEEo5/edit) |
 
+## December 16, 2026 board meeting
+
+Provided by the site's owner on December 22: a transcript made from the YouTube auto-captions, with speakers matched by voice. This copy leaves out public comment (0:04-1:15) and replaces the names of residents, students, and school staff, and some family details, with brackets. The finance director's slides were read by this site from the shared screen in the recording; the district's file is not in this folder.
+
+| File | What it is | Key | Original |
+|---|---|---|---|
+| [meeting-transcript.txt](2026-12-16-board-meeting/meeting-transcript.txt) | Transcript of the board's part of the meeting, with timestamps. Budget 1:19-2:22; discussion 2:48-4:55; votes 5:00-5:25. | `meeting1216` | [YouTube](https://www.youtube.com/watch?v=2HcWtG8iNu8) |
+| [budget-presentation-slides.md](2026-12-16-board-meeting/budget-presentation-slides.md) | The numbers on the finance director's slides, typed from the recording. | `deck1216` | [YouTube, from 1:23](https://www.youtube.com/watch?v=2HcWtG8iNu8&t=5000s) |
+
 ## December 7, 2026 Building Use & Visioning Committee
 
 Provided by the site's owner on December 8: a transcript made with a local Whisper transcription (YouTube had no captions yet), with speakers from voice diarization and names matched to name calls and replies. The meeting was on Zoom, 5:30 PM, about three hours; a power and internet outage at Harwood and the Waitsfield town hall interrupted it near 0:46 and 1:05. This copy keeps the committee's and board members' discussion (0:00-2:13) and the closing (3:02-3:04); public comment (2:13-3:02, 11 speakers) and the chair's calls for each speaker are left out, so no resident is named. The committee's "master plan discussion" guide, linked from the agenda, is not in this folder.

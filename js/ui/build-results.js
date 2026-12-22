@@ -254,7 +254,7 @@ function itemNote(it, plan, closed) {
   }
   if (it.id === "valley") {
     if (closed === 1 && plan.valleyTop === 6)
-      return "The district's December 1 figure for one closure with grades 5-6 kept in the valley. The finance director described Fayston closing; the site uses it for whichever school closes. The district's FY28 budget for this plan is $80,000 higher than its savings figures imply; the deck does not say why.";
+      return "The district's December 1 figure for one closure with grades 5-6 kept in the valley. The finance director described Fayston closing; the site uses it for whichever school closes.";
     if (closed === 1)
       return `Our estimate. The district's figure for one closure (${money(ONE_CLOSURE.valley.amount)}, December 1) keeps grades 5-6 in the valley; this plan moves ${plan.valleyTop === 5 ? "6th graders" : "them"} to Crossett Brook, which could change it either way.`;
     if (closed === 2 && plan.valleyTop > 4)
@@ -270,7 +270,7 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
   const meets = b.gap <= 0;
   const closed = r.closed.length;
   const strict = strictTarget(b);
-  // no change on the same basis: the district's level-service budget (December 1, slide 14)
+  // no change on the same basis: the district's level-service budget (December 16, slide 7)
   const noChange = budget(PLAN_TODAY, { basis: b.basis });
 
   // where the total comes from: printed (a district plan), our sum of printed items, or with our estimate
@@ -293,7 +293,7 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
         {},
         b.upperBound ? "Saves at most " : "Saves ",
         h("strong", { class: "wonk-num" }, money(b.savings)),
-        ` a year. The target, ${money(b.target)}, is what next year's budget would have to cut to reach the state limit, by the district's figures as of December 2: with nothing closed, spending would be ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil over the limit, a ${money(LEVEL_SERVICE.penalty)} penalty. `,
+        ` a year. The target, ${money(b.target)}, is what next year's budget would have to cut to reach the state limit, by the district's figures as of December 16: with nothing closed, spending would be ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil over the limit, a ${money(LEVEL_SERVICE.penalty)} penalty. `,
         cite(BUDGET.src),
         " ",
         tag("derived")
@@ -308,7 +308,7 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
         h("strong", {}, "The year after (FY29). "),
         f.id === "one"
           ? `The district projects that with this plan and a level-service budget in FY29, spending would be ${money(f.perPupilVsThreshold, 2)} per pupil over that year's lower limit (${money(BUDGET.fy29.threshold)}), a ${money(f.penalty)} penalty, so about ${money(f.cutsNeeded)} more would have to be cut. `
-          : `The district projects that with this plan, spending would stay ${money(-f.perPupilVsThreshold, 2)} per pupil under FY29's limit (${money(BUDGET.fy29.threshold)}), with the budget up ${Math.round(f.growth * 100)}%. `,
+          : `The district projects that with this plan, spending would stay ${money(-f.perPupilVsThreshold, 2)} per pupil under FY29's limit (${money(BUDGET.fy29.threshold)}), with the budget up ${Math.round(f.growth * 100)}%. That is a thin margin: about ${money(Math.round((-f.perPupilVsThreshold * BUDGET.fy29.pupils) / 1000) * 1000)}. `,
         cite(f.src),
         " ",
         tag("district")
@@ -317,19 +317,19 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
       ? h(
           "p",
           { class: "bp-note" },
-          `The year after (FY29): the district has not projected this plan. For one closure with grades 5-6 kept in the valley it projects about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more to cut in FY29; for two closures, spending still under the limit. `,
-          cite(ref("deck1201", "slides 10 and 13"))
+          `The year after (FY29): the district has not projected this plan. For one closure with grades 5-6 kept in the valley it projects about ${moneyShort(BUDGET.fy29.oneClosure.cutsNeeded)} more to cut in FY29; for two closures, spending just under the limit. `,
+          cite(ref("deck1216", "slides 13 and 14"))
         )
       : null;
 
   const pp = Math.round(Math.abs(b.vsThreshold));
   const thresholdTerm = term("threshold", "excess spending threshold");
-  // a plan that saves nothing is the district's level-service budget, which slide 14 also prices
+  // a plan that saves nothing is the district's level-service budget, which slide 7 also prices
   const slide10 =
     b.savings === 0
       ? strict
-        ? [`Slide 14 prints ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil and ${money(LEVEL_SERVICE.penalty)} for this same budget, with the older bond payments left out of the test. `, cite(BUDGET.src)]
-        : [`Slide 14 prints the same figures for this budget: ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil and ${money(LEVEL_SERVICE.penalty)}. `, cite(BUDGET.src)]
+        ? [`Slide 7 prints ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil and ${money(LEVEL_SERVICE.penalty)} for this same budget, with the older bond payments left out of the test. `, cite(BUDGET.src)]
+        : [`Slide 7 prints the same figures for this budget: ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil and ${money(LEVEL_SERVICE.penalty)}. `, cite(BUDGET.src)]
       : null;
   // what portable classrooms would add to spending per pupil if their cost all came out of next year's budget
   const port = b.oneTime.portables;
@@ -559,7 +559,7 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
         h(
           "li",
           {},
-          `The target, ${money(TARGET)}, is the penalty for keeping everything as it is, by the district's figures as of December 2: ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil over the limit times ${num(PUPILS, 2)} weighted pupils. Cutting that much brings spending to the limit. It leaves payments on bonds voters approved before July 1, 2026 out of the test, as state law provides and as the district's no-closure figure does (${money(EXCLUSION_PER_PUPIL)} per pupil). Counting them, the stricter target is ${money(TARGET_STRICT)}. You can switch under Advanced. `,
+          `The target, ${money(TARGET)}, is the penalty for keeping everything as it is, by the district's figures as of December 16: ${money(LEVEL_SERVICE.perPupilVsThreshold, 2)} per pupil over the limit times ${num(PUPILS, 2)} weighted pupils. Cutting that much brings spending to the limit. It leaves payments on bonds voters approved before July 1, 2026 out of the test, as state law provides and as the district's no-closure figure does (${money(EXCLUSION_PER_PUPIL)} per pupil). Counting them, the stricter target is ${money(TARGET_STRICT)}. You can switch under Advanced. `,
           cite(BUDGET.src),
           " ",
           cite(BUDGET.exclusionSrc),
@@ -583,7 +583,7 @@ function budgetSection(plan, r, named, keptFold, onShowBasis) {
         h(
           "li",
           {},
-          `Until November 18 the district's target was ${money(BUDGET.firstCut)} and two closures saved ${money(PATH_B_SAVINGS.before.total)}; on December 1 the target was ${money(BUDGET.december1.penalty)}. The new student weights, the lower health insurance rate, actual salaries, the debt exclusion, and on December 2 a higher state threshold changed them. The figures can still move: the finance director called them "a snapshot in time." `,
+          `Until November 18 the district's target was ${money(BUDGET.firstCut)} and two closures saved ${money(PATH_B_SAVINGS.before.total)}; on December 1 the target was ${money(BUDGET.december1.penalty)}. The new student weights, the lower health insurance rate, actual salaries, the debt exclusion, a higher state threshold (December 2), and a line-by-line budget (December 16) changed them. The figures can still move: the finance director called them "a snapshot in time." `,
           cite(ref("meeting1201", "administration's update, 0:21-0:31"))
         ),
         h("li", {}, "Staff positions are the district's counts for the two consolidations. It did not publish positions for the Path A cuts.")
