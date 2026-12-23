@@ -171,6 +171,18 @@ test("every December 3 hearing quote appears in the cached transcript, piece by 
   }
 });
 
+test("every December 14 hearing quote appears in the cached transcript, piece by piece", async () => {
+  const { MEETING_1214 } = await import("../data/decision.js");
+  const transcript = norm(readFileSync(new URL("../sources/2026-12-14-closure-hearing/hearing-transcript.txt", import.meta.url), "utf8"));
+  for (const g of MEETING_1214.groups) {
+    for (const q of g.items) {
+      for (const piece of q.text.split("...").map((x) => norm(x)).filter(Boolean)) {
+        assert.ok(transcript.includes(piece), `not in the transcript (${q.who}): "${piece}"`);
+      }
+    }
+  }
+});
+
 test("every December 16 quote and motion appears in the cached transcript, piece by piece", async () => {
   const { MEETING_1216, VOTES_1216 } = await import("../data/decision.js");
   const transcript = norm(readFileSync(new URL("../sources/2026-12-16-board-meeting/meeting-transcript.txt", import.meta.url), "utf8"));

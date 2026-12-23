@@ -164,6 +164,22 @@ export const SOURCES = {
     url: "https://www.youtube.com/watch?v=jiUGOI-YVLQ",
     note: "About four hours and forty minutes at Harwood, the night after the first closure hearing: 45 minutes of public comment (19 speakers), the finance director's and superintendent's budget update on zero, one, and two closures with the state's newest pupil count and threshold (1:13-3:14), and a discussion of buildings and long-term planning led by Langford Davidson and JB Weir (3:30-4:40). No votes on closures or buildings. The finance director's slides were posted with the agenda; this site uses only the figures said aloud. Quotes come from a transcript made from the automatic captions, with speakers matched by voice; board members are named, staff by role, and residents who spoke are not named.",
   },
+  meeting1214: {
+    title: "HUUSD closure hearing, Brookside, December 14, 2026 (public recording)",
+    by: "HUUSD",
+    date: "2026-12-14",
+    kind: "district",
+    url: "https://www.youtube.com/watch?v=pQEx6XmOOAA",
+    note: "About three hours and twenty minutes at Brookside Primary in Waterbury: the last public hearing, and the third for each school. The board chair's opening, a short update from the superintendent and the finance director (0:17-0:33), then about 57 speakers, on Moretown first and Fayston second, with one budget clarification (2:56). The board listened and did not vote. Quotes come from a transcript made from the automatic captions, with speakers matched by voice; board members are named where the recording makes it clear, staff by role, and residents who spoke are not named.",
+  },
+  deck1214: {
+    title: "HUUSD School Closure Hearings, December 9 & 14, 2026",
+    by: "HUUSD (superintendent and finance director)",
+    date: "2026-12-14",
+    kind: "district",
+    url: "https://huusd.org/board",
+    note: "The administration's presentation at the December 9 and 14 hearings, 16 slides: Acts 169 and 170 (slide 2), enrollment (3), student weights by version (4), the original budget snapshot (5), the debt exclusion (6), one valley closure (7-9), two closures (10-12), the two-year cost of closing schools one at a time (13-14), and 0, 1, or 2 closures side by side (15). Two days later the December 16 slides replaced its budget figures. The link is the board's page; we have no direct link to the file.",
+  },
   meeting1216: {
     title: "HUUSD board meeting, December 16, 2026 (public recording)",
     by: "HUUSD",
@@ -342,9 +358,10 @@ export const SOURCES = {
   qdoc: {
     title: "Questions about the School Budget and Consolidation (live board Q&A document)",
     by: "HUUSD School Board",
-    date: "2026-10",
+    date: "2026-12-22",
     kind: "district",
     url: "https://docs.google.com/document/d/1fBgmXOFuBSpR552H8y3zMLhUVrJCkhmox14LdFuQavs/edit",
+    note: "Questions from board members and residents, with answers from the administration and board leadership. It changes over time and its answers are not dated; this site read it on December 22, 2026. Some answers are older than the December figures: it still gives 32.5 positions for Path B (now 31) and says one closure would go over the FY28 limit (the December figures put it under).",
   },
   permitWES: {
     title: "Wastewater permit WW-5-0204-1 (revised), Waitsfield School District",

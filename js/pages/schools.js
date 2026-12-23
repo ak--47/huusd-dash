@@ -1,6 +1,6 @@
 import { h, money, moneyShort, num, plural } from "../ui/dom.js";
 import { cite, fold, pageHead, section, tag, term } from "../ui/kit.js";
-import { ATTENDING, PREK_2026, RESIDENTS_2026 } from "../../data/enrollment.js";
+import { ATTENDING, ENROLLMENT_HISTORY, PREK_2026, RESIDENTS_2026 } from "../../data/enrollment.js";
 import { FACILITIES, MUSIC, SCHOOLS, TOWNS, VALLEY, OPERATING_COST_NOTE } from "../../data/schools.js";
 import { PAIRS } from "../../data/district-scenarios.js";
 import { DRIVE, LOCATIONS } from "../../data/geo.js";
@@ -86,7 +86,23 @@ export default {
             )
           )
         ),
-        h("p", { class: "small" }, tag("district"), " ", cite(ref("enroll", "p. 1")), ` Pre-K: ${num(PREK_2026.inDistrict)} children in district schools and ${num(PREK_2026.privateAct166.total)} in private programs paid with public tuition. Waitsfield and Fayston have no Pre-K classes. `, cite(ref("enroll", "p. 3"), "Oct 1 report, p. 3"))
+        h("p", { class: "small" }, tag("district"), " ", cite(ref("enroll", "p. 1")), ` Pre-K: ${num(PREK_2026.inDistrict)} children in district schools and ${num(PREK_2026.privateAct166.total)} in private programs paid with public tuition. Waitsfield and Fayston have no Pre-K classes. `, cite(ref("enroll", "p. 3"), "Oct 1 report, p. 3")),
+        fold(
+          "Every year since 2010-11",
+          h("p", {}, "Moretown is the one building with more students than in 2010-11. Fayston fell to 59 in 2020-21, rose to 98 in 2024-25, and has 87 now. These counts include children who attend by choice from other towns."),
+          h(
+            "div",
+            { class: "table-scroll" },
+            h(
+              "table",
+              { class: "wonk-table" },
+              h("caption", { class: "wonk-sr" }, "K-12 students by building, 2010-11 to 2026-27"),
+              h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "School year"), ORDER.map((id) => h("th", { scope: "col", class: "num" }, SHORT[id])), h("th", { scope: "col", class: "num" }, "District"))),
+              h("tbody", {}, ENROLLMENT_HISTORY.rows.map((r) => h("tr", {}, h("th", { scope: "row", style: "white-space: nowrap" }, r.year), ORDER.map((id) => h("td", { class: "num" }, num(r[id]))), h("td", { class: "num" }, h("strong", {}, num(r.all))))))
+            )
+          ),
+          h("p", { class: "small" }, tag("district"), " Compiled from annual reports in the board's question-and-answer document. Brookside was called Thatcher Brook in the earlier years. ", cite(ENROLLMENT_HISTORY.src))
+        )
       ),
 
       section(

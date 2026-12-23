@@ -26,6 +26,16 @@ Provided by the site's owner on December 22: a transcript made from the YouTube 
 | [meeting-transcript.txt](2026-12-16-board-meeting/meeting-transcript.txt) | Transcript of the board's part of the meeting, with timestamps. Budget 1:19-2:22; discussion 2:48-4:55; votes 5:00-5:25. | `meeting1216` | [YouTube](https://www.youtube.com/watch?v=2HcWtG8iNu8) |
 | [budget-presentation-slides.md](2026-12-16-board-meeting/budget-presentation-slides.md) | The numbers on the finance director's slides, typed from the recording. | `deck1216` | [YouTube, from 1:23](https://www.youtube.com/watch?v=2HcWtG8iNu8&t=5000s) |
 
+## December 14, 2026 closure hearing (Brookside)
+
+Provided by the site's owner on December 22: a transcript made from the YouTube auto-captions, with speakers matched by voice, and the administration's slides for the December 9 and 14 hearings. This copy of the transcript leaves out public comment and some personal details.
+
+| File | What it is | Key | Original |
+|---|---|---|---|
+| [hearing-transcript.txt](2026-12-14-closure-hearing/hearing-transcript.txt) | Transcript of the board's and administration's parts, with timestamps. | `meeting1214` | [YouTube](https://www.youtube.com/watch?v=pQEx6XmOOAA) |
+| [hearing-presentation.pptx](2026-12-14-closure-hearing/hearing-presentation.pptx) | The administration's 16 slides for December 9 and 14. | `deck1214` | No direct link found |
+| [hearing-presentation-slide-text.txt](2026-12-14-closure-hearing/hearing-presentation-slide-text.txt) | Text of every slide and the speaker notes. | `deck1214` | |
+
 ## December 7, 2026 Building Use & Visioning Committee
 
 Provided by the site's owner on December 8: a transcript made with a local Whisper transcription (YouTube had no captions yet), with speakers from voice diarization and names matched to name calls and replies. The meeting was on Zoom, 5:30 PM, about three hours; a power and internet outage at Harwood and the Waitsfield town hall interrupted it near 0:46 and 1:05. This copy keeps the committee's and board members' discussion (0:00-2:13) and the closing (3:02-3:04); public comment (2:13-3:02, 11 speakers) and the chair's calls for each speaker are left out, so no resident is named. The committee's "master plan discussion" guide, linked from the agenda, is not in this folder.
@@ -135,6 +145,7 @@ Provided by the site's owner on November 3; the agenda and the October 12 minute
 |---|---|---|---|
 | [2026-10-01-enrollment-report.txt](district/2026-10-01-enrollment-report.txt) | October 1, 2026 enrollment report: students by school and grade for 2024-2026, Pre-K, and intradistrict choice. The source of `data/enrollment.js`. Table cells come out one per line in this export. | `enroll` | [Google Docs](https://docs.google.com/document/d/1Ujev1acyVotp36y5TCJ-kruEl3J4H_tZ4-IdP4ueJm4/edit) |
 | [board-qa-document.txt](district/board-qa-document.txt) | The board's live question-and-answer document (snapshot). | `qdoc` | [Google Docs](https://docs.google.com/document/d/1fBgmXOFuBSpR552H8y3zMLhUVrJCkhmox14LdFuQavs/edit) |
+| [board-qa-document-2026-12-22.md](district/board-qa-document-2026-12-22.md) | The same document as of December 22, with more answers. Central office staff are listed by title only in this copy. | `qdoc` | (same link) |
 | [board-faq-budget.txt](district/board-faq-budget.txt), [board-faq-consolidation.txt](district/board-faq-consolidation.txt) | Board FAQs on the budget and on consolidation (snapshots). | | Linked from the HUUSD website |
 | [articles-of-agreement-2018.pdf](district/articles-of-agreement-2018.pdf) | Articles of Agreement for HUUSD, revised October 24, 2018, including the rules for closing a school (Article 6). | `aoa` | [Google Drive](https://drive.google.com/file/d/1kLO__EbjGspdLndF3-_DeDhrJwZarjpG/view) |
 | [2026-09-feasibility-study-rfp.txt](district/2026-09-feasibility-study-rfp.txt) | Request for proposals for a feasibility study of one consolidated valley elementary school. | `rfp` | [Google Docs](https://docs.google.com/document/d/1FYPSMr9oWSv-nol1rTo5CtaPnTgG7Tua/edit) |

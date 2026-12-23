@@ -143,6 +143,31 @@ export const DISTRICT_TREND = {
   },
 };
 
+// K-12 students by building since 2010-11, from the board's Q&A document (compiled there from annual reports). HU is
+// Harwood's grades 7-12. The last three years match the October 1 report (ATTENDING.printedTotals).
+export const ENROLLMENT_HISTORY = {
+  src: ref("qdoc", "Consolidation question 3, enrollment by school"),
+  rows: [
+    { year: "2010-11", BPS: 344, CBMS: 273, FES: 107, MES: 114, WES: 138, WRN: 154, HU: 766, all: 1896 },
+    { year: "2011-12", BPS: 346, CBMS: 291, FES: 97, MES: 106, WES: 134, WRN: 154, HU: 734, all: 1862 },
+    { year: "2012-13", BPS: 357, CBMS: 282, FES: 94, MES: 97, WES: 129, WRN: 158, HU: 735, all: 1852 },
+    { year: "2013-14", BPS: 357, CBMS: 264, FES: 101, MES: 93, WES: 142, WRN: 155, HU: 687, all: 1799 },
+    { year: "2014-15", BPS: 359, CBMS: 266, FES: 91, MES: 102, WES: 128, WRN: 156, HU: 659, all: 1761 },
+    { year: "2015-16", BPS: 357, CBMS: 254, FES: 94, MES: 105, WES: 112, WRN: 150, HU: 674, all: 1746 },
+    { year: "2016-17", BPS: 381, CBMS: 278, FES: 86, MES: 103, WES: 111, WRN: 140, HU: 670, all: 1769 },
+    { year: "2017-18", BPS: 369, CBMS: 274, FES: 81, MES: 106, WES: 112, WRN: 135, HU: 644, all: 1721 },
+    { year: "2018-19", BPS: 342, CBMS: 285, FES: 82, MES: 114, WES: 117, WRN: 128, HU: 614, all: 1682 },
+    { year: "2019-20", BPS: 339, CBMS: 304, FES: 60, MES: 121, WES: 117, WRN: 128, HU: 599, all: 1668 },
+    { year: "2020-21", BPS: 320, CBMS: 288, FES: 59, MES: 106, WES: 130, WRN: 115, HU: 568, all: 1586 },
+    { year: "2021-22", BPS: 311, CBMS: 295, FES: 72, MES: 117, WES: 128, WRN: 117, HU: 579, all: 1619 },
+    { year: "2022-23", BPS: 311, CBMS: 289, FES: 74, MES: 121, WES: 137, WRN: 115, HU: 572, all: 1619 },
+    { year: "2023-24", BPS: 309, CBMS: 273, FES: 89, MES: 121, WES: 134, WRN: 108, HU: 571, all: 1605 },
+    { year: "2024-25", BPS: 303, CBMS: 264, FES: 98, MES: 121, WES: 130, WRN: 108, HU: 589, all: 1613 },
+    { year: "2025-26", BPS: 285, CBMS: 263, FES: 91, MES: 137, WES: 118, WRN: 93, HU: 604, all: 1591 },
+    { year: "2026-27", BPS: 284, CBMS: 261, FES: 87, MES: 137, WES: 103, WRN: 87, HU: 608, all: 1567 },
+  ],
+};
+
 // Vermont-wide context printed on deck slide 3.
 export const STATE_TREND = {
   src: ref("deck", "slide 3"),

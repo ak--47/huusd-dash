@@ -566,3 +566,18 @@ test("the November 18 recount replaces the October Pre-K to 4 tables for the two
   // the K-6 versions keep the October tables
   assert.equal(M.capacity(M.pathB(["WES", "WRN"], 6)).table.slide, 27);
 });
+
+test("enrollment since 2010-11 adds up, and matches the October 1 report where they overlap", async () => {
+  const { ATTENDING, ENROLLMENT_HISTORY } = await import("../data/enrollment.js");
+  for (const { year, all, ...schools } of ENROLLMENT_HISTORY.rows) {
+    assert.equal(Object.values(schools).reduce((a, b) => a + b, 0), all, year);
+    const printed = ATTENDING.printedTotals[year.slice(0, 4)];
+    if (printed) assert.deepEqual({ ...schools, all }, { ...printed }, year);
+  }
+});
+
+test("the two-year cost of staggered closures is the difference of the slide's totals", () => {
+  const { together, phased, twoYearExtra } = BUDGET.staggered;
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  assert.equal(sum(phased) - sum(together), twoYearExtra);
+});
