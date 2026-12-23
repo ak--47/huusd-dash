@@ -6,6 +6,19 @@ What changed, when, and why, newest first, so any person or AI session can pick 
 
 ## Changelog
 
+## 2026-12-22: the December 14 hearing and the board's Q&A document (straight to live, at the owner's request)
+
+Input from the owner (Desktop): the December 14 Brookside hearing transcript (YouTube pQEx6XmOOAA), the administration's deck for the December 9 and 14 hearings, and the board's live Q&A document. The deck is not the December 16 one, so `deck1216` is still read from the recording.
+
+- **No model change.** The deck's budget figures (one closure $98.92 under, two $698.68 under; FY29 one $928.70 over, two $294.46 under) were replaced on December 16.
+- **New facts:** each school had three hearings (December 9 was added after November 18); closing schools a year apart costs $1,560,797 more over two years if both reach the same FY29 budget (`BUDGET.staggered`; $1,480,797 on December 16's budgets); the state's low-income count error took about 12 students, total unchanged; from the Q&A, special education is 26% of the FY27 budget, the 53 positions cut and the staffing table measure different things, about 200 more students would avoid a penalty (we get about 90 weighted pupils), a bond is not planned for 2027-28, and fall 2029 would be quick for grades 5-6 to return.
+- **On the site:** Meetings `m-1214`, timeline (Dec 9, Dec 14), Start here status card, the decision page's hearings, Budget page (FY29, weights, bond payments, a Q&A fold under drivers), long-term page, enrollment by building since 2010-11 on The schools (`ENROLLMENT_HISTORY`).
+- **Conflicts noted:** the Q&A says only bonds before FY24 are excluded (the older rule; Act 169 and the deck say July 1, 2026), and still gives 32.5 positions and a one-closure penalty.
+
+## 2026-12-22: December 16 meeting promoted to live
+
+- At the owner's request, PR #62 promoted #61 (the December 16 board meeting) and #60 to live after the staging deploy passed.
+
 ## 2026-12-22: the December 16 board meeting (staging, then live at the owner's request)
 
 Input from the owner: a transcript (`~/Desktop/HUUSD Board Meeting 2026-12-16 transcript.txt`; YouTube 2HcWtG8iNu8; captions with voice matching). The owner asked for it to go from staging to live. No link to the slides was found (huusd.org blocks scripts), so the slides and the vote tally were read from video frames of the shared screen; typed copy in `sources/2026-12-16-board-meeting/`.
@@ -289,7 +302,7 @@ Question from parents: "drop Pre-K and close only Fayston". Answer from the mode
 - The Nov 18 recount covers only two pairs' Pre-K to 4 versions; if the district recounts the other pairs or the K-6 versions, add them to `UPDATED_TABLES`.
 - The long-term page (live since Dec 6): after the January 6 votes, drop the outcomes the votes rule out and add what follows. If the district or the Building Use & Visioning Committee adopts a master plan or prices Crossett Brook, a new valley school, or expanding Waitsfield, update `data/longterm.js`.
 - Add the December 2 slides' exact figures if the deck is obtained (the site has only what was said). Moretown's wastewater limit: a select board member says about 350, not 235; check the permit math if the district or state confirms.
-- Dec 9 public meeting, the Dec 14 hearing, and the Dec 21 Moretown select board meeting: no transcripts; add what was said if they turn up. The committee's Crossett Brook scope draft and the administration's Pre-K and bus-ridership reports, when they come. Jan 6: the closure votes (three), the cost of a staggered closure (requested by members), and the budget by category; also the board's answers document. If a link to the December 16 slides turns up, point `deck1216` at it and check for corrected percentages. Still open: bus routes and ride times (First Student), early-retirement modeling, the architects' study scope.
+- The Dec 9 hearing and the Dec 21 Moretown select board meeting: no transcripts; add what was said if they turn up. The committee's Crossett Brook scope draft and the administration's Pre-K and bus-ridership reports, when they come. Jan 6: the closure votes (three), the cost of a staggered closure (requested by members), and the budget by category; also the board's answers document. If a link to the December 16 slides turns up, point `deck1216` at it and check for corrected percentages. Still open: bus routes and ride times (First Student), early-retirement modeling, the architects' study scope.
 - The grades 5-6 center plan (`center56`) has no district costing; if the district prices it or Crossett Brook's operating cost, replace the estimate.
 - Analytics: after the first deploy, check in Mixpanel that page views, the named events, and session replays arrive through the proxy. The browser checks only see the localhost stub (`window.__mpEvents`).
 - Before sharing widely (owner's call): consider a corrections channel residents will use (a form or a dedicated address, not the work email); GitHub issues is a barrier for most.

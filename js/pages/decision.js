@@ -341,7 +341,7 @@ export default {
       ),
 
       section(
-        { id: "hearings", title: "The three hearings", intro: "Held on December 1, 3, and 14." },
+        { id: "hearings", title: "The hearings", intro: "Three for each school: Moretown on December 1, 9, and 14, and Fayston on December 3, 9, and 14." },
         h(
           "ol",
           { class: "timeline" },
@@ -350,12 +350,12 @@ export default {
               "li",
               { class: "is-key" },
               h("span", { class: "when" }, `${x.day}, ${dateLong(x.date)}`),
-              h("span", { class: "what" }, `${x.where}${x.school ? `: the hearing on ${schoolShort(x.school)}` : ": the third hearing, outside the two towns"}, ${x.time}`)
+              h("span", { class: "what" }, x.added ? "Added after November 18: both schools" : `${x.where}: ${x.school ? `the first hearing on ${schoolShort(x.school)}` : "the last hearing, on both schools"}, ${x.time}`)
             )
           )
         ),
-        h("p", { class: "small" }, HEARINGS_1118.note, " ", cite(HEARINGS_1118.src)),
-        h("p", {}, "At the Waterbury hearing, Robert Dabrowski counted 29 speakers for closing one school (Option C), 24 for closing two, and 2 against closing any; he said most were from outside Waterbury. About 30 people from Waterbury wrote to him, he said, about three quarters of them for closing two. These are his counts, not checked by this site. ", cite(ref("meeting1216", "3:57:11")))
+        h("p", { class: "small" }, HEARINGS_1118.note, " ", cite(HEARINGS_1118.src), " ", cite(ref("meeting1214", "0:08:48 and 3:04:48"))),
+        h("p", {}, "At the Waterbury hearing, Robert Dabrowski counted 29 speakers for closing one school (Option C), 24 for closing two, and 2 against closing any; he said most were from outside Waterbury. About 30 people from Waterbury wrote to him, he said, about three quarters of them for closing two. These are his counts, not checked by this site. ", cite(ref("meeting1216", "3:57:11")), " ", h("a", { href: "#/meetings?at=m-1214" }, "What was said that night"))
       ),
 
       section(
