@@ -12,6 +12,8 @@ const H = (loc) => ref("meeting1203", loc);
 const C = (loc) => ref("meeting1207", loc);
 const D = (loc) => ref("meeting1216", loc);
 const S = (loc) => ref("deck1216", loc);
+const B = (loc) => ref("meeting1214", loc);
+const Q = (loc) => ref("qdoc", loc);
 
 // Facts every outcome starts from.
 export const STARTING_POINTS = [
@@ -27,8 +29,8 @@ export const STARTING_POINTS = [
   },
   {
     head: "New bonds count against the limit.",
-    text: "Payments on debt taken on through FY26 can reduce a penalty; payments on any new bond count in full. The district's debt payments fall from about $485,000 in FY28 to about $185,000 in FY29, which frees room in the budget but does not remove the penalty on new borrowing.",
-    refs: [ref("deck1201", "slide 7"), M("4:05-4:11"), D("2:09-2:10")],
+    text: "Payments on debt taken on through FY26 can reduce a penalty; payments on any new bond count in full. The district's debt payments fall from about $485,000 in FY28 to about $185,000 in FY29, which frees room in the budget but does not remove the penalty on new borrowing. The board's question-and-answer document says the board is considering a bond, but not for the 2027-28 tax year.",
+    refs: [ref("deck1214", "slide 6"), Q("Consolidation question 1"), M("4:05-4:11"), D("2:09-2:10")],
   },
   {
     head: "Every building plan waits on the buildings themselves.",
@@ -42,8 +44,8 @@ export const STARTING_POINTS = [
   },
   {
     head: "No long-term plan has been adopted.",
-    text: "On December 2 several board members called for a master plan, and the chair asked the Building Use & Visioning Committee for a clearer proposal. On December 7 the committee voted to recommend dropping the study of the Cabot building in Waitsfield as a single valley school, and to draft a scope for architects on readying Crossett Brook as a Pre-K to 6 school for Waterbury and Duxbury, for its next meeting; several members said nothing about valley buildings, one school or more, should be scoped before the January 6 votes. Members agreed without a vote that Crossett Brook would in the end take Brookside's children. On December 16 the board dropped the Cabot study, and the committee chair said the committee is outlining a five-year plan two ways, with and without a bond; none has been adopted. Many residents at both hearings and on December 7 asked for a long-term plan before a closure vote.",
-    refs: [M("4:16-4:40"), C("0:06-0:39"), C("1:09-1:19"), D("1:16:33"), C("public comment"), H("public comment"), ref("meeting1201", "public comment")],
+    text: "On December 2 several board members called for a master plan, and the chair asked the Building Use & Visioning Committee for a clearer proposal. On December 7 the committee voted to recommend dropping the study of the Cabot building in Waitsfield as a single valley school, and to draft a scope for architects on readying Crossett Brook as a Pre-K to 6 school for Waterbury and Duxbury, for its next meeting; several members said nothing about valley buildings, one school or more, should be scoped before the January 6 votes. Members agreed without a vote that Crossett Brook would in the end take Brookside's children. On December 16 the board dropped the Cabot study, and the committee chair said the committee is outlining a five-year plan two ways, with and without a bond; none has been adopted. Many residents at the hearings and on December 7 asked for a long-term plan before a closure vote.",
+    refs: [M("4:16-4:40"), C("0:06-0:39"), C("1:09-1:19"), D("1:16:33"), C("public comment"), H("public comment"), B("public comment"), ref("meeting1201", "public comment")],
   },
 ];
 
@@ -58,7 +60,7 @@ export const DECISION_POINTS = [
   {
     when: "March 2, 2027",
     what: "Voters decide the FY28 budget. If it fails, the board can warn a new vote in 30 to 40 days; layoff notices are due by March 15; after June 30 the district can spend only up to 87% of this year's budget until a budget passes.",
-    splits: "Any outcome. Some residents at both hearings said they would vote against a budget that closes two schools; others urged passing the budget. What a failed budget would mean for a closure already voted has not been spelled out on the record.",
+    splits: "Any outcome. Some residents at the hearings said they would vote against a budget that closes two schools; others urged passing the budget. What a failed budget would mean for a closure already voted has not been spelled out on the record.",
     refs: [M("1:28-1:47"), H("public comment"), ref("meeting1201", "public comment")],
   },
   {
@@ -160,7 +162,7 @@ export const OUTCOMES = [
       { kind: "close", when: "Fall 2027 (FY28)", text: "Moretown and Fayston close, as in outcome 1." },
       { kind: "build", when: "2027 to 2028", text: "A study of the buildings, then bond votes. Readying Crossett Brook for Brookside's children is work but \"not a major bond,\" the finance director said; a wing or floor could be closed off and renovated with 5th and 6th graders in the building. The Building Use & Visioning Committee began drafting that scope on December 7 and asked about a phased approach; a firm could not be hired until well after January 6, its chair said. He put Crossett Brook as a Pre-K to 6 school at about 535 students, about 605 with staff, against a wastewater limit of 621 (his own figures, not confirmed; an administrator said enrollment will be lower by then). On December 2 the board chair said Warren may have room for its 5th and 6th graders without construction (\"undetermined right now\"); adding on to a valley school has not been priced." },
       { kind: "close", when: "When Crossett Brook is ready", text: "Brookside's hearings and a two-thirds vote. Brookside closes; Crossett Brook teaches Waterbury and Duxbury's Pre-K to 6." },
-      { kind: "move", when: "When the valley schools are ready", text: "Valley 5th and 6th graders come back to Waitsfield and Warren, now Pre-K to 6." },
+      { kind: "move", when: "When the valley schools are ready", text: "Valley 5th and 6th graders come back to Waitsfield and Warren, now Pre-K to 6. That needs construction and probably a bond; the board's question-and-answer document says fall 2029 \"would seem like a fairly quick turnaround.\"" },
       { kind: "build", when: "Beyond five years", text: "Harwood's renovation, and possibly one new valley school (about $60 million, a Waitsfield board member said)." },
     ],
     end: [
@@ -214,7 +216,7 @@ export const OUTCOMES = [
     n: 3,
     name: "Three valley schools, one closure",
     short: "The board closes Fayston on January 6 but not Moretown. Moretown, Waitsfield, and Warren teach through grade 6, so grades 5-6 stay in the valley; Crossett Brook's 7th and 8th graders move to Harwood. Each year after, the district finds more cuts to stay under a falling limit, or pays a penalty.",
-    why: "This is the residents' \"Option C,\" which many speakers asked for at both hearings and the December 2 meeting. The district priced it on December 1, and the superintendent said that if only one school closes, educationally all three should stay K-6. Fayston was advanced unanimously; a one-closure outcome needs Moretown to fall short of two-thirds.",
+    why: "This is the residents' \"Option C,\" which many speakers asked for at the hearings and the December 2 meeting. The district priced it on December 1, and the superintendent said that if only one school closes, educationally all three should stay K-6. Fayston was advanced unanimously; a one-closure outcome needs Moretown to fall short of two-thirds.",
     plan: "one",
     years: [
       { kind: "close", when: "Fall 2027 (FY28)", text: "Fayston closes; its children go to Waitsfield, the nearest open school. 21 positions are cut, and the budget is $82.47 per pupil under the limit ($245.96 with older debt left out, by the district's slide). Crossett Brook keeps only Waterbury and Duxbury's 5th and 6th graders (about 121 to 130 students)." },
@@ -281,7 +283,7 @@ export const OUTCOMES = [
       "With the fallback vote, families would know the second closure 18 months ahead, and the board would have a year to plan it.",
     ],
     against: [
-      "It costs more than closing two at once. The finance director said about $1.4 million less is saved in FY28 and put the full cost, with the FY29 gap and moving costs, at almost $4 million; members asked for it on paper on January 6.",
+      "It costs more than closing two at once: $1,560,797 more over two years on the district's December 14 slides, before moving costs. On December 16 the finance director said about $1.4 million less is saved in FY28 and put the full cost, with the FY29 gap and moving costs, at almost $4 million; members asked for it on paper on January 6.",
       "Some children change schools two years running. A Waterbury board member: \"If we close another school next year, we're adding an additional move.\"",
       "Two rounds of hearings and staff reductions, in two school years.",
       "Several December 3 speakers asked the board not to close their children's school twice.",
@@ -292,7 +294,7 @@ export const OUTCOMES = [
       "With it, a member said, there will be a concerted effort to reverse it during the extra year.",
     ],
     signs: "On January 6 Fayston closes for fall 2027 and the fallback vote on Moretown passes; or Fayston alone closes, and the FY29 budget talks in fall 2027 turn to another closure.",
-    refs: [D("5:12-5:25"), D("2:39-2:41"), D("5:18:16"), S("slides 4 and 13-15"), C("1:11:31"), C("1:12:15"), M("4:14:36"), M("3:58:47"), ref("aoa", "Article 6(E)"), H("public comment")],
+    refs: [ref("deck1214", "slides 13-14"), D("5:12-5:25"), D("2:39-2:41"), D("5:18:16"), S("slides 4 and 13-15"), C("1:11:31"), C("1:12:15"), M("4:14:36"), M("3:58:47"), ref("aoa", "Article 6(E)"), H("public comment")],
   },
   {
     id: "none",
@@ -321,7 +323,7 @@ export const OUTCOMES = [
     },
     for: [
       "No child changes schools because of a closure next fall, and no town loses its school.",
-      "Time for a long-term plan, bus routes, and the Legislature, which many residents at both hearings asked for.",
+      "Time for a long-term plan, bus routes, and the Legislature, which many residents at the hearings asked for.",
     ],
     against: [
       "A penalty of about $1.51 million or cuts of that size in FY28, and a larger gap in FY29; the board voted unanimously on November 4 not to pursue Path A's cuts.",

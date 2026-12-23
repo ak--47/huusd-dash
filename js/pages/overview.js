@@ -83,11 +83,13 @@ export default {
           h(
             "li",
             {},
-            h("strong", {}, "The hearings, December 1, 3, and 14: "),
-            "about 56 people spoke in Moretown and 30 in Fayston. Many asked the board to close only one school (\"Option C\"), keep all four, or take another year to plan; others, including Fayston parents, asked it to close two at once so children change schools only once. This site has no transcript of the third hearing, in Waterbury. ",
+            h("strong", {}, "The hearings, December 1, 3, 9, and 14: "),
+            "each school had three. About 56 people spoke in Moretown, 30 in Fayston, and 57 in Waterbury. Many asked the board to close only one school (\"Option C\"), keep all four, or take another year to plan; others, including Waterbury and Duxbury residents and some Fayston parents, asked it to close two at once. This site has no transcript of December 9. ",
             h("a", { href: "#/meetings?at=m-1201" }, "Moretown"),
             " · ",
-            h("a", { href: "#/meetings?at=m-1203" }, "Fayston")
+            h("a", { href: "#/meetings?at=m-1203" }, "Fayston"),
+            " · ",
+            h("a", { href: "#/meetings?at=m-1214" }, "Waterbury")
           ),
           h(
             "li",
@@ -273,6 +275,7 @@ export default {
           "ul",
           { class: "prose" },
           h("li", {}, h("a", { href: "#/meetings?at=m-1216" }, "December 16"), ": board meeting, notice of the closure votes and a new budget"),
+          h("li", {}, h("a", { href: "#/meetings?at=m-1214" }, "December 14"), ": last closure hearing, in Waterbury"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1207" }, "December 7"), ": Building Use & Visioning Committee, the long term"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1203" }, "December 3"), ": second closure hearing, in Fayston"),
           h("li", {}, h("a", { href: "#/meetings?at=m-1202" }, "December 2"), ": board meeting, budget update and the long term"),

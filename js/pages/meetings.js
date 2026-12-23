@@ -1,10 +1,10 @@
 // Meetings: what was said at each public meeting and forum, newest first. Quotes live in data/meeting.js
-// (October 28, November 2) and data/decision.js (November 4, 12, 16, 18, December 1, 2, 3, 7, 16); summaries reuse the timeline's entries.
+// (October 28, November 2) and data/decision.js (November 4, 12, 16, 18, December 1, 2, 3, 7, 14, 16); summaries reuse the timeline's entries.
 
 import { h, dateLong } from "../ui/dom.js";
 import { cite, fold, pageHead, section } from "../ui/kit.js";
 import { MEETING, MEETING_1102 } from "../../data/meeting.js";
-import { MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, MEETING_1201, MEETING_1202, MEETING_1203, MEETING_1207, MEETING_1216 } from "../../data/decision.js";
+import { MEETING_1104, MEETING_1112, MEETING_1116, MEETING_1118, MEETING_1201, MEETING_1202, MEETING_1203, MEETING_1207, MEETING_1214, MEETING_1216 } from "../../data/decision.js";
 import { TIMELINE } from "../../data/timeline.js";
 import { ref } from "../../data/sources.js";
 
@@ -19,6 +19,17 @@ const MEETINGS = [
     timeline: "Board meeting: notice of the closure votes, and a new budget",
     note: "Budget: keeping everything as it is would cost $55,049,348, up 6.10%, and $125,228 more than the earlier estimate; the finance director named special education (up 22.7%, over $1 million), Pre-K and technical school tuition, transportation (up $223,000), and utilities. That is $581.75 per pupil over the $16,746 limit, a $1,513,923 penalty. One closure is $245.96 per pupil under on one slide and $82.47 on another; the difference is whether older debt is taken off. Two closures are $651.49 under. For FY29 the threshold is now put at $17,053: one closure would be $715.13 over, with about $2.03 million to cut, and two closures $56.77 under. She used the state's $10,613 yield for both years and said she would be surprised if next year's is as high. Closing one school now and one later: she said it saves about $1.4 million less in FY28 and put the full cost at \"over the $3 million... almost close to $4 million\", adding that to FY29's $2.03 million gap and moving costs; members asked for it on paper on January 6. Buses: First Student said there would be no added cost next year with one closure or two; routes and ride times are to come. Buildings: Langford Davidson reported that the committee will scope Crossett Brook first, then the valley schools, then Harwood, and is outlining a master plan both with and without a bond. The board accepted dropping the Cabot building study. The superintendent said two valley schools need no construction as long as grades 5-6 move out, unless the board later wants a single valley school; Steve Rosenberg asked for the long-run cost of each path, including any valley bond. Members said a document answering residents' questions is being prepared. Langford Davidson asked for four things for Fayston families: a choice of Waitsfield or Warren by road distance, a transition plan before January 6, limits on ride times, and a bus back to the valley after school for 5th and 6th graders. Teachers: the board approved a two-year extension of the contract, through June 30, 2029.",
     more: { href: "#/decision?at=dec16", label: "How each member voted" },
+  },
+  {
+    id: "m-1214",
+    date: "2026-12-14",
+    title: "Last closure hearing, Brookside (Waterbury)",
+    kind: "Public hearing at Brookside Primary, about three hours and twenty minutes, with about 57 speakers. The board listened; no discussion or votes.",
+    who: "The board (Langford Davidson ran public comment), the superintendent, and the finance director.",
+    data: MEETING_1214,
+    timeline: "Last closure hearing, Brookside (Waterbury)",
+    note: "This was the third hearing for each school. The board first planned three hearings in all, then added one on December 9, so Moretown and Fayston each had three. This site has no transcript of December 9; the administration used nearly the same slides both nights. Those slides put one closure $98.92 per pupil under the FY28 limit, at $16,647.08, and two closures $698.68 under. For FY29 they had one closure $928.70 over, a $2,390,477 penalty, and two closures $294.46 under. The December 16 slides replaced all of these two days later; the savings and positions did not change. New on these slides: if both paths reach the same FY29 budget, closing one school now and one later costs $1,560,797 more over two years than closing both now, before moving costs. By the December 16 budgets that gap is $1,480,797 (our arithmetic). Student weights: the state had made an error in counting low-income students. The superintendent said it cost this district about 12 students, far fewer than some districts, and the finance director said the district's total held at 2,602.35 weighted pupils. She also said the roof cost a resident quoted came from an old capital plan that she updates each February.",
+    more: { href: "#/budget?at=fy29", label: "The year after: one closure or two" },
   },
   {
     id: "m-1207",

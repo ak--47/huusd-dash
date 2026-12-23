@@ -295,13 +295,15 @@ export const VOTES_1118 = {
   noOtherMotions: "The chair then asked for other motions; there were none. Members said afterward that Moretown and Fayston are therefore the only schools the board can vote to close on January 6, and the chair agreed.",
 };
 
-// The three hearings, as moved and agreed by voice vote at 4:59-5:12. The superintendent said he would confirm the
+// The hearings: December 1, 3, and 14 as set on November 18, and December 9, added later so that each school had three
+// (the chair, December 14, 0:08:48). The three, as moved and agreed by voice vote at 4:59-5:12. The superintendent said he would confirm the
 // details with the principals the next morning.
 export const HEARINGS_1118 = {
   src: ref("meeting1118", "hearing dates, 4:57-5:12"),
   list: [
     { date: "2026-12-01", day: "Tuesday", school: "MES", where: "Moretown", time: "6:00 PM" },
     { date: "2026-12-03", day: "Thursday", school: "FES", where: "Fayston", time: "6:00 PM" },
+    { date: "2026-12-09", day: "Wednesday", school: null, added: true, where: "Added hearing" },
     { date: "2026-12-14", day: "Monday", school: null, where: "Brookside, Waterbury", time: "6:00 PM" },
   ],
   note: "A Moretown member asked to move one hearing so the board would not meet three evenings in a row (December 1-3, with a board meeting on December 2); the superintendent could not attend the following week, and the dates stayed. The superintendent said the hearings will be on Zoom and recorded.",
@@ -633,6 +635,35 @@ export const MEETING_1207 = {
 // The second closure hearing, December 3, 2026, at Fayston Elementary. Quotes from the administration's and the board's
 // parts of the recording (sources/2026-12-03-closure-hearing/hearing-transcript.txt, which leaves out public comment),
 // checked by test/decision.test.mjs. The board member who ran public comment is not named on the recording.
+export const MEETING_1214 = {
+  src: ref("meeting1214", "transcript of the recording"),
+  groups: [
+    {
+      id: "admin",
+      title: "The administration's update",
+      items: [
+        { who: "The superintendent", at: "0:17:26", text: "It's very hard to have high quality very robust programming fewer students in a region and low taxes." },
+        { who: "The finance director, on one closure in FY28", at: "0:21:37", text: "we would be under the excess spending threshold and we would not have a penalty." },
+        { who: "The finance director, on closing schools one at a time", at: "0:21:37", text: "when you stagger the schools and you don't do consolidation all up front in one year, you have additional expenses, one-time expenses" },
+        { who: "The superintendent, on the state's error in counting low-income students", at: "0:32:40", text: "overall our numbers are up despite what we're seeing as the mistake that was made." },
+        { who: "The finance director, after a resident questioned the FY29 projections", at: "2:56:45", text: "I have no problem sharing any of my data" },
+      ],
+    },
+    {
+      id: "board",
+      title: "The board at the hearing",
+      items: [
+        { who: "The board chair, on the number of hearings", at: "0:08:48", text: "We are considering two schools. So that's three hearings for Moretown and three for Fayston. Tonight counts as the third for both of them." },
+        { who: "The board chair", at: "0:08:48", text: "We don't relish closing any one of them, but we cannot cut any more programs or bussing or teachers." },
+        { who: "Langford Davidson (Fayston), who ran public comment", at: "3:18:26", text: "I've been reviewing those videos and reviewing all the public comments you've made and those are shaping my decisions." },
+        { who: "Langford Davidson, on the decision", at: "3:18:26", text: "I can say I'm personally conflicted." },
+      ],
+    },
+  ],
+  publicComment:
+    "About 57 people spoke, in the room, on Zoom, and by recording, in a Moretown section and then a Fayston section. Many, mostly from Moretown and Fayston, asked the board to close only one school (\"Option C\") or none, and to use the coming year for a district-wide plan covering buildings, bonds, buses, Pre-K, and special education. Their reasons: with one closure next year's budget has no penalty; the state's funding formula is unfinished; the cost of two or three bonds has not been shown; and one version of the plan or another was still changing weeks before the vote. The Harwood Sustainable Schools Alliance, which says it has more than 500 people on its email list, asked for a two-way conversation in every town. Speakers said Moretown's births and enrollment are rising while other towns' fall; that a family on the far side of Moretown Mountain has no bus and would drive about 10 hours a week to Crossett Brook; that a district like this one in southern Vermont lost students and test scores after it consolidated; and that about 280 current students in kindergarten to grade 7 would change schools (speakers' figures, not checked; this site counts 398 next fall with Moretown and Fayston closed). Two speakers asked that closing Fayston not be treated as settled when people say \"three schools.\" One said the FY29 projections were not built the same way for one closure (up about 5.4%) and two (up 2%) and asked for the spreadsheets; the finance director answered that the difference is moving, operating, and other costs that end after one year. Others backed closing two schools now: residents of Waterbury and Duxbury, some Fayston parents, and some Harwood students. They said that waiting costs more, that a second closure next year would come with program cuts, that larger schools can share staff and give children more choice of classmates, that Duxbury closed its own school almost 30 years ago and kept its identity, and that many residents cannot afford higher taxes. Several Harwood and Crossett Brook students asked the board above all to protect music, arts, and sports. Several speakers pointed to the principals' letter; another doubted it speaks for all staff. Two speakers said special education meetings at Waitsfield are held in hallways; another, who had said so at an earlier meeting, apologized and said that may have been a wrong assumption. Some said they would vote against a budget that closes two schools; others urged everyone to pass whatever budget the board settles on.",
+};
+
 export const MEETING_1203 = {
   src: ref("meeting1203", "transcript of the recording"),
   groups: [

@@ -78,6 +78,9 @@ export const BUDGET = {
     twoClosures: { budget: 53443271, growth: 53443271 / 51355111 - 1, perPupil: 16996.23, perPupilVsThreshold: -56.77, penalty: 0, src: ref("deck1216", "slide 14") },
     december1: { threshold: 16843, oneOver: 1044.06, onePenalty: 2681125, oneCuts: 2840139, twoUnder: 255.71, src: ref("deck1201", "slides 10 and 13") },
   },
+  // Closing two schools at once against one a year apart, if both reach the same FY29 budget (deck1214 slide 13). The
+  // slide uses the December 1 one-closure budget, which was $80,000 lower than its savings imply.
+  staggered: { twoYearExtra: 1560797, together: [51229883, 52254481], phased: [52790680, 52254481], src: ref("deck1214", "slide 13") },
   // The October 14-28 cards (deck slide 10), before the health insurance update and the new student weights.
   october: [
     { id: "level-service", name: "Level service", budget: 55224120, growth: 0.06436, perPupilVsThreshold: 1081, penalty: 2773267 },
